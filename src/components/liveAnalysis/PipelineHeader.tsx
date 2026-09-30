@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useRouletteStore } from '../../store/useRouletteStore';
-import { Activity, AlertTriangle, Clock, Database, Layers, RotateCcw, Trash2, Zap } from 'lucide-react';
+import { Activity, AlertTriangle, Clock, Database, Layers, RotateCcw, ShieldCheck, Trash2, Zap } from 'lucide-react';
 import { WheelType } from '../../types/roulette';
+import { SystemIntegrityPanel } from './SystemIntegrityPanel';
 
 interface PipelineHeaderProps {
   calculationDurationMs: number;
@@ -14,8 +15,17 @@ export const PipelineHeader: React.FC<PipelineHeaderProps> = ({
   historyCutoff,
   heavyStatus,
 }) => {
-  const { spins, wheelType, setWheelType, activeSessionId, sessions, undoLastSpin, clearSessionSpins } =
-    useRouletteStore();
+  const {
+    spins,
+    wheelType,
+    setWheelType,
+    activeSessionId,
+    sessions,
+    undoLastSpin,
+    clearSessionSpins,
+    systemIntegrityPanelOpen,
+    toggleSystemIntegrityPanel,
+  } = useRouletteStore();
 
   const [showClearConfirmation, setShowClearConfirmation] = useState(false);
   const [resetPnlOnClear, setResetPnlOnClear] = useState(false);
@@ -68,6 +78,18 @@ export const PipelineHeader: React.FC<PipelineHeaderProps> = ({
           </div>
 
           <button
+            onClick={toggleSystemIntegrityPanel}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
+              systemIntegrityPanelOpen
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-lg shadow-emerald-500/10'
+                : 'bg-emerald-950/30 text-emerald-400 border-emerald-800/40 hover:bg-emerald-900/40'
+            }`}
+            title="Toggle Diagnostic Integrity Panel"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" /> Integrity
+          </button>
+
+          <button
             onClick={undoLastSpin}
             disabled={spins.length === 0}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 text-xs font-bold text-amber-400 border border-slate-700 hover:bg-slate-700 disabled:opacity-30 transition-all"
@@ -86,6 +108,9 @@ export const PipelineHeader: React.FC<PipelineHeaderProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Render System Integrity Diagnostic Panel if open */}
+      <SystemIntegrityPanel />
 
       {/* Confirmation Modal for Clearing Session */}
       {showClearConfirmation && (

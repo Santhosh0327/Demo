@@ -8,6 +8,8 @@ import { PipelineHeader } from '../components/liveAnalysis/PipelineHeader';
 import { RecentSpinsBar } from '../components/liveAnalysis/RecentSpinsBar';
 import { PredictionActivationBar } from '../components/liveAnalysis/PredictionActivationBar';
 import { ConsolidatedTheoryPanel } from '../components/liveAnalysis/ConsolidatedTheoryPanel';
+import { CombinedCategoryPredictionPanel } from '../components/liveAnalysis/CombinedCategoryPredictionPanel';
+import { HotColdTrendPanel } from '../components/liveAnalysis/HotColdTrendPanel';
 import { PnlDashboardPanel } from '../components/liveAnalysis/PnlDashboardPanel';
 import { NumberAnalysisGroup } from '../components/liveAnalysis/NumberAnalysisGroup';
 import { PhysicalWheelGroup } from '../components/liveAnalysis/PhysicalWheelGroup';
@@ -21,6 +23,8 @@ import {
   runHeavyAsyncAnalysis,
 } from '../utils/analysisPipeline';
 import { PlusCircle, FileText, Clipboard, Monitor } from 'lucide-react';
+
+import { ThreeSetConsensusPanel } from '../components/liveAnalysis/ThreeSetConsensusPanel';
 
 export const EnterResultsPage: React.FC = () => {
   const { spins, wheelType, predictions } = useRouletteStore();
@@ -64,7 +68,7 @@ export const EnterResultsPage: React.FC = () => {
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-12">
 
-      {/* ── SECTION A: INPUT CONTROLS ─────────────────────────────────────────── */}
+      {/* ── 1. INPUT CONTROLS / MANUAL QUICK KEYPAD ───────────────────────────── */}
       <div className="rounded-2xl border border-[#232D3F] bg-[#10151F] shadow-xl overflow-hidden">
         {/* Tab Bar */}
         <div className="flex border-b border-[#232D3F] bg-[#0D1219] p-1.5 gap-1">
@@ -97,9 +101,19 @@ export const EnterResultsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* ── SECTION B: LIVE ANALYSIS WORKSPACE ────────────────────────────────── */}
-      <div className="space-y-5">
+      {/* ── 2. NEXT-SPIN ANALYTICS: 3-SET CONSENSUS & CATEGORY SIGNALS V2 ─────── */}
+      <ThreeSetConsensusPanel />
 
+      {/* ── 2. MAIN PREDICTION SECTION (Consolidated Theory Panel) ─────────────── */}
+      <ConsolidatedTheoryPanel
+        allMethods={instantAnalysis.allCandidateMethods}
+        wheelType={wheelType}
+        totalSpins={spins.length}
+        calculationDurationMs={instantAnalysis.calculationDurationMs}
+      />
+
+      {/* ── 3. RECENT ENTRY HISTORY & CORRECTIONS ──────────────────────────────── */}
+      <div className="space-y-3">
         {/* Calculation status + wheel selector + session controls */}
         <PipelineHeader
           calculationDurationMs={instantAnalysis.calculationDurationMs}
@@ -112,60 +126,53 @@ export const EnterResultsPage: React.FC = () => {
 
         {/* Prediction engine activation bar & lifecycle status */}
         <PredictionActivationBar />
+      </div>
 
-        {/* ── MAIN OUTPUT: Consolidated theory-union panel ─────────────────────
-            Replaces the old MainCandidatePanel + ExperimentalCandidateMethodsGroup.
-            All 8 strategy calculations remain unchanged; this panel consolidates
-            their outputs into a single deduplicated grid with agreement badges.
-         */}
-        <ConsolidatedTheoryPanel
-          allMethods={instantAnalysis.allCandidateMethods}
+      {/* ── 4. CATEGORY PREDICTIONS (Top 2 Dozens, Top 2 Columns, Red/Black) ───── */}
+      <CombinedCategoryPredictionPanel allMethods={instantAnalysis.allCandidateMethods} />
+
+      {/* ── 5. HOT / COLD TREND ANALYSIS ───────────────────────────────────────── */}
+      <HotColdTrendPanel />
+
+      {/* ── 6. HYPOTHETICAL P&L CALCULATOR & TRACKER ─────────────────────────────── */}
+      <PnlDashboardPanel />
+
+      {/* ── 7. OTHER SECONDARY ANALYSIS GROUPS ─────────────────────────────────── */}
+      <div className="space-y-4">
+        {/* Frequency + Bayesian smoothed number analysis */}
+        <NumberAnalysisGroup
+          spins={spinNumbers}
           wheelType={wheelType}
-          totalSpins={spins.length}
-          calculationDurationMs={instantAnalysis.calculationDurationMs}
+          bayesianSmoothed={instantAnalysis.bayesianSmoothed}
         />
 
-        {/* ── P&L CALCULATOR & TRACKING PANEL ─────────────────────────────────────── */}
-        <PnlDashboardPanel />
+        {/* Physical wheel analysis: circular stats, KDE, sector */}
+        <PhysicalWheelGroup
+          spins={spinNumbers}
+          wheelType={wheelType}
+          circularStats={instantAnalysis.circularStats}
+          wheelDistances={instantAnalysis.wheelDistances}
+          circularKDE={instantAnalysis.circularKDE}
+          sectorAnalysis={instantAnalysis.sectorAnalysis}
+        />
 
-        {/* ── SUPPORTING ANALYSIS GROUPS ──────────────────────────────────────── */}
-        <div className="space-y-4">
+        {/* Category analysis: Red/Black, Dozens, Columns, Odd/Even, High/Low */}
+        <CategoryAnalysisGroup categoryMath={instantAnalysis.categoryAnalysis} />
 
-          {/* Frequency + Bayesian smoothed number analysis */}
-          <NumberAnalysisGroup
-            spins={spinNumbers}
-            wheelType={wheelType}
-            bayesianSmoothed={instantAnalysis.bayesianSmoothed}
-          />
+        {/* Statistical diagnostics: Chi-Square, Entropy, Runs Test, Autocorrelation */}
+        <ProbabilityStatisticsGroup
+          totalSpins={spins.length}
+          chiSquare={instantAnalysis.chiSquare}
+          entropy={instantAnalysis.entropy}
+          runsTest={instantAnalysis.runsTest}
+          autocorrelation={instantAnalysis.autocorrelation}
+        />
 
-          {/* Physical wheel analysis: circular stats, KDE, sector */}
-          <PhysicalWheelGroup
-            spins={spinNumbers}
-            wheelType={wheelType}
-            circularStats={instantAnalysis.circularStats}
-            wheelDistances={instantAnalysis.wheelDistances}
-            circularKDE={instantAnalysis.circularKDE}
-            sectorAnalysis={instantAnalysis.sectorAnalysis}
-          />
+        {/* Heavy async calculations: Monte Carlo + Bootstrap CI */}
+        <AsyncHeavyAnalysisGroup heavyResults={heavyResults} />
 
-          {/* Category analysis: Red/Black, Dozens, Columns, Odd/Even, High/Low */}
-          <CategoryAnalysisGroup categoryMath={instantAnalysis.categoryAnalysis} />
-
-          {/* Statistical diagnostics: Chi-Square, Entropy, Runs Test, Autocorrelation */}
-          <ProbabilityStatisticsGroup
-            totalSpins={spins.length}
-            chiSquare={instantAnalysis.chiSquare}
-            entropy={instantAnalysis.entropy}
-            runsTest={instantAnalysis.runsTest}
-            autocorrelation={instantAnalysis.autocorrelation}
-          />
-
-          {/* Heavy async calculations: Monte Carlo + Bootstrap CI */}
-          <AsyncHeavyAnalysisGroup heavyResults={heavyResults} />
-
-          {/* Verified strategy performance history */}
-          <VerifiedPerformanceGroup metrics={instantAnalysis.trackingMetrics} wheelType={wheelType} />
-        </div>
+        {/* Verified strategy performance history */}
+        <VerifiedPerformanceGroup metrics={instantAnalysis.trackingMetrics} wheelType={wheelType} />
       </div>
     </div>
   );

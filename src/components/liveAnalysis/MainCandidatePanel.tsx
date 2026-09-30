@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { CandidateMethodId, CandidateSnapshotRecord } from '../../utils/candidateEngineLab';
 import { WheelType } from '../../types/roulette';
 import { SpinChip } from '../common/SpinChip';
+import { getPocketNumericValue } from '../../utils/rouletteRules';
+import { CandidateExplanationModal } from './CandidateExplanationModal';
 import { AlertTriangle, Award, CheckCircle2, Info, ShieldAlert, Sliders } from 'lucide-react';
 
 interface MainCandidatePanelProps {
@@ -14,36 +16,60 @@ interface MainCandidatePanelProps {
 
 const METHOD_LABELS: Record<CandidateMethodId, { title: string; desc: string }> = {
   weighted_ensemble: {
-    title: 'Configurable Weighted Ensemble',
-    desc: 'Combines Frequency, Recency, Transition, Neighbour, Opposite, Sector & Bayesian scores.',
+    title: 'Family-Normalized Aggregation Ensemble',
+    desc: 'Consolidates all 13 analytical methods normalized across 4 method families.',
   },
   frequency: {
-    title: 'Frequency-Based Set',
+    title: '1. Frequency Analysis',
     desc: 'Top 18 most frequently hit pockets in history cutoff.',
   },
   recency: {
-    title: 'Recency-Based Set',
-    desc: '18 numbers with the most recent occurrences.',
+    title: '2. Recency / Gap Analysis',
+    desc: '18 numbers ranked by spins since last appearance and historical gap statistics.',
   },
   transition: {
-    title: 'Transition-Based Set',
-    desc: '18 numbers with highest historical transition counts following last winning number.',
+    title: '3. Single-Number Transition',
+    desc: '18 numbers with highest 1st-order historical transition rates following last winning pocket.',
   },
   wheel_neighbour: {
-    title: 'Wheel-Neighbour Set',
-    desc: '18 physical pockets adjacent to the last winning number on the wheel.',
+    title: '4. Wheel-Neighbour Analysis',
+    desc: '18 physical pockets adjacent to the last winning number on circular wheel track.',
   },
   opposite_pocket: {
-    title: 'Opposite-Pocket Set',
-    desc: '18 physical pockets centered around the diametrically opposite wheel pocket.',
+    title: '5. Opposite Region Analysis',
+    desc: '18 physical pockets diametrically opposite to recent winning outcomes.',
   },
   sector: {
-    title: 'Sector-Based Set',
-    desc: 'Top 18 pockets from active wheel sector (Voisins du Zéro / Quadrant).',
+    title: '6. Wheel Sector Analysis',
+    desc: 'Top 18 pockets from active wheel sector (Voisins, Tiers, Orphelins).',
   },
   bayesian: {
-    title: 'Bayesian Dirichlet-Smoothed Set',
-    desc: 'Top 18 numbers by Laplace-smoothed posterior probability.',
+    title: '7. Bayesian Regularized Smoothing',
+    desc: 'Top 18 numbers ranked by Laplace-smoothed posterior probability estimation.',
+  },
+  hot_cold: {
+    title: '8. Hot / Cold Trend Analysis',
+    desc: 'Ranks pockets across rolling L10, L20, L50 acceleration and momentum scores.',
+  },
+  rolling_window: {
+    title: '9. Rolling Window Shift',
+    desc: 'Tracks rising and falling pocket representations across moving observation windows.',
+  },
+  ewma: {
+    title: '10. EWMA Time-Decay Scoring',
+    desc: 'Applies exponential weighting (alpha=0.08) favoring recent outcome history.',
+  },
+  wheel_distance: {
+    title: '11. Wheel Distance Jump Analysis',
+    desc: 'Analyzes physical circular pocket distance jump distributions between consecutive spins.',
+  },
+  sector_transition: {
+    title: '12. Sector Transition Matrix',
+    desc: 'Maps physical sector to sector transition probabilities across consecutive outcomes.',
+  },
+  markov: {
+    title: '13. Markov Conditional Model',
+    desc: 'Evaluates conditional state transitions (abstains if history sample < 2).',
   },
 };
 
@@ -54,10 +80,23 @@ export const MainCandidatePanel: React.FC<MainCandidatePanelProps> = ({
   activeMethod,
   onMethodChange,
 }) => {
+  const [selectedExplanationPocket, setSelectedExplanationPocket] = useState<string | null>(null);
+
   const theoreticalRate = wheelType === 'European' ? (18 / 37) * 100 : (18 / 38) * 100;
   const theoreticalFraction = wheelType === 'European' ? '18/37' : '18/38';
 
   const methodInfo = METHOD_LABELS[activeMethod] || METHOD_LABELS.weighted_ensemble;
+
+  // Display Copy: Ascending Numerical Order while preserving analytical rank internally
+  const displayCandidates = useMemo(() => {
+    const mapped = snapshot.selectedNumbers.map((numStr, originalIdx) => ({
+      numStr,
+      analyticalRank: originalIdx + 1,
+    }));
+    return mapped.sort(
+      (a, b) => getPocketNumericValue(a.numStr) - getPocketNumericValue(b.numStr)
+    );
+  }, [snapshot.selectedNumbers]);
 
   return (
     <div className="rounded-2xl border-2 border-[#D4AF37]/50 bg-gradient-to-b from-[#161D29] to-[#10151F] p-6 shadow-2xl space-y-5">
@@ -102,15 +141,17 @@ export const MainCandidatePanel: React.FC<MainCandidatePanelProps> = ({
       {/* Grid of 18 Candidates or Insufficient Data State */}
       {snapshot.selectedNumbers.length === 18 ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-18 gap-2">
-            {snapshot.selectedNumbers.map((numStr, idx) => (
-              <div
-                key={`${numStr}_${idx}`}
-                className="flex flex-col items-center justify-center p-2 rounded-xl bg-[#080B12] border border-[#D4AF37]/30 shadow-md hover:border-[#D4AF37] hover:scale-105 transition-all"
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            {displayCandidates.map(({ numStr, analyticalRank }) => (
+              <button
+                key={`${numStr}_${analyticalRank}`}
+                onClick={() => setSelectedExplanationPocket(numStr)}
+                title={`Click to view explanation for Pocket ${numStr} (Analytical Rank #${analyticalRank})`}
+                className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-[#080B12] border border-[#D4AF37]/30 shadow-md hover:border-[#D4AF37] hover:scale-105 transition-all w-[52px] cursor-pointer"
               >
-                <SpinChip number={numStr} size="lg" />
-                <span className="text-[9px] font-extrabold text-slate-400 mt-1">#{idx + 1}</span>
-              </div>
+                <SpinChip number={numStr} size="md" />
+                <span className="text-[9px] font-extrabold text-amber-400 mt-1">#{analyticalRank}</span>
+              </button>
             ))}
           </div>
 
@@ -148,6 +189,14 @@ export const MainCandidatePanel: React.FC<MainCandidatePanelProps> = ({
             Currently {totalSpins} spins logged.
           </p>
         </div>
+      )}
+
+      {/* Candidate Explanation Modal */}
+      {selectedExplanationPocket && (
+        <CandidateExplanationModal
+          pocket={selectedExplanationPocket}
+          onClose={() => setSelectedExplanationPocket(null)}
+        />
       )}
 
       {/* Mandatory Statistical Disclaimer */}

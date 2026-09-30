@@ -3,6 +3,8 @@ import { useRouletteStore } from '../store/useRouletteStore';
 import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 import { SpinChip } from '../components/common/SpinChip';
 import { MIN_HISTORY_REQUIRED } from '../utils/candidateEngine';
+import { CombinedCategoryPredictionPanel } from '../components/liveAnalysis/CombinedCategoryPredictionPanel';
+import { HotColdTrendPanel } from '../components/liveAnalysis/HotColdTrendPanel';
 import { Sliders, Sparkles, HelpCircle, AlertCircle } from 'lucide-react';
 
 export const PredictionCenterPage: React.FC = () => {
@@ -131,6 +133,12 @@ export const PredictionCenterPage: React.FC = () => {
               ))}
             </div>
           </div>
+
+          {/* Combined Category Predictions Panel */}
+          <CombinedCategoryPredictionPanel />
+
+          {/* Hot / Cold Trend Analysis Panel */}
+          <HotColdTrendPanel />
 
           {/* Category Predictions Detailed List */}
           <div className="rounded-2xl border border-[#232D3F] bg-[#161D29] p-6 shadow-xl space-y-4">

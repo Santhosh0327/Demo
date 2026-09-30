@@ -105,3 +105,23 @@ export function getOppositePockets(numStr: string, wheelType: WheelType): string
     return [opp];
   }
 }
+
+/**
+ * Returns numeric value for sorting roulette pocket strings ascending:
+ * '0' -> -1, '00' -> -0.5, '1'..'36' -> 1..36
+ */
+export function getPocketNumericValue(numStr: string): number {
+  if (numStr === '0') return -1;
+  if (numStr === '00') return -0.5;
+  const n = Number(numStr);
+  return isNaN(n) ? 999 : n;
+}
+
+/**
+ * Sorts array of roulette pocket strings in ascending numerical order:
+ * European: '0', '1', '2', ..., '36'
+ * American: '0', '00', '1', '2', ..., '36'
+ */
+export function sortRouletteNumbersAscending(numbers: string[]): string[] {
+  return [...numbers].sort((a, b) => getPocketNumericValue(a) - getPocketNumericValue(b));
+}

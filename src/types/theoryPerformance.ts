@@ -41,6 +41,8 @@ export interface TheoryEvaluationRecord {
   result: TheoryOutcomeResult;
   currentStreak: number;
   longestStreak: number;
+  currentMissStreak?: number;
+  longestMissStreak?: number;
   timestamp: number;
   runningHits: number;
   runningTotal: number;
@@ -62,6 +64,8 @@ export interface TheoryPerformanceStats {
   coverageDiffPct: number; // hitRatePercentage - theoreticalCoveragePct
   currentStreak: number;
   longestStreak: number;
+  currentMissStreak?: number;
+  longestMissStreak?: number;
   latestWinningNumber: string | null;
   latestOutcome: TheoryOutcomeResult;
   latestTimestamp: number;

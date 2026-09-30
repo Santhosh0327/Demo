@@ -21,6 +21,9 @@ import {
   computeCandidateSnapshot,
   evaluateSpinAgainstSnapshot,
   recomputeSessionHistory,
+  calculateSetRetentionRate,
+  calculateStreakDistribution,
+  calculateAgreementDistribution,
 } from '../utils/candidateTracker';
 import { CandidateMethodId } from '../utils/candidateEngineLab';
 import { recomputeTheorySessionHistory } from '../utils/theoryTracker';
@@ -56,6 +59,12 @@ interface RouletteStore {
   evaluationTargetFilter: EvaluationTargetFilter;
   pnlConfig: PnlConfig;
 
+  // Spin Processing Lock & Sequential Transaction Queue
+  isProcessingSpin: boolean;
+  processingMessage: string | null;
+  settledSpinKeys: Set<string>;
+  systemIntegrityPanelOpen: boolean;
+
   // Theory-Wise Performance State
   theorySnapshots: Record<CandidateMethodId, TheorySnapshotRecord[]>;
   theoryEvaluations: Record<CandidateMethodId, TheoryEvaluationRecord[]>;
@@ -70,6 +79,7 @@ interface RouletteStore {
   setWheelType: (wheelType: WheelType) => Promise<void>;
   activatePredictions: () => Promise<boolean>;
   addSpin: (numberStr: string, source?: SpinItem['source']) => Promise<void>;
+  processConfirmedSpin: (numberStr: string, source?: SpinItem['source']) => Promise<void>;
   undoLastSpin: () => Promise<void>;
   updateSpin: (spinId: string, newNumber: string) => Promise<void>;
   deleteSpin: (spinId: string) => Promise<void>;
@@ -81,6 +91,7 @@ interface RouletteStore {
   updatePnlConfig: (config: Partial<PnlConfig>) => Promise<void>;
   toggleSidebar: () => void;
   setSidebarOpen: (open: boolean) => void;
+  toggleSystemIntegrityPanel: () => void;
   showToast: (text: string, type?: 'success' | 'error' | 'info') => void;
   clearToast: () => void;
 }
@@ -97,10 +108,19 @@ const DEFAULT_STATS: ConsolidatedPerformanceStats = {
   totalMisses: 0,
   totalUnverified: 0,
   hitRatePercentage: 0,
+  observedHitRate: 0,
+  candidateCoverage: 18 / 37,
+  maxDrawdown: 0,
+  runningPeak: 0,
+  setRetentionRate: 1.0,
+  streakDistribution: { miss1Count: 0, miss2Count: 0, miss3Count: 0, miss4Count: 0, miss5PlusCount: 0 },
+  agreementDistribution: {},
   latestEvaluatedVersion: null,
   latestEvaluatedSetSize: 0,
   latestEvaluatedFilter: null,
   pnlSummary: computePnlSummaryStats([], DEFAULT_PNL_CONFIG),
+  preSpinSnapshot: null,
+  predictionCycle: null,
 };
 
 export const useRouletteStore = create<RouletteStore>((set, get) => ({
@@ -117,6 +137,12 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
   toast: null,
   lastSpinTimestamp: 0,
 
+  // Spin Processing Lock & Queue State Defaults
+  isProcessingSpin: false,
+  processingMessage: null,
+  settledSpinKeys: new Set<string>(),
+  systemIntegrityPanelOpen: false,
+
   // Candidate Tracker & Activation defaults
   isAutoModeActive: false,
   engineState: 'NOT_STARTED',
@@ -124,7 +150,16 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
   latestSnapshot: null,
   previousSnapshot: null,
   evaluations: [],
-  performanceStats: { ...DEFAULT_STATS },
+  performanceStats: {
+    ...DEFAULT_STATS,
+    observedHitRate: 0,
+    candidateCoverage: 18 / 37,
+    maxDrawdown: 0,
+    runningPeak: 10000,
+    setRetentionRate: 1.0,
+    streakDistribution: { miss1Count: 0, miss2Count: 0, miss3Count: 0, miss4Count: 0, miss5PlusCount: 0 },
+    agreementDistribution: {},
+  },
   evaluationTargetFilter: 'top18',
   pnlConfig: DEFAULT_PNL_CONFIG,
 
@@ -457,90 +492,107 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
   },
 
   addSpin: async (numberStr: string, source: SpinItem['source'] = 'manual') => {
-    const now = Date.now();
+    await get().processConfirmedSpin(numberStr, source);
+  },
+
+  processConfirmedSpin: async (numberStr: string, source: SpinItem['source'] = 'manual') => {
     const {
+      isProcessingSpin,
       activeSessionId,
       spins,
-      currentPrediction,
       wheelType,
-      algorithmWeights,
-      windowSize,
-      predictions,
       lastSpinTimestamp,
-      latestSnapshot,
-      performanceStats,
-      evaluations,
-      evaluationTargetFilter,
       isAutoModeActive,
+      settledSpinKeys,
     } = get();
 
     if (!activeSessionId) return;
 
-    // Guard: valid pocket string
     if (!isValidRouletteNumber(numberStr, wheelType)) {
-      console.warn(`[addSpin] Rejected invalid spin value: "${numberStr}" for ${wheelType} roulette`);
+      console.warn(`[processConfirmedSpin] Rejected invalid spin value: "${numberStr}" for ${wheelType} roulette`);
       get().showToast(`Invalid spin value "${numberStr}" — must be 0-36${wheelType === 'American' ? ' or 00' : ''}`, 'error');
-      if (isAutoModeActive) set({ candidateUpdateStatus: 'UPDATE_FAILED' });
       return;
     }
 
-    // Double-click guard
+    const now = Date.now();
     if (source === 'manual' && now - lastSpinTimestamp < 150) {
       return;
     }
 
-    set({ lastSpinTimestamp: now });
-
-    const spinId = `spin_${now}_idx${spins.length + 1}`;
-    const newSpin: SpinItem = {
-      id: spinId,
-      sessionId: activeSessionId,
-      number: numberStr,
-      timestamp: now,
-      source,
-    };
-
-    // If Predictions are NOT active yet: enter into history without evaluating or calculating predictions
-    if (!isAutoModeActive) {
-      await db.spins.add(newSpin);
-      const updatedSpins = [...spins, newSpin];
-      set({ spins: updatedSpins });
+    if (isProcessingSpin) {
+      console.warn('[processConfirmedSpin] Spin processing lock active. Request queued/blocked.');
+      get().showToast('PROCESSING RESULT...', 'info');
       return;
     }
 
-    // Auto Mode IS active: Execute pre-spin evaluation & fresh snapshot generation
-    set({ candidateUpdateStatus: 'RESULT_CONFIRMED' });
-
-    // 1. Retrieve latest valid pre-spin candidate snapshot & evaluate
-    const preSpinSnapshot = latestSnapshot;
-    const evalRecord = evaluateSpinAgainstSnapshot(
-      newSpin,
-      spins.length + 1,
-      preSpinSnapshot,
-      performanceStats.currentStreak,
-      performanceStats.longestStreak,
-      performanceStats.pnlSummary?.cumulativePnl ?? 0
-    );
-
-    await db.consolidatedEvaluations.add(evalRecord);
-    const updatedEvaluations = [...evaluations, evalRecord];
-
-    let updatedPredictions = [...predictions];
-    if (currentPrediction) {
-      const resolved = resolvePrediction(currentPrediction, numberStr, spinId);
-      await db.predictions.add(resolved);
-      updatedPredictions.push(resolved);
-      newSpin.snapshotId = resolved.id;
-    }
-
-    // Append spin to history
-    await db.spins.add(newSpin);
-    const updatedSpins = [...spins, newSpin];
-
-    // 2. Set status CALCULATING & compute next candidate snapshot
-    set({ candidateUpdateStatus: 'CALCULATING' });
+    set({ isProcessingSpin: true, processingMessage: 'PROCESSING RESULT...', lastSpinTimestamp: now });
 
     try {
+      const spinId = `spin_${now}_idx${spins.length + 1}`;
+      const latestSnapshot = get().latestSnapshot;
+      const betPlanId = latestSnapshot?.betPlanSnapshot?.id || latestSnapshot?.id || 'none';
+      const settlementKey = `${activeSessionId}_spin${spins.length + 1}_bet_${betPlanId}`;
+
+      if (settledSpinKeys.has(settlementKey)) {
+        console.warn(`[DUPLICATE SETTLEMENT PREVENTED] Key ${settlementKey} already settled.`);
+        set({ isProcessingSpin: false, processingMessage: null });
+        return;
+      }
+
+      const updatedSettledKeys = new Set(settledSpinKeys);
+      updatedSettledKeys.add(settlementKey);
+
+      const newSpin: SpinItem = {
+        id: spinId,
+        sessionId: activeSessionId,
+        number: numberStr,
+        timestamp: now,
+        source,
+      };
+
+      if (!isAutoModeActive) {
+        await db.spins.add(newSpin);
+        const updatedSpins = [...spins, newSpin];
+        set({
+          spins: updatedSpins,
+          settledSpinKeys: updatedSettledKeys,
+          isProcessingSpin: false,
+          processingMessage: null,
+        });
+        return;
+      }
+
+      set({ candidateUpdateStatus: 'RESULT_CONFIRMED' });
+
+      // 1. Evaluate spin against pre-spin snapshot
+      const preSpinSnapshot = latestSnapshot;
+      const evalRecord = evaluateSpinAgainstSnapshot(
+        newSpin,
+        spins.length + 1,
+        preSpinSnapshot,
+        get().performanceStats.currentStreak,
+        get().performanceStats.longestStreak,
+        get().performanceStats.pnlSummary?.cumulativePnl ?? 0,
+        get().performanceStats.currentMissStreak ?? 0,
+        get().performanceStats.longestMissStreak ?? 0
+      );
+
+      await db.consolidatedEvaluations.add(evalRecord);
+      const updatedEvaluations = [...get().evaluations, evalRecord];
+
+      let updatedPredictions = [...get().predictions];
+      if (get().currentPrediction) {
+        const resolved = resolvePrediction(get().currentPrediction!, numberStr, spinId);
+        await db.predictions.add(resolved);
+        updatedPredictions.push(resolved);
+        newSpin.snapshotId = resolved.id;
+      }
+
+      await db.spins.add(newSpin);
+      const updatedSpins = [...spins, newSpin];
+
+      set({ candidateUpdateStatus: 'CALCULATING' });
+
       const session = await db.sessions.get(activeSessionId);
       const cutoff = session?.activationCutoffIndex ?? 0;
       const recomputedTheory = recomputeTheorySessionHistory(
@@ -556,14 +608,19 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         activeSessionId,
         updatedSpins,
         wheelType,
-        evaluationTargetFilter,
+        get().evaluationTargetFilter,
         preSpinSnapshot,
         get().pnlConfig
       );
 
       await db.consolidatedSnapshots.add(nextSnapshot);
 
-      const nextPrediction = generateCandidatePrediction(updatedSpins, wheelType, algorithmWeights, windowSize);
+      const nextPrediction = generateCandidatePrediction(
+        updatedSpins,
+        wheelType,
+        get().algorithmWeights,
+        get().windowSize
+      );
 
       const evaluatedRecords = updatedEvaluations.filter((e) => e.result === 'HIT' || e.result === 'MISS');
       const totalHits = evaluatedRecords.filter((e) => e.result === 'HIT').length;
@@ -571,23 +628,38 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       const totalUnverified = updatedEvaluations.filter((e) => e.result === 'UNVERIFIED').length;
       const totalEvaluatedSpins = evaluatedRecords.length;
       const hitRatePercentage = totalEvaluatedSpins > 0 ? (totalHits / totalEvaluatedSpins) * 100 : 0;
+      const observedHitRate = totalEvaluatedSpins > 0 ? totalHits / totalEvaluatedSpins : 0;
 
       const pnlRecords = updatedEvaluations.map((e) => e.pnlRecord).filter((p): p is NonNullable<typeof p> => p !== null && p !== undefined);
+      const pnlSummary = computePnlSummaryStats(pnlRecords, get().pnlConfig);
 
       const newStats: ConsolidatedPerformanceStats = {
         latestSpinNumber: numberStr,
         latestResult: evalRecord.result,
         currentStreak: evalRecord.currentStreak,
         longestStreak: evalRecord.longestStreak,
+        currentMissStreak: evalRecord.currentMissStreak,
+        longestMissStreak: evalRecord.longestMissStreak,
         totalEvaluatedSpins,
         totalHits,
         totalMisses,
         totalUnverified,
         hitRatePercentage,
+        observedHitRate,
+        candidateCoverage: nextSnapshot.targetSetSize / (wheelType === 'American' ? 38 : 37),
+        maxDrawdown: pnlSummary.maxDrawdown,
+        runningPeak: pnlSummary.runningPeak,
+        setRetentionRate: calculateSetRetentionRate(preSpinSnapshot?.targetNumbers, nextSnapshot.targetNumbers),
+        streakDistribution: calculateStreakDistribution(updatedEvaluations),
+        agreementDistribution: calculateAgreementDistribution(
+          nextSnapshot.allUnionNumbers ? nextSnapshot.allUnionNumbers.map(() => ({ agreementCount: 1 })) : []
+        ),
         latestEvaluatedVersion: evalRecord.snapshotVersion,
         latestEvaluatedSetSize: evalRecord.evaluatedSetSize,
         latestEvaluatedFilter: evalRecord.evaluatedFilter,
-        pnlSummary: computePnlSummaryStats(pnlRecords, get().pnlConfig),
+        pnlSummary,
+        preSpinSnapshot: nextSnapshot.preSpinSnapshot || null,
+        predictionCycle: nextSnapshot.predictionCycle || null,
       };
 
       set({
@@ -602,10 +674,14 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         theoryEvaluations: recomputedTheory.theoryEvaluations,
         theoryStats: recomputedTheory.theoryStats,
         candidateUpdateStatus: 'NEXT_SPIN_READY',
+        settledSpinKeys: updatedSettledKeys,
+        isProcessingSpin: false,
+        processingMessage: null,
       });
     } catch (err) {
-      console.error('[addSpin] Failed to compute candidate snapshot:', err);
-      set({ candidateUpdateStatus: 'UPDATE_FAILED' });
+      console.error('[processConfirmedSpin] Error processing spin transaction:', err);
+      set({ candidateUpdateStatus: 'UPDATE_FAILED', isProcessingSpin: false, processingMessage: null });
+      get().showToast('Error processing spin transaction', 'error');
     }
   },
 
@@ -1012,6 +1088,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
 
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
   setSidebarOpen: (open: boolean) => set({ sidebarOpen: open }),
+  toggleSystemIntegrityPanel: () => set((state) => ({ systemIntegrityPanelOpen: !state.systemIntegrityPanelOpen })),
 
   showToast: (text: string, type: 'success' | 'error' | 'info' = 'info') => {
     set({ toast: { text, type } });

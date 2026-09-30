@@ -162,7 +162,7 @@ describe('buildTheoryUnion — unavailable theory exclusion', () => {
     const union = buildTheoryUnion(allMethods, 'European');
     expect(union.applicableTheoryCount).toBe(0);
     expect(union.allUnionPockets.length).toBe(0);
-    expect(union.unavailableTheoryIds.length).toBe(8);
+    expect(union.unavailableTheoryIds.length).toBe(13);
   });
 });
 

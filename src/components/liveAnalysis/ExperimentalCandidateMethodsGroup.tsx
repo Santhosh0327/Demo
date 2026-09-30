@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CandidateMethodId, CandidateSnapshotRecord } from '../../utils/candidateEngineLab';
 import { SpinChip } from '../common/SpinChip';
+import { sortRouletteNumbersAscending } from '../../utils/rouletteRules';
 import { ChevronDown, ChevronUp, Layers, Sparkles } from 'lucide-react';
 
 interface ExperimentalCandidateMethodsGroupProps {
@@ -9,44 +10,74 @@ interface ExperimentalCandidateMethodsGroupProps {
 
 const METHOD_DETAILS: Record<CandidateMethodId, { name: string; tag: string; description: string }> = {
   frequency: {
-    name: '1. Frequency-Based 18-Set',
-    tag: 'Frequency Rank',
-    description: 'Selects top 18 numbers with the highest historical count in current session cutoff.',
+    name: '1. Frequency Analysis',
+    tag: 'Core Frequency',
+    description: 'Selects top pockets with highest historical occurrence rate in session history.',
   },
   recency: {
-    name: '2. Recency-Based 18-Set',
-    tag: 'Recency Rank',
-    description: 'Selects the 18 numbers that occurred most recently in chronological history.',
+    name: '2. Recency / Gap Analysis',
+    tag: 'Core Recency',
+    description: 'Selects pockets based on spins since last appearance and historical gap metrics.',
   },
   transition: {
-    name: '3. Transition-Based 18-Set',
-    tag: 'Markov 1st Order',
-    description: 'Selects top 18 numbers with highest transition count following last winning spin.',
+    name: '3. Single-Number Transition',
+    tag: 'Core Transition',
+    description: 'Selects pockets with highest 1st-order historical transition rates following last spin.',
   },
   wheel_neighbour: {
-    name: '4. Wheel-Neighbour-Based 18-Set',
-    tag: 'Physical Radius',
-    description: 'Selects 18 pockets adjacent to last winning pocket on physical wheel track.',
+    name: '4. Wheel-Neighbour Analysis',
+    tag: 'Physical Layout',
+    description: 'Selects physical wheel pockets adjacent to recent outcomes on circular track.',
   },
   opposite_pocket: {
-    name: '5. Opposite-Pocket-Based 18-Set',
-    tag: 'Diametric Sector',
-    description: 'Selects 18 pockets centered around exact diametrically opposite wheel pocket.',
+    name: '5. Opposite Region Analysis',
+    tag: 'Diametric Track',
+    description: 'Selects physical pockets diametrically opposite to recent winning pockets.',
   },
   sector: {
-    name: '6. Sector-Based 18-Set',
-    tag: 'French / Quadrants',
-    description: 'Selects top 18 pockets from Voisins du Zéro (EU) or wheel quadrants (US).',
+    name: '6. Wheel Sector Analysis',
+    tag: 'French Sectors',
+    description: 'Selects top pockets from active physical wheel sectors (Voisins, Tiers, Orphelins).',
   },
   bayesian: {
-    name: '7. Bayesian-Smoothed 18-Set',
-    tag: 'Laplace Prior (alpha=1)',
-    description: 'Selects top 18 numbers ranked by Laplace-smoothed posterior probabilities.',
+    name: '7. Bayesian Smoothing',
+    tag: 'Prior Regularization',
+    description: 'Selects top pockets using Laplace-smoothed posterior probability estimation.',
+  },
+  hot_cold: {
+    name: '8. Hot / Cold Trend Analysis',
+    tag: 'Multi-Window Trend',
+    description: 'Ranks pockets across rolling L10, L20, L50 acceleration and momentum scores.',
+  },
+  rolling_window: {
+    name: '9. Rolling Window Shift',
+    tag: 'Distribution Shift',
+    description: 'Tracks rising and falling pocket representations across moving observation windows.',
+  },
+  ewma: {
+    name: '10. EWMA Time-Decay',
+    tag: 'Exponential Decay',
+    description: 'Applies exponential weighting (alpha=0.08) favoring recent outcome history.',
+  },
+  wheel_distance: {
+    name: '11. Wheel Distance Jump',
+    tag: 'Physical Circular Jump',
+    description: 'Analyzes physical circular pocket distance jump distributions between consecutive spins.',
+  },
+  sector_transition: {
+    name: '12. Sector Transition Matrix',
+    tag: 'Physical Sector Shift',
+    description: 'Maps physical sector to sector transition probabilities across consecutive outcomes.',
+  },
+  markov: {
+    name: '13. Markov Conditional Model',
+    tag: 'Conditional Chain',
+    description: 'Evaluates conditional state transitions (abstains if history sample < 2).',
   },
   weighted_ensemble: {
-    name: '8. Configurable Weighted Ensemble 18-Set',
-    tag: 'Ensemble Combination',
-    description: 'Blends Frequency, Recency, Transition, Wheel Physics and Bayesian scores into unified set.',
+    name: '14. Configurable Weighted Ensemble',
+    tag: 'Ensemble Aggregation',
+    description: 'Family-normalized ensemble combining all 13 analytical method outputs.',
   },
 };
 
@@ -63,6 +94,12 @@ export const ExperimentalCandidateMethodsGroup: React.FC<ExperimentalCandidateMe
     'opposite_pocket',
     'sector',
     'bayesian',
+    'hot_cold',
+    'rolling_window',
+    'ewma',
+    'wheel_distance',
+    'sector_transition',
+    'markov',
     'weighted_ensemble',
   ];
 
@@ -106,11 +143,12 @@ export const ExperimentalCandidateMethodsGroup: React.FC<ExperimentalCandidateMe
               const info = METHOD_DETAILS[key];
               const snapshot = allMethods[key];
               const numbers = snapshot?.selectedNumbers || [];
+              const displayNumbers = sortRouletteNumbersAscending(numbers);
 
               return (
                 <div
                   key={key}
-                  className="rounded-xl bg-[#161D29] border border-[#232D3F] p-4 space-y-3 hover:border-slate-700 transition-all"
+                  className="rounded-xl bg-[#161D29] border border-[#232D3F] p-4 space-y-3 hover:border-slate-700 transition-all overflow-hidden"
                 >
                   <div className="flex items-center justify-between border-b border-[#232D3F] pb-2">
                     <div>
@@ -124,8 +162,10 @@ export const ExperimentalCandidateMethodsGroup: React.FC<ExperimentalCandidateMe
 
                   {numbers.length === 18 ? (
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      {numbers.map((n, idx) => (
-                        <SpinChip key={`${key}_${n}_${idx}`} number={n} size="sm" />
+                      {displayNumbers.map((n) => (
+                        <div key={`${key}_${n}`}>
+                          <SpinChip number={n} size="sm" />
+                        </div>
                       ))}
                     </div>
                   ) : (

@@ -8,6 +8,8 @@ import {
   getParity,
   getRange,
   getOppositePockets,
+  getPocketNumericValue,
+  sortRouletteNumbersAscending,
 } from '../utils/rouletteRules';
 
 describe('Roulette Wheel Rules & Category Exclusions', () => {
@@ -59,5 +61,34 @@ describe('Roulette Wheel Rules & Category Exclusions', () => {
     const opps = getOppositePockets('0', 'American');
     expect(opps.length).toBe(1);
     expect(opps).toEqual(['00']);
+  });
+
+  describe('sortRouletteNumbersAscending', () => {
+    it('sorts European pockets in ascending numerical order (0, 1, 2... 36)', () => {
+      const input = ['36', '0', '12', '1', '23', '4'];
+      const sorted = sortRouletteNumbersAscending(input);
+      expect(sorted).toEqual(['0', '1', '4', '12', '23', '36']);
+    });
+
+    it('sorts American pockets with 00 treated as distinct between 0 and 1', () => {
+      const input = ['26', '30', '00', '10', '0', '2', '25'];
+      const sorted = sortRouletteNumbersAscending(input);
+      expect(sorted).toEqual(['0', '00', '2', '10', '25', '26', '30']);
+    });
+
+    it('does NOT mutate the original input array', () => {
+      const input = ['15', '2', '0'];
+      const copy = [...input];
+      const sorted = sortRouletteNumbersAscending(input);
+      expect(input).toEqual(copy);
+      expect(sorted).toEqual(['0', '2', '15']);
+    });
+
+    it('handles numeric sorting values cleanly', () => {
+      expect(getPocketNumericValue('0')).toBe(-1);
+      expect(getPocketNumericValue('00')).toBe(-0.5);
+      expect(getPocketNumericValue('1')).toBe(1);
+      expect(getPocketNumericValue('36')).toBe(36);
+    });
   });
 });

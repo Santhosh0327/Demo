@@ -11,6 +11,99 @@ export interface SpinItem {
   snapshotId?: string; // snapshot created prior to this spin
 }
 
+export type CycleStatus =
+  | 'PREDICTION_READY'
+  | 'WAITING_FOR_RESULT'
+  | 'RESULT_RECEIVED'
+  | 'EVALUATED'
+  | 'SETTLED'
+  | 'NEXT_PREDICTION_CALCULATED'
+  | 'COMPLETE';
+
+export interface PredictionCycle {
+  cycleId: string;
+  sessionId: string;
+  variant: WheelType;
+  historyVersion: number;
+  historyCutoff: number;
+  predictionSnapshotId: string;
+  betPlanSnapshotId: string;
+  targetSpinIndex: number;
+  status: CycleStatus;
+}
+
+export interface PreSpinSnapshot {
+  snapshotId: string;
+  cycleId: string;
+  sessionId: string;
+  variant: WheelType;
+  targetSpinIndex: number;
+  historyCutoff: number;
+  calculationVersion: number;
+  sets: {
+    top18: string[];
+    allUnion: string[];
+    ge2: string[];
+    ge4: string[];
+    allApplicable: string[];
+  };
+  evaluationTarget: {
+    sourceId: string;
+    exactNumbers: string[];
+  };
+  pnlPlan: {
+    mode: BetPlanMode;
+    enabledLegs: string[];
+    numberLeg: {
+      exactNumbers: string[];
+      stakePerNumber: number;
+      totalExposure: number;
+      payoutFormat: PayoutFormat;
+      payoutValue: number;
+    };
+    dozenLeg: {
+      selectedDozens: DozenId[];
+      stakePerDozen: number;
+      totalExposure: number;
+      payoutFormat: PayoutFormat;
+      payoutValue: number;
+    };
+    columnLeg: {
+      selectedColumns: ColumnId[];
+      stakePerColumn: number;
+      totalExposure: number;
+      payoutFormat: PayoutFormat;
+      payoutValue: number;
+    };
+    colorLeg: {
+      selectedColor: ColorChoice;
+      isTieSkipped: boolean;
+      colorStake: number;
+      totalExposure: number;
+      payoutFormat: PayoutFormat;
+      payoutValue: number;
+    };
+    payoutRules: Record<string, { payoutFormat: PayoutFormat; payoutValue: number }>;
+    totalStake: number;
+  };
+}
+
+export interface LedgerEntry {
+  spinId: string;
+  spinIndex: number;
+  spinNumber: string;
+  totalStake: number;
+  totalGrossReturn: number;
+  netPnL: number;
+  numberLegNet: number;
+  dozenLegNet: number;
+  columnLegNet: number;
+  colorLegNet: number;
+  cumulativeNetPnL: number;
+  trackingBalance: number;
+  timestamp: number;
+}
+
 export type PredictionEngineState =
   | 'NOT_STARTED'
   | 'INSUFFICIENT_HISTORY'
@@ -142,7 +235,7 @@ export interface TrackingMetrics {
     snapshotTimestamp?: number;
     snapshotCutoff?: number;
     candidateNumbers?: string[];
-    verificationStatus?: 'VERIFIED_HIT' | 'VERIFIED_MISS' | 'NOT_EVALUATED' | 'UNVERIFIED';
+    verificationStatus?: 'VERIFIED_HIT' | 'VERIFIED_MISS' | 'NOT_EVALUATED' | 'UNVERIFIED' | 'REPAIRED_HIT' | 'REPAIRED_MISS';
   }[];
 }
 
@@ -154,22 +247,146 @@ export type CandidateUpdateStatus =
   | 'NEXT_SPIN_READY'
   | 'UPDATE_FAILED';
 
-export type EvaluationTargetFilter = 'top18' | 'all' | 'min2' | 'min4' | 'all_applicable';
+export type EvaluationTargetFilter =
+  | 'top18'
+  | 'all'
+  | 'min2'
+  | 'min4'
+  | 'all_applicable'
+  | 'ge2_families'
+  | 'ge3_families'
+  | 'setA'
+  | 'setB'
+  | 'setC'
+  | 'consensus2of3'
+  | 'consensus3of3';
 
 export type PayoutFormat = 'total_return' | 'net_winnings';
 
+import type { DozenId, ColumnId, ColorChoice } from '../utils/combinedCategoryEngine';
+
+export type BetPlanMode = 'NUMBERS_ONLY' | 'SETS_ONLY' | 'COLOR_ONLY' | 'COMBINED';
+export type NumberLegSource = 'follow_current' | EvaluationTargetFilter | 'ge2' | 'ge4' | 'allUnion' | 'allApplicable';
+export type DozenLegSelection = 'dozen1' | 'dozen2' | 'both';
+export type ColumnLegSelection = 'col1' | 'col2' | 'both';
+export type RulePreset = 'STANDARD_ROULETTE' | 'CUSTOM';
+
+export interface NumberLegConfig {
+  enabled: boolean;
+  source: NumberLegSource;
+  stakePerNumber?: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+}
+
+export interface DozenLegConfig {
+  enabled: boolean;
+  selection: DozenLegSelection;
+  stakePerDozen?: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+}
+
+export interface ColumnLegConfig {
+  enabled: boolean;
+  selection: ColumnLegSelection;
+  stakePerColumn?: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+}
+
+export interface ColorLegConfig {
+  enabled: boolean;
+  colorStake?: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+}
+
 export interface PnlConfig {
+  pnlMode: BetPlanMode;
   gameName?: string;
   currency: string;
   startingBankroll?: number;
-  payoutFormat: PayoutFormat;
+  rulePreset: RulePreset;
+  pnlTrackingEnabled: boolean;
+  isConfigured?: boolean;
+
+  numberLeg: NumberLegConfig;
+  dozenLeg: DozenLegConfig;
+  columnLeg: ColumnLegConfig;
+  colorLeg: ColorLegConfig;
+
+  // Legacy compatibility fields
+  payoutFormat?: PayoutFormat;
   payoutValue?: number;
   stakePerNumber?: number;
   totalStakeBudget?: number;
-  selectedCoverage: EvaluationTargetFilter;
+  selectedCoverage?: EvaluationTargetFilter;
   requestedCoverageCount?: number;
-  pnlTrackingEnabled: boolean;
-  isConfigured?: boolean;
+}
+
+export interface NumberLegSnapshot {
+  enabled: boolean;
+  source: NumberLegSource;
+  candidateNumbers: string[];
+  candidateCount: number;
+  stakePerNumber: number;
+  totalExposure: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+  possibleReturn: number;
+  possibleNetProfit: number;
+}
+
+export interface DozenLegSnapshot {
+  enabled: boolean;
+  selection: DozenLegSelection;
+  selectedDozens: DozenId[];
+  stakePerDozen: number;
+  totalExposure: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+  possibleReturnPerHit: number;
+}
+
+export interface ColumnLegSnapshot {
+  enabled: boolean;
+  selection: ColumnLegSelection;
+  selectedColumns: ColumnId[];
+  stakePerColumn: number;
+  totalExposure: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+  possibleReturnPerHit: number;
+}
+
+export interface ColorLegSnapshot {
+  enabled: boolean;
+  selectedColor: ColorChoice;
+  isTieSkipped: boolean;
+  colorStake: number;
+  totalExposure: number;
+  payoutValue: number;
+  payoutFormat: PayoutFormat;
+  possibleReturn: number;
+  possibleNetProfit: number;
+}
+
+export interface BetPlanSnapshot {
+  id: string;
+  sessionId: string;
+  spinCutoffIndex: number;
+  predictionSnapshotId: string | null;
+  mode: BetPlanMode;
+  numberLeg: NumberLegSnapshot;
+  dozenLeg: DozenLegSnapshot;
+  columnLeg: ColumnLegSnapshot;
+  colorLeg: ColorLegSnapshot;
+  totalSpinExposure: number;
+  trackingBalanceBeforeSpin: number;
+  timestamp: number;
+  currency: string;
+  isConfigured: boolean;
 }
 
 export interface CoverageCalculationResult {
@@ -197,6 +414,7 @@ export interface PnlSnapshotData {
   possibleNetLoss: number;
   isCoverageAvailable: boolean;
   statusMessage?: string;
+  betPlanSnapshot?: BetPlanSnapshot;
   selectedPnl?: {
     coverage: string;
     numberCount: number;
@@ -214,20 +432,89 @@ export interface PnlSnapshotData {
   };
 }
 
+export interface NumberLegSettlement {
+  enabled: boolean;
+  candidateNumbers: string[];
+  isHit: boolean;
+  exposure: number;
+  returnAmount: number;
+  netPnl: number;
+}
+
+export interface DozenLegSettlement {
+  enabled: boolean;
+  selectedDozens: DozenId[];
+  actualDozen: DozenId | null;
+  winningDozens: DozenId[];
+  exposure: number;
+  returnAmount: number;
+  netPnl: number;
+}
+
+export interface ColumnLegSettlement {
+  enabled: boolean;
+  selectedColumns: ColumnId[];
+  actualColumn: ColumnId | null;
+  winningColumns: ColumnId[];
+  exposure: number;
+  returnAmount: number;
+  netPnl: number;
+}
+
+export interface ColorLegSettlement {
+  enabled: boolean;
+  selectedColor: ColorChoice;
+  actualColor: 'red' | 'black' | 'green';
+  isHit: boolean;
+  isTieSkipped: boolean;
+  exposure: number;
+  returnAmount: number;
+  netPnl: number;
+}
+
 export interface PnlEvaluationRecord {
   spinId: string;
   spinNumber: string;
   spinIndex: number;
-  isCovered: boolean;
-  coveredReturn: number;
-  totalStake: number;
-  stakePerNumber: number;
-  payoutValue: number;
-  realizedPnl: number;
+  snapshotId: string;
+  mode: BetPlanMode;
+  numberSettlement: NumberLegSettlement;
+  dozenSettlement: DozenLegSettlement;
+  columnSettlement: ColumnLegSettlement;
+  colorSettlement: ColorLegSettlement;
+  totalSpinExposure: number;
+  totalSpinReturn: number;
+  spinNetPnl: number;
   cumulativePnl: number;
   currentBankroll: number;
   snapshotVersion: number;
   currency: string;
+  timestamp: number;
+
+  // Legacy fields for backward compatibility
+  isCovered?: boolean;
+  coveredReturn?: number;
+  totalStake?: number;
+  stakePerNumber?: number;
+  payoutValue?: number;
+  realizedPnl?: number;
+}
+
+export interface ComponentPnlBreakdown {
+  staked: number;
+  returned: number;
+  netPnl: number;
+  evaluatedSpins: number;
+  wins: number;
+  losses: number;
+}
+
+export interface StreakDistribution {
+  miss1Count: number;
+  miss2Count: number;
+  miss3Count: number;
+  miss4Count: number;
+  miss5PlusCount: number;
 }
 
 export interface PnlSummaryStats {
@@ -235,12 +522,25 @@ export interface PnlSummaryStats {
   cumulativePnl: number;
   currentBankroll: number;
   startingBankroll: number;
+  runningPeak: number;
+  maxDrawdown: number;
   totalPnlSpins: number;
-  totalEvaluatedSpins?: number;
-  totalWinningSpins: number;
-  totalLosingSpins: number;
+  totalEvaluatedSpins: number;
+  totalStakedAllSpins: number;
+  totalReturnedAllSpins: number;
+  ledger: LedgerEntry[];
   currency: string;
-  isConfigured?: boolean;
+  isConfigured: boolean;
+
+  numberPnl: ComponentPnlBreakdown;
+  dozenPnl: ComponentPnlBreakdown;
+  columnPnl: ComponentPnlBreakdown;
+  colorPnl: ComponentPnlBreakdown;
+  combinedTotalPnl: ComponentPnlBreakdown;
+
+  // Legacy fields for backward compatibility
+  totalWinningSpins?: number;
+  totalLosingSpins?: number;
 }
 
 export interface CandidateSnapshotRecord {
@@ -258,11 +558,25 @@ export interface CandidateSnapshotRecord {
     all_applicable: string[];
     top18: string[];
   };
+  sets?: {
+    top18: string[];
+    allUnion: string[];
+    ge2: string[];
+    ge4: string[];
+    allApplicable: string[];
+  };
   targetFilter: EvaluationTargetFilter;
   targetNumbers: string[];
   targetSetSize: number;
   isRecalculatedUnchanged?: boolean;
+  comparisonByFilter?: Record<EvaluationTargetFilter, import('../utils/candidateDiff').CandidateSetDiff>;
   pnlData?: PnlSnapshotData;
+  betPlanSnapshot?: BetPlanSnapshot | null;
+  preSpinSnapshot?: PreSpinSnapshot | null;
+  predictionCycle?: PredictionCycle | null;
+  categorySnapshot?: import('../utils/combinedCategoryEngine').CategorySnapshotData | null;
+  v2PatternOutput?: import('../utils/patternEngineV2').V2PatternEngineOutput | null;
+  responsivenessDiagnostics?: import('../utils/responsivenessEngine').EngineResponsivenessDiagnostics | null;
 }
 
 export type EvaluationResult = 'HIT' | 'MISS' | 'NOT_EVALUATED' | 'UNVERIFIED';
@@ -281,11 +595,14 @@ export interface ConsolidatedEvaluationRecord {
   evaluatedNumbers: string[];
   evaluatedSetSize: number;
   result: EvaluationResult;
-  verificationStatus?: 'VERIFIED_HIT' | 'VERIFIED_MISS' | 'NOT_EVALUATED' | 'UNVERIFIED';
+  verificationStatus?: 'VERIFIED_HIT' | 'VERIFIED_MISS' | 'NOT_EVALUATED' | 'UNVERIFIED' | 'REPAIRED_HIT' | 'REPAIRED_MISS';
   currentStreak: number;
   longestStreak: number;
+  currentMissStreak?: number;
+  longestMissStreak?: number;
   timestamp: number;
   pnlRecord?: PnlEvaluationRecord | null;
+  categoryEvaluation?: import('../utils/combinedCategoryEngine').CategoryEvaluationData | null;
 }
 
 export interface ConsolidatedPerformanceStats {
@@ -293,15 +610,27 @@ export interface ConsolidatedPerformanceStats {
   latestResult: EvaluationResult;
   currentStreak: number;
   longestStreak: number;
+  currentMissStreak?: number;
+  longestMissStreak?: number;
   totalEvaluatedSpins: number;
   totalHits: number;
   totalMisses: number;
   totalUnverified?: number;
   hitRatePercentage: number;
+  observedHitRate: number; // 0..1 ratio
+  candidateCoverage: number; // e.g. 18/37 = 0.4865
+  maxDrawdown: number;
+  runningPeak: number;
+  setRetentionRate: number; // 0..1 ratio
+  streakDistribution: StreakDistribution;
+  agreementDistribution: Record<number, number>;
   latestEvaluatedVersion: number | null;
   latestEvaluatedSetSize: number;
   latestEvaluatedFilter: EvaluationTargetFilter | null;
   pnlSummary?: PnlSummaryStats;
+  categoryPerformance?: import('../utils/combinedCategoryEngine').CategoryPerformanceStats;
+  preSpinSnapshot?: PreSpinSnapshot | null;
+  predictionCycle?: PredictionCycle | null;
 }
 
 

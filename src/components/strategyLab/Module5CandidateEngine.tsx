@@ -8,6 +8,7 @@ import {
   LAB_MODEL_VERSION,
 } from '../../utils/candidateEngineLab';
 import { getPocketColor } from '../../utils/rouletteRules';
+import { runEngineWalkForwardComparison } from '../../utils/responsivenessEngine';
 
 interface Module5Props {
   spins: string[];
@@ -228,6 +229,55 @@ export const Module5CandidateEngine: React.FC<Module5Props> = ({
               );
             })}
           </div>
+
+          {/* Strategy Lab Walk-Forward Simulation Comparison (Legacy Engine vs Family-Normalized Engine) */}
+          {spins.length >= 15 && (() => {
+            const spinItems = spins.map((s, idx) => ({
+              id: `spin_${idx}`,
+              sessionId,
+              number: s,
+              timestamp: Date.now(),
+              source: 'manual' as const,
+            }));
+            const wfRes = runEngineWalkForwardComparison(spinItems, wheelType);
+
+            return (
+              <div className="mt-6 pt-6 border-t border-[#232D3F]">
+                <h4 className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mb-3">
+                  Walk-Forward Simulation: Legacy Engine vs Family-Normalized Engine
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  {/* Legacy Engine Card */}
+                  <div className="bg-[#080B12] border border-[#232D3F] rounded-xl p-4 space-y-2">
+                    <div className="flex items-center justify-between border-b border-[#1E293B] pb-2">
+                      <span className="font-bold text-slate-200">LEGACY ENGINE (13-Method Raw)</span>
+                      <span className="text-slate-400 text-[11px] font-mono">{wfRes.evaluatedSpinsCount} evaluated spins</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-slate-300">
+                      <div>Hit Rate: <strong className="text-amber-400 font-mono">{(wfRes.legacyEngine.observedHitRate * 100).toFixed(1)}%</strong></div>
+                      <div>Hits / Misses: <strong className="text-slate-100 font-mono">{wfRes.legacyEngine.hits} / {wfRes.legacyEngine.misses}</strong></div>
+                      <div>Avg Turnover: <strong className="text-emerald-400 font-mono">{wfRes.legacyEngine.avgTurnoverRate.toFixed(1)}%</strong></div>
+                      <div>Avg Retention: <strong className="text-indigo-400 font-mono">{wfRes.legacyEngine.avgRetentionRate.toFixed(1)}%</strong></div>
+                    </div>
+                  </div>
+
+                  {/* Family-Normalized Engine Card */}
+                  <div className="bg-[#080B12] border border-amber-500/30 rounded-xl p-4 space-y-2">
+                    <div className="flex items-center justify-between border-b border-[#1E293B] pb-2">
+                      <span className="font-bold text-amber-300">FAMILY-NORMALIZED ENGINE (Current)</span>
+                      <span className="text-slate-400 text-[11px] font-mono">{wfRes.evaluatedSpinsCount} evaluated spins</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-slate-300">
+                      <div>Hit Rate: <strong className="text-emerald-400 font-mono">{(wfRes.familyNormalizedEngine.observedHitRate * 100).toFixed(1)}%</strong></div>
+                      <div>Hits / Misses: <strong className="text-slate-100 font-mono">{wfRes.familyNormalizedEngine.hits} / {wfRes.familyNormalizedEngine.misses}</strong></div>
+                      <div>Avg Turnover: <strong className="text-emerald-400 font-mono">{wfRes.familyNormalizedEngine.avgTurnoverRate.toFixed(1)}%</strong></div>
+                      <div>Avg Retention: <strong className="text-indigo-400 font-mono">{wfRes.familyNormalizedEngine.avgRetentionRate.toFixed(1)}%</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       )}
     </div>

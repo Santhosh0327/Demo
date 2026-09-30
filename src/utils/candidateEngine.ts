@@ -17,6 +17,7 @@ import {
   getWheelNeighbours,
 } from './rouletteRules';
 import { calculateStatistics } from './statistics';
+import { sortNumbersDeterministically } from './candidateEngineLab';
 
 export const DEFAULT_WEIGHTS: AlgorithmWeights = {
   frequency: 25,
@@ -137,22 +138,27 @@ export function generateCandidatePrediction(
   const wSec = weights.sector / totalWeightSum;
   const wOpp = weights.opposite / totalWeightSum;
 
-  // Compute final score for each number
+  // Compute final score for each number (Full Floating-Point Precision)
+  const spinStrings = spins.map((s) => s.number);
   const candidateScores: NumberCandidateScore[] = allNumbers.map((num) => {
-    const fScore = Math.round((rawFreqScores[num] || 0) * 100);
-    const rScore = Math.round((rawRecencyScores[num] || 0) * 100);
-    const tScore = Math.round((rawTransitionScores[num] || 0) * 100);
-    const sScore = Math.round((rawSectorScores[num] || 0) * 100);
-    const oScore = Math.round((rawOppositeScores[num] || 0) * 100);
+    const fScore = (rawFreqScores[num] || 0) * 100;
+    const rScore = (rawRecencyScores[num] || 0) * 100;
+    const tScore = (rawTransitionScores[num] || 0) * 100;
+    const sScore = (rawSectorScores[num] || 0) * 100;
+    const oScore = (rawOppositeScores[num] || 0) * 100;
 
-    const totalScore = Math.round(
-      fScore * wFreq + rScore * wRec + tScore * wTrans + sScore * wSec + oScore * wOpp
-    );
+    const totalScore = fScore * wFreq + rScore * wRec + tScore * wTrans + sScore * wSec + oScore * wOpp;
 
-    let explanation = `Freq: ${fScore}%, Recency: ${rScore}%`;
-    if (tScore > 0) explanation += `, Transition match: ${tScore}%`;
-    if (sScore > 50) explanation += `, Sector cluster fit`;
-    if (oScore > 50) explanation += `, Opposite pocket bias`;
+    const fDisp = Math.round(fScore);
+    const rDisp = Math.round(rScore);
+    const tDisp = Math.round(tScore);
+    const sDisp = Math.round(sScore);
+    const oDisp = Math.round(oScore);
+
+    let explanation = `Freq: ${fDisp}%, Recency: ${rDisp}%`;
+    if (tDisp > 0) explanation += `, Transition match: ${tDisp}%`;
+    if (sDisp > 50) explanation += `, Sector cluster fit`;
+    if (oDisp > 50) explanation += `, Opposite pocket bias`;
 
     return {
       number: num,
@@ -168,11 +174,17 @@ export function generateCandidatePrediction(
     };
   });
 
-  // Sort descending by totalScore with deterministic tie-breaking (numeric string compare)
-  candidateScores.sort(
-    (a, b) => b.totalScore - a.totalScore || a.number.localeCompare(b.number, undefined, { numeric: true })
-  );
-  candidateScores.forEach((item, index) => {
+  // Sort descending by totalScore with dynamic tie-breaking using spin history recency & wheel distance
+  const scoreMap: Record<string, number> = {};
+  candidateScores.forEach((cs) => (scoreMap[cs.number] = cs.totalScore));
+  const sortedNumbers = sortNumbersDeterministically(allNumbers, scoreMap, false, spinStrings, wheelType);
+
+  const candidateScoreMap = new Map(candidateScores.map((c) => [c.number, c]));
+  const sortedCandidateScores: NumberCandidateScore[] = sortedNumbers
+    .map((num) => candidateScoreMap.get(num)!)
+    .filter(Boolean);
+
+  sortedCandidateScores.forEach((item, index) => {
     item.rank = index + 1;
   });
 

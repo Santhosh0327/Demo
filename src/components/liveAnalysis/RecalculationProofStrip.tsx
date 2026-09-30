@@ -74,10 +74,10 @@ export const RecalculationProofStrip: React.FC<RecalculationProofStripProps> = (
           <span className="text-slate-500">({cutoffIndex} total)</span>
         </div>
 
-        {/* Theories Recalculated */}
+        {/* Analytical Methods Recalculated */}
         <div className="flex items-center gap-1">
           <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
-          <strong className="text-amber-300 font-bold">8 theories recalculated</strong>
+          <strong className="text-amber-300 font-bold">13 analytical methods recalculated</strong>
         </div>
 
         {/* Calculation Duration & Version */}

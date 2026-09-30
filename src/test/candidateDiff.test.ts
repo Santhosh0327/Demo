@@ -194,4 +194,17 @@ describe('Candidate Set Diff Engine (candidateDiff.ts)', () => {
     expect(diff23.removed).toEqual([]);
     expect(diff23.hasChanges).toBe(false);
   });
+
+  it('12. Re-entry of previously removed numbers: number removed earlier and later re-entering is marked as NEWLY ADDED relative to immediate previous set', () => {
+    const setA = ['1', '2', '3', '4'];
+    const setB = ['1', '2', '4']; // 3 removed
+    const diffB = compareCandidateSets(setA, setB);
+    expect(diffB.removed).toEqual(['3']);
+    expect(diffB.added).toEqual([]);
+
+    const setC = ['1', '2', '3', '4']; // 3 re-enters
+    const diffC = compareCandidateSets(setB, setC);
+    expect(diffC.added).toEqual(['3']); // 3 is now newly added!
+    expect(diffC.removed).toEqual([]);
+  });
 });

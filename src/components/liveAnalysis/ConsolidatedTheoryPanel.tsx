@@ -24,11 +24,11 @@ import {
   FilterLevel,
   UnionPocketEntry,
 } from '../../utils/theoryUnion';
-import { getPocketColor } from '../../utils/rouletteRules';
+import { getPocketColor, getPocketNumericValue, sortRouletteNumbersAscending } from '../../utils/rouletteRules';
 import { useRouletteStore } from '../../store/useRouletteStore';
 import { LivePerformanceStrip } from './LivePerformanceStrip';
 import { RecalculationProofStrip } from './RecalculationProofStrip';
-import { compareCandidateSets, CandidateSetDiff } from '../../utils/candidateDiff';
+import { compareCandidateSets, CandidateSetDiff, normalizePocket } from '../../utils/candidateDiff';
 import { getNumbersForFilter } from '../../utils/candidateTracker';
 import {
   AlertTriangle,
@@ -82,10 +82,15 @@ function agreementColour(count: number, total: number): string {
 
 const FILTER_OPTS: { id: EvaluationTargetFilter; label: string }[] = [
   { id: 'top18', label: 'Top 18 Shortlist' },
+  { id: 'min2', label: '≥ 2 Methods' },
+  { id: 'min4', label: '≥ 4 Methods' },
+  { id: 'ge2_families', label: '≥ 2 Families' },
+  { id: 'ge3_families', label: '≥ 3 Families' },
+  { id: 'setA', label: 'Set A (Consensus)' },
+  { id: 'setB', label: 'Set B (Trend)' },
+  { id: 'setC', label: 'Set C (Wheel)' },
+  { id: 'consensus2of3', label: '2/3 Consensus' },
   { id: 'all', label: 'All Union Pockets' },
-  { id: 'min2', label: '≥ 2 Theories' },
-  { id: 'min4', label: '≥ 4 Theories' },
-  { id: 'all_applicable', label: 'All Applicable' },
 ];
 
 // ─── Pocket chip with agreement badge, HIT glow & ADDED badge ──────────────────
@@ -93,21 +98,22 @@ const FILTER_OPTS: { id: EvaluationTargetFilter; label: string }[] = [
 const PocketChip: React.FC<{
   entry: UnionPocketEntry;
   applicableCount: number;
+  analyticalRank?: number;
   isSelected: boolean;
   isHit: boolean;
   isAdded: boolean;
   onClick: () => void;
-}> = ({ entry, applicableCount, isSelected, isHit, isAdded, onClick }) => (
+}> = ({ entry, applicableCount, analyticalRank, isSelected, isHit, isAdded, onClick }) => (
   <button
     onClick={onClick}
-    title={`${entry.number} — included by ${entry.agreementCount}/${applicableCount} theories${isHit ? ' (LATEST HIT!)' : ''}${isAdded ? ' (NEWLY ADDED TO SET!)' : ''}`}
+    title={`${entry.number}${analyticalRank ? ` (Analytical Rank #${analyticalRank})` : ''} — included by ${entry.agreementCount}/${applicableCount} theories${isHit ? ' (LATEST HIT!)' : ''}${isAdded ? ' (NEWLY ADDED TO SET!)' : ''}`}
     className={`relative flex flex-col items-center justify-center rounded-xl border-2 transition-all hover:scale-105 active:scale-95 select-none
       ${pocketBg(entry.number)}
       ${isSelected ? 'ring-2 ring-white ring-offset-1 ring-offset-[#080B12] scale-105' : ''}
       ${isHit ? 'ring-4 ring-emerald-400 border-emerald-400 bg-emerald-950/80 shadow-[0_0_20px_#22c55e] scale-105 motion-safe:animate-pulse' : ''}
       ${isAdded && !isHit ? 'ring-2 ring-emerald-400 border-emerald-400 bg-emerald-950/90 shadow-[0_0_15px_rgba(52,211,153,0.4)]' : ''}
     `}
-    style={{ minWidth: '52px', minHeight: '62px', padding: '4px' }}
+    style={{ width: '54px', minHeight: '60px', padding: '4px' }}
   >
     {/* Newly Added '+' Badge */}
     {isAdded && (
@@ -134,7 +140,7 @@ const PocketChip: React.FC<{
     <span className="text-base font-black text-white leading-tight">{entry.number}</span>
 
     {/* Theory abbreviations row */}
-    <div className="flex flex-wrap justify-center gap-0.5 mt-0.5 max-w-[48px]">
+    <div className="flex flex-wrap justify-center gap-0.5 mt-0.5 max-w-[44px]">
       {entry.theories.map((t) => (
         <span key={t.methodId} className="text-[7px] font-bold text-white/60 leading-tight">
           {METHOD_LABELS[t.methodId].shortName}
@@ -223,30 +229,101 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
     [union.allUnionPockets]
   );
 
-  // ── Apply filter ─────────────────────────────────────────────────────────
-  const filteredPockets = useMemo(() => {
-    if (evaluationTargetFilter === 'top18') {
-      return getTopNByAgreement(union.allUnionPockets, 18);
+  // ── Canonical Current Set & Comparison Resolution ──────────────────────────────
+  const currentCanonicalNumbers = useMemo(() => {
+    if (latestSnapshot?.filterNumbers) {
+      return getNumbersForFilter(latestSnapshot.filterNumbers, evaluationTargetFilter).map(normalizePocket);
     }
-    return applyUnionFilter(
-      union.allUnionPockets,
-      evaluationTargetFilter as FilterLevel,
-      union.applicableTheoryCount
-    );
-  }, [union, evaluationTargetFilter]);
+    const rawPockets = evaluationTargetFilter === 'top18'
+      ? getTopNByAgreement(union.allUnionPockets, 18)
+      : applyUnionFilter(union.allUnionPockets, evaluationTargetFilter as FilterLevel, union.applicableTheoryCount);
+    return rawPockets.map((p) => normalizePocket(p.number));
+  }, [latestSnapshot, evaluationTargetFilter, union]);
 
-  // ── Compute candidate set diff under the active view mode ─────────────────
+  const previousCanonicalNumbers = useMemo(() => {
+    if (previousSnapshot?.filterNumbers) {
+      return getNumbersForFilter(previousSnapshot.filterNumbers, evaluationTargetFilter).map(normalizePocket);
+    }
+    return null;
+  }, [previousSnapshot, evaluationTargetFilter]);
+
+  // ── Compute candidate set diff with mathematical subset invariant enforcement ──
   const candidateDiff = useMemo(() => {
-    const currSet = latestSnapshot
-      ? getNumbersForFilter(latestSnapshot.filterNumbers, evaluationTargetFilter)
-      : filteredPockets.map((p) => p.number);
+    const rawDiff = compareCandidateSets(previousCanonicalNumbers, currentCanonicalNumbers);
 
-    const prevSet = previousSnapshot
-      ? getNumbersForFilter(previousSnapshot.filterNumbers, evaluationTargetFilter)
-      : null;
+    const normCurrentSet = new Set(currentCanonicalNumbers);
+    const normPrevSet = new Set(previousCanonicalNumbers || []);
 
-    return compareCandidateSets(prevSet, currSet);
-  }, [latestSnapshot, previousSnapshot, evaluationTargetFilter, filteredPockets]);
+    // Enforce Mathematical Invariants:
+    // 1. addedNumbers MUST be a subset of currentCanonicalNumbers
+    // 2. removedNumbers MUST be a subset of previousCanonicalNumbers (if previous exists)
+    const validAdded = rawDiff.added.filter((num) => normCurrentSet.has(num));
+    const validRemoved = previousCanonicalNumbers
+      ? rawDiff.removed.filter((num) => normPrevSet.has(num) && !normCurrentSet.has(num))
+      : [];
+    const validUnchanged = currentCanonicalNumbers.filter((num) => normPrevSet.has(num));
+
+    const pass =
+      validAdded.length === rawDiff.added.length &&
+      validRemoved.length === rawDiff.removed.length &&
+      validUnchanged.length === rawDiff.unchanged.length &&
+      validAdded.length + validUnchanged.length === currentCanonicalNumbers.length;
+
+    if (!pass) {
+      console.warn(
+        `[CANDIDATE_COMPARISON_INVARIANT_FAILED] Filter: ${evaluationTargetFilter} | Version: ${latestSnapshot?.version}`,
+        {
+          rawDiff,
+          validAdded,
+          validRemoved,
+          currentCanonicalNumbers,
+          previousCanonicalNumbers,
+        }
+      );
+    }
+
+    return {
+      ...rawDiff,
+      added: validAdded,
+      removed: validRemoved,
+      unchanged: validUnchanged,
+      addedCount: validAdded.length,
+      removedCount: validRemoved.length,
+      unchangedCount: validUnchanged.length,
+      pass,
+    };
+  }, [currentCanonicalNumbers, previousCanonicalNumbers, evaluationTargetFilter, latestSnapshot?.version]);
+
+  // Canonical set of added numbers for exact main-grid chip highlighting
+  const addedNumbersSet = useMemo(() => {
+    return new Set((candidateDiff.added || []).map(normalizePocket));
+  }, [candidateDiff.added]);
+
+  // ── Display Copy: Ascending Numerical Order (Must match currentCanonicalNumbers exactly)
+  const displayCandidates = useMemo(() => {
+    const normCurrentSet = new Set(currentCanonicalNumbers);
+    const activeEntries = union.allUnionPockets.filter((entry) =>
+      normCurrentSet.has(normalizePocket(entry.number))
+    );
+
+    const mapped = activeEntries.map((entry) => {
+      const rank = union.allUnionPockets.findIndex((p) => p.number === entry.number) + 1;
+      return { entry, analyticalRank: rank > 0 ? rank : undefined };
+    });
+    return mapped.sort(
+      (a, b) => getPocketNumericValue(a.entry.number) - getPocketNumericValue(b.entry.number)
+    );
+  }, [currentCanonicalNumbers, union.allUnionPockets]);
+
+  // ── Display Copy for Added Numbers: Ascending Order ──────────────────────
+  const displayAdded = useMemo(() => {
+    return sortRouletteNumbersAscending(candidateDiff.added || []);
+  }, [candidateDiff.added]);
+
+  // ── Display Copy for Removed Numbers: Ascending Order ────────────────────
+  const displayRemoved = useMemo(() => {
+    return sortRouletteNumbersAscending(candidateDiff.removed || []);
+  }, [candidateDiff.removed]);
 
   // ── Selected pocket detail ────────────────────────────────────────────────
   const selectedEntry = useMemo(
@@ -319,7 +396,7 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
                 Deduplicated union from{' '}
-                <span className="text-amber-300 font-bold">{union.applicableTheoryCount}</span> of 8 applicable theories
+                <span className="text-amber-300 font-bold">{union.applicableTheoryCount}</span> of 13 applicable analytical methods
                 {union.unavailableTheoryIds.length > 0 && (
                   <span className="text-slate-500">
                     {' '}({union.unavailableTheoryIds.length} unavailable — insufficient history)
@@ -367,6 +444,27 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
           isAutoModeActive={isAutoModeActive}
         />
         <LivePerformanceStrip />
+
+        {/* ── DEV SET COMPARISON DIAGNOSTIC BANNER ── */}
+        {import.meta.env.DEV && (
+          <div className="bg-[#0B0F19] p-3 rounded-xl border border-[#232D3F] text-xs font-mono flex flex-wrap items-center justify-between gap-3 my-2">
+            <div className="flex items-center gap-4 flex-wrap">
+              <span className="font-extrabold text-amber-400 uppercase tracking-wider">SET COMPARISON DIAGNOSTIC</span>
+              <span className="text-slate-300">Filter: <strong className="text-cyan-400">{evaluationTargetFilter}</strong></span>
+              <span className="text-slate-300">Version: <strong className="text-slate-100">{latestSnapshot?.version ?? 1}</strong></span>
+            </div>
+            <div className="flex items-center gap-4 flex-wrap">
+              <span className="text-slate-300">Grid: <strong className="text-emerald-400">{displayCandidates.length}</strong></span>
+              <span className="text-slate-300">Added: <strong className="text-emerald-400">{candidateDiff.addedCount}</strong></span>
+              <span className="text-slate-300">Removed: <strong className="text-rose-400">{candidateDiff.removedCount}</strong></span>
+              <span className="text-slate-300">Unchanged: <strong className="text-slate-200">{candidateDiff.unchangedCount}</strong></span>
+              <span className={`px-2.5 py-0.5 rounded-md font-extrabold text-[11px] ${candidateDiff.pass ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-700' : 'bg-rose-950/80 text-rose-400 border border-rose-700'}`}>
+                Invariant: {candidateDiff.pass ? 'PASS' : 'FAIL'}
+              </span>
+            </div>
+          </div>
+        )}
+
         <CandidateSetDiffBar diff={candidateDiff} />
       </div>
 
@@ -401,7 +499,7 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
 
       {/* ── Union number grid & Removed Numbers ── */}
       <div className="p-5 space-y-4">
-        {filteredPockets.length === 0 ? (
+        {displayCandidates.length === 0 ? (
           <div className="rounded-xl border border-dashed border-[#232D3F] p-8 text-center space-y-2">
             <Filter className="mx-auto h-7 w-7 text-slate-600" />
             <p className="text-xs font-semibold text-slate-400">
@@ -416,7 +514,7 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
             {/* Grid header */}
             <div className="flex items-center justify-between text-[11px] text-slate-400">
               <span>
-                Showing <strong className="text-slate-200">{filteredPockets.length}</strong> unique pocket{filteredPockets.length !== 1 ? 's' : ''}
+                Showing <strong className="text-slate-200">{displayCandidates.length}</strong> unique pocket{displayCandidates.length !== 1 ? 's' : ''}
                 {activeFilter !== 'all' && (
                   <span className="text-slate-500"> (filtered from {union.allUnionPockets.length} total)</span>
                 )}
@@ -424,20 +522,21 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
               <span className="text-slate-500">Click a pocket to see its theory breakdown</span>
             </div>
 
-            {/* Pocket grid with HIT highlight & GREEN ADDED badge */}
-            <div className="flex flex-wrap gap-2">
-              {filteredPockets.map((entry) => {
+            {/* Pocket grid with HIT highlight & GREEN ADDED badge (Ascending Multi-Row Wrap) */}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+              {displayCandidates.map(({ entry, analyticalRank }) => {
                 const isHit =
                   performanceStats.latestResult === 'HIT' &&
                   performanceStats.latestSpinNumber === entry.number;
 
-                const isAdded = !candidateDiff.isInitial && candidateDiff.added.includes(entry.number);
+                const isAdded = !candidateDiff.isInitial && addedNumbersSet.has(normalizePocket(entry.number));
 
                 return (
                   <PocketChip
                     key={entry.number}
                     entry={entry}
                     applicableCount={union.applicableTheoryCount}
+                    analyticalRank={analyticalRank}
                     isSelected={selectedPocket === entry.number}
                     isHit={isHit}
                     isAdded={isAdded}
@@ -449,33 +548,93 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
               })}
             </div>
 
-            {/* ── Separate Compact "Removed from Previous Set" Row (RED) ── */}
-            {!candidateDiff.isInitial && candidateDiff.removed.length > 0 && (
-              <div className="rounded-xl border border-rose-500/40 bg-rose-950/15 p-4 space-y-2.5 mt-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-bold text-rose-300">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-slate-950 text-xs font-black shadow-md">
-                      −
-                    </span>
-                    <span>REMOVED FROM PREVIOUS SET ({candidateDiff.removedCount})</span>
-                  </div>
-                  <span className="text-[11px] text-rose-400/80 italic">No longer present in updated grid</span>
-                </div>
+            {/* ── Candidate Set Comparison Panels (Side-by-Side 2-Column Desktop Grid) ── */}
+            {!candidateDiff.isInitial && (displayAdded.length > 0 || displayRemoved.length > 0) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+                {/* Left Panel: NEWLY ADDED TO CURRENT SET (GREEN) */}
+                {displayAdded.length > 0 && (
+                  <div className={`rounded-xl border border-emerald-500/40 bg-emerald-950/15 p-3.5 space-y-2.5 flex flex-col justify-between ${displayRemoved.length === 0 ? 'md:col-span-2' : ''}`}>
+                    <div>
+                      <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 pb-2 mb-2">
+                        <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-slate-950 text-xs font-black shadow-md shrink-0">
+                            +
+                          </span>
+                          <span>NEWLY ADDED TO CURRENT SET ({candidateDiff.addedCount})</span>
+                        </div>
+                        <span className="text-[10px] text-emerald-400/80 italic">Newly present</span>
+                      </div>
 
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  {candidateDiff.removed.map((num) => (
-                    <div
-                      key={num}
-                      className={`relative flex items-center justify-center rounded-xl border-2 font-black text-sm text-white px-3.5 py-2.5 select-none shadow-md ${pocketBg(num)} bg-rose-950/80 border-rose-500`}
-                      style={{ minWidth: '48px', minHeight: '52px' }}
-                    >
-                      <span className="absolute -top-2 -left-2 flex h-5 px-1.5 min-w-[20px] items-center justify-center rounded-full text-[10px] font-black shadow-md bg-rose-500 text-slate-950 border border-rose-300">
-                        −
-                      </span>
-                      <span className="text-base font-black">{num}</span>
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {displayAdded.map((num) => (
+                          <div
+                            key={num}
+                            className={`relative flex items-center justify-center rounded-xl border-2 font-black text-sm text-white px-3 py-2 select-none shadow-md ${pocketBg(num)} bg-emerald-950/80 border-emerald-500`}
+                            style={{ minWidth: '44px', minHeight: '48px' }}
+                          >
+                            <span className="absolute -top-2 -left-2 flex h-4 px-1 min-w-[18px] items-center justify-center rounded-full text-[9px] font-black shadow-md bg-emerald-500 text-slate-950 border border-emerald-300">
+                              +
+                            </span>
+                            <span className="text-sm font-black">{num}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
+
+                    <p className="text-[10px] text-emerald-400/70 italic border-t border-emerald-500/10 pt-1.5 mt-1">
+                      Newly present in updated prediction set
+                    </p>
+                  </div>
+                )}
+
+                {/* Right Panel: REMOVED FROM PREVIOUS SET (RED) */}
+                {displayRemoved.length > 0 && (
+                  <div className={`rounded-xl border border-rose-500/40 bg-rose-950/15 p-3.5 space-y-2.5 flex flex-col justify-between ${displayAdded.length === 0 ? 'md:col-span-2' : ''}`}>
+                    <div>
+                      <div className="flex items-center justify-between gap-2 border-b border-rose-500/20 pb-2 mb-2">
+                        <div className="flex items-center gap-2 text-xs font-bold text-rose-300">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-slate-950 text-xs font-black shadow-md shrink-0">
+                            −
+                          </span>
+                          <span>REMOVED FROM PREVIOUS SET ({candidateDiff.removedCount})</span>
+                        </div>
+                        <span className="text-[10px] text-rose-400/80 italic">No longer present</span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {displayRemoved.map((num) => (
+                          <div
+                            key={num}
+                            className={`relative flex items-center justify-center rounded-xl border-2 font-black text-sm text-white px-3 py-2 select-none shadow-md ${pocketBg(num)} bg-rose-950/80 border-rose-500`}
+                            style={{ minWidth: '44px', minHeight: '48px' }}
+                          >
+                            <span className="absolute -top-2 -left-2 flex h-4 px-1 min-w-[18px] items-center justify-center rounded-full text-[9px] font-black shadow-md bg-rose-500 text-slate-950 border border-rose-300">
+                              −
+                            </span>
+                            <span className="text-sm font-black">{num}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="text-[10px] text-rose-400/70 italic border-t border-rose-500/10 pt-1.5 mt-1">
+                      No longer present in updated prediction set
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ── Compact "Recalculated — Set Unchanged" State (No Added/Removed) ── */}
+            {!candidateDiff.isInitial && candidateDiff.addedCount === 0 && candidateDiff.removedCount === 0 && (
+              <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/15 p-3 flex items-center justify-between mt-4 text-xs font-bold text-slate-300">
+                <div className="flex items-center gap-2 text-cyan-400">
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>✓ RECALCULATED — SET UNCHANGED</span>
                 </div>
+                <span className="text-[11px] text-slate-400 font-semibold">
+                  {candidateDiff.unchangedCount} pocket{candidateDiff.unchangedCount !== 1 ? 's' : ''} remain unchanged
+                </span>
               </div>
             )}
 

@@ -42,14 +42,16 @@ const BASE_20_SPINS: SpinItem[] = [
 ].map((num, i) => makeSpin(`spin_${i + 1}`, num, 10000 + i * 1000));
 
 describe('Theory Performance Engine', () => {
-  it('1. All 8 applicable theories tracked separately', () => {
+  it('1. All 13 analytical methods tracked separately', () => {
     const snapshots = computeTheorySnapshotsForCutoff('test_session', BASE_20_SPINS, 'European', DEFAULT_PNL_CONFIG);
 
-    expect(Object.keys(snapshots).length).toBe(8);
+    expect(Object.keys(snapshots).length).toBe(13);
     METHOD_ORDER.forEach((methodId) => {
       expect(snapshots[methodId]).toBeDefined();
       expect(snapshots[methodId].methodId).toBe(methodId);
-      expect(snapshots[methodId].candidateNumbers.length).toBeGreaterThan(0);
+      if (snapshots[methodId].isSufficientData) {
+        expect(snapshots[methodId].candidateNumbers.length).toBe(18);
+      }
     });
   });
 

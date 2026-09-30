@@ -220,3 +220,90 @@ export function computeTrackingMetrics(
     performanceHistory,
   };
 }
+
+export interface RollingForwardPerformance {
+  windowLabel: string;
+  windowSizeRequested: number | null;
+  evaluatedCount: number;
+  hits: number;
+  misses: number;
+  observedHitRate: number | null;
+  coverageBaseline: number;
+  differenceVsBaseline: number;
+  currentHitStreak: number;
+  longestHitStreak: number;
+  currentMissStreak: number;
+  longestMissStreak: number;
+  sampleSizeLabel: 'VERY SMALL SAMPLE' | 'SMALL SAMPLE' | 'MODERATE SAMPLE' | 'LARGER SAMPLE';
+}
+
+export function computeRollingForwardPerformance(
+  evaluations: ConsolidatedEvaluationRecord[],
+  wheelType: WheelType,
+  windowSize: number | null = 20,
+  targetCandidateCount: number = 18
+): RollingForwardPerformance {
+  const verified = evaluations.filter((e) => e.result === 'HIT' || e.result === 'MISS');
+  const denominator = wheelType === 'American' ? 38 : 37;
+
+  const slice = windowSize !== null && verified.length > windowSize
+    ? verified.slice(-windowSize)
+    : verified;
+
+  const evaluatedCount = slice.length;
+  let hits = 0;
+  let misses = 0;
+  let currentHitStreak = 0;
+  let longestHitStreak = 0;
+  let currentMissStreak = 0;
+  let longestMissStreak = 0;
+
+  let sumSetSize = 0;
+
+  slice.forEach((ev) => {
+    sumSetSize += ev.evaluatedSetSize || targetCandidateCount || 18;
+    if (ev.result === 'HIT') {
+      hits++;
+      currentHitStreak++;
+      longestHitStreak = Math.max(longestHitStreak, currentHitStreak);
+      currentMissStreak = 0;
+    } else {
+      misses++;
+      currentMissStreak++;
+      longestMissStreak = Math.max(longestMissStreak, currentMissStreak);
+      currentHitStreak = 0;
+    }
+  });
+
+  const avgCandidateCount = evaluatedCount > 0 ? sumSetSize / evaluatedCount : (targetCandidateCount || 18);
+  const coverageBaseline = (avgCandidateCount / denominator) * 100;
+  const observedHitRate = evaluatedCount > 0 ? (hits / evaluatedCount) * 100 : null;
+  const differenceVsBaseline = observedHitRate !== null ? observedHitRate - coverageBaseline : 0;
+
+  let sampleSizeLabel: RollingForwardPerformance['sampleSizeLabel'] = 'VERY SMALL SAMPLE';
+  if (evaluatedCount >= 100) {
+    sampleSizeLabel = 'LARGER SAMPLE';
+  } else if (evaluatedCount >= 50) {
+    sampleSizeLabel = 'MODERATE SAMPLE';
+  } else if (evaluatedCount >= 20) {
+    sampleSizeLabel = 'SMALL SAMPLE';
+  }
+
+  const windowLabel = windowSize !== null ? `Last ${windowSize}` : 'All';
+
+  return {
+    windowLabel,
+    windowSizeRequested: windowSize,
+    evaluatedCount,
+    hits,
+    misses,
+    observedHitRate: observedHitRate !== null ? Math.round(observedHitRate * 10) / 10 : null,
+    coverageBaseline: Math.round(coverageBaseline * 100) / 100,
+    differenceVsBaseline: Math.round(differenceVsBaseline * 100) / 100,
+    currentHitStreak,
+    longestHitStreak,
+    currentMissStreak,
+    longestMissStreak,
+    sampleSizeLabel,
+  };
+}

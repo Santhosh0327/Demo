@@ -1,3 +1,4 @@
+import { normalizePocket } from './candidateDiff';
 import {
   CandidateMethodId,
   computeAllCandidateMethods,
@@ -87,7 +88,9 @@ export function evaluateSpinAgainstTheorySnapshot(
   prevLongestStreak: number,
   prevRunningHits: number,
   prevRunningTotal: number,
-  prevCumulativePnl: number = 0
+  prevCumulativePnl: number = 0,
+  prevCurrentMissStreak: number = 0,
+  prevLongestMissStreak: number = 0
 ): TheoryEvaluationRecord {
   // Guard: missing or empty snapshot
   if (!snapshot || !snapshot.candidateNumbers || snapshot.candidateNumbers.length === 0) {
@@ -107,6 +110,8 @@ export function evaluateSpinAgainstTheorySnapshot(
       result: 'NOT_EVALUATED',
       currentStreak: prevCurrentStreak,
       longestStreak: prevLongestStreak,
+      currentMissStreak: prevCurrentMissStreak,
+      longestMissStreak: prevLongestMissStreak,
       timestamp: spin.timestamp,
       runningHits: prevRunningHits,
       runningTotal: prevRunningTotal,
@@ -115,11 +120,23 @@ export function evaluateSpinAgainstTheorySnapshot(
     };
   }
 
-  const isHit = snapshot.candidateNumbers.includes(spin.number);
+  const normSpinNum = normalizePocket(spin.number);
+  const normTheoryCandidates = snapshot.candidateNumbers.map(normalizePocket);
+  const isHit = normTheoryCandidates.includes(normSpinNum);
   const result: TheoryOutcomeResult = isHit ? 'HIT' : 'MISS';
+
+  if (result === 'HIT' && !normTheoryCandidates.includes(normSpinNum)) {
+    throw new Error(`[INVALID THEORY HIT DETECTED] Method ${snapshot.methodId} false HIT on spin #${spinIndex} (${spin.number})`);
+  }
+  if (result === 'MISS' && normTheoryCandidates.includes(normSpinNum)) {
+    throw new Error(`[INVALID THEORY MISS DETECTED] Method ${snapshot.methodId} false MISS on spin #${spinIndex} (${spin.number})`);
+  }
 
   const currentStreak = isHit ? prevCurrentStreak + 1 : 0;
   const longestStreak = Math.max(prevLongestStreak, currentStreak);
+  const currentMissStreak = isHit ? 0 : prevCurrentMissStreak + 1;
+  const longestMissStreak = Math.max(prevLongestMissStreak, currentMissStreak);
+
   const runningHits = isHit ? prevRunningHits + 1 : prevRunningHits;
   const runningTotal = prevRunningTotal + 1;
   const runningHitRate = (runningHits / runningTotal) * 100;
@@ -158,6 +175,8 @@ export function evaluateSpinAgainstTheorySnapshot(
     result,
     currentStreak,
     longestStreak,
+    currentMissStreak,
+    longestMissStreak,
     timestamp: spin.timestamp,
     runningHits,
     runningTotal,
@@ -167,7 +186,7 @@ export function evaluateSpinAgainstTheorySnapshot(
 }
 
 /**
- * Recomputes theory performance history across all 8 mathematical methods.
+ * Recomputes theory performance history across all 13 mathematical methods.
  */
 export function recomputeTheorySessionHistory(
   sessionId: string,
@@ -183,31 +202,38 @@ export function recomputeTheorySessionHistory(
 } {
   const activePnlConfig = pnlConfig || DEFAULT_PNL_CONFIG;
 
-  const theorySnapshots: Record<CandidateMethodId, TheorySnapshotRecord[]> = {
-    frequency: [],
-    recency: [],
-    transition: [],
-    wheel_neighbour: [],
-    opposite_pocket: [],
-    sector: [],
-    bayesian: [],
-    weighted_ensemble: [],
-  };
+  const theorySnapshots: Record<CandidateMethodId, TheorySnapshotRecord[]> = {} as any;
+  const theoryEvaluations: Record<CandidateMethodId, TheoryEvaluationRecord[]> = {} as any;
+  const stateByMethod: Record<
+    CandidateMethodId,
+    {
+      currentStreak: number;
+      longestStreak: number;
+      currentMissStreak: number;
+      longestMissStreak: number;
+      runningHits: number;
+      runningTotal: number;
+      prevCumulativePnl: number;
+    }
+  > = {} as any;
 
-  const theoryEvaluations: Record<CandidateMethodId, TheoryEvaluationRecord[]> = {
-    frequency: [],
-    recency: [],
-    transition: [],
-    wheel_neighbour: [],
-    opposite_pocket: [],
-    sector: [],
-    bayesian: [],
-    weighted_ensemble: [],
-  };
+  METHOD_ORDER.forEach((m) => {
+    theorySnapshots[m] = [];
+    theoryEvaluations[m] = [];
+    stateByMethod[m] = {
+      currentStreak: 0,
+      longestStreak: 0,
+      currentMissStreak: 0,
+      longestMissStreak: 0,
+      runningHits: 0,
+      runningTotal: 0,
+      prevCumulativePnl: 0,
+    };
+  });
 
   const theoryStats: Partial<Record<CandidateMethodId, TheoryPerformanceStats>> = {};
 
-  // If predictions NOT active, return empty snapshots & default stats for all 8 theories
+  // If predictions NOT active, return empty snapshots & default stats for all theories
   if (!isAutoModeActive) {
     METHOD_ORDER.forEach((methodId) => {
       const meta = METHOD_LABELS[methodId];
@@ -225,6 +251,8 @@ export function recomputeTheorySessionHistory(
         coverageDiffPct: 0,
         currentStreak: 0,
         longestStreak: 0,
+        currentMissStreak: 0,
+        longestMissStreak: 0,
         latestWinningNumber: spins.length > 0 ? spins[spins.length - 1].number : null,
         latestOutcome: 'NOT_EVALUATED',
         latestTimestamp: Date.now(),
@@ -253,20 +281,6 @@ export function recomputeTheorySessionHistory(
     theorySnapshots[m].push(currentSnapshotsByMethod[m]);
   });
 
-  const stateByMethod: Record<
-    CandidateMethodId,
-    { currentStreak: number; longestStreak: number; runningHits: number; runningTotal: number; prevCumulativePnl: number }
-  > = {
-    frequency: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    recency: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    transition: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    wheel_neighbour: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    opposite_pocket: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    sector: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    bayesian: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-    weighted_ensemble: { currentStreak: 0, longestStreak: 0, runningHits: 0, runningTotal: 0, prevCumulativePnl: 0 },
-  };
-
   for (let i = startCutoff; i < spins.length; i++) {
     const spin = spins[i];
     const spinIndex = i + 1;
@@ -283,13 +297,17 @@ export function recomputeTheorySessionHistory(
         st.longestStreak,
         st.runningHits,
         st.runningTotal,
-        st.prevCumulativePnl
+        st.prevCumulativePnl,
+        st.currentMissStreak,
+        st.longestMissStreak
       );
 
       theoryEvaluations[methodId].push(evalRecord);
 
       st.currentStreak = evalRecord.currentStreak;
       st.longestStreak = evalRecord.longestStreak;
+      st.currentMissStreak = evalRecord.currentMissStreak ?? 0;
+      st.longestMissStreak = evalRecord.longestMissStreak ?? 0;
       st.runningHits = evalRecord.runningHits;
       st.runningTotal = evalRecord.runningTotal;
       if (evalRecord.pnlRecord) {
@@ -349,6 +367,8 @@ export function recomputeTheorySessionHistory(
       coverageDiffPct,
       currentStreak: st.currentStreak,
       longestStreak: st.longestStreak,
+      currentMissStreak: st.currentMissStreak,
+      longestMissStreak: st.longestMissStreak,
       latestWinningNumber: lastEval ? lastEval.spinNumber : spins.length > 0 ? spins[spins.length - 1].number : null,
       latestOutcome: lastEval ? lastEval.result : 'NOT_EVALUATED',
       latestTimestamp: lastEval ? lastEval.timestamp : Date.now(),

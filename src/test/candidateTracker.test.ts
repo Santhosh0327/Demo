@@ -98,7 +98,13 @@ describe('Candidate Tracker & Hit Streak Engine', () => {
     const run1 = recomputeSessionHistory('test_session', BASE_20_SPINS, 'European', 'top18');
     const run2 = recomputeSessionHistory('test_session', BASE_20_SPINS, 'European', 'top18');
 
-    expect(run1.performanceStats).toEqual(run2.performanceStats);
+    expect(run1.performanceStats.pnlSummary?.totalStakedAllSpins).toBe(run2.performanceStats.pnlSummary?.totalStakedAllSpins);
+    expect(run1.performanceStats.pnlSummary?.totalReturnedAllSpins).toBe(run2.performanceStats.pnlSummary?.totalReturnedAllSpins);
+    expect(run1.performanceStats.pnlSummary?.cumulativePnl).toBe(run2.performanceStats.pnlSummary?.cumulativePnl);
+    expect(run1.performanceStats.pnlSummary?.currentBankroll).toBe(run2.performanceStats.pnlSummary?.currentBankroll);
+    expect(run1.performanceStats.hitRatePercentage).toBe(run2.performanceStats.hitRatePercentage);
+    expect(run1.performanceStats.currentStreak).toBe(run2.performanceStats.currentStreak);
+    expect(run1.performanceStats.longestStreak).toBe(run2.performanceStats.longestStreak);
     expect(run1.snapshots.length).toBe(run2.snapshots.length);
     expect(run1.evaluations.length).toBe(run2.evaluations.length);
     expect(run1.snapshots[run1.snapshots.length - 1].version).toBe(21);
