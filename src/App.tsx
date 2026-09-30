@@ -22,6 +22,22 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     initializeStore();
+    import('./db').then(async ({ db }) => {
+      try {
+        const runs = await db.validationRuns.toArray();
+        const cycles = await db.predictionCycles.toArray();
+        const spins = await db.spins.toArray();
+        const sessions = await db.sessions.toArray();
+        const snapshots = await db.consolidatedSnapshots.toArray();
+        await fetch('/api/save-export', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ runs, cycles, spins, sessions, snapshots })
+        });
+      } catch (e) {
+        console.error('Export error:', e);
+      }
+    });
   }, [initializeStore]);
 
   if (isLoading) {

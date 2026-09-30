@@ -194,9 +194,9 @@ export const SystemIntegrityPanel: React.FC = () => {
                     <td className="py-1">#{b.rank}</td>
                     <td className="py-1 font-bold">{b.number}</td>
                     <td className="py-1">{b.score}</td>
-                    <td className="py-1 text-amber-400">{b.distanceFromRank18 &gt; 0 ? `+${b.distanceFromRank18}` : b.distanceFromRank18}</td>
-                    <td className="py-1">{b.scoreVelocity &gt; 0 ? `+${b.scoreVelocity}` : b.scoreVelocity}</td>
-                    <td className="py-1">{b.rankVelocity &gt; 0 ? `+${b.rankVelocity}` : b.rankVelocity}</td>
+                    <td className="py-1 text-amber-400">{b.distanceFromRank18 > 0 ? `+${b.distanceFromRank18}` : b.distanceFromRank18}</td>
+                    <td className="py-1">{b.scoreVelocity > 0 ? `+${b.scoreVelocity}` : b.scoreVelocity}</td>
+                    <td className="py-1">{b.rankVelocity > 0 ? `+${b.rankVelocity}` : b.rankVelocity}</td>
                   </tr>
                 ))}
               </tbody>

@@ -6,6 +6,8 @@ import { computeCombinedCategoryPrediction, evaluateCategoryPrediction, computeC
 import { compareCandidateSets, CandidateSetDiff, normalizePocket } from './candidateDiff';
 import { runV2PatternEngine } from './patternEngineV2';
 import { computeEngineResponsivenessDiagnostics } from './responsivenessEngine';
+import { computeCanonicalPredictionCycle } from './canonicalEngine';
+import { DEFAULT_WEIGHTS } from './candidateEngine';
 
 /**
  * Extracts target number array from candidate filter set.
@@ -398,7 +400,16 @@ export function computeCandidateSnapshot(
     activePnlConfig
   );
 
+  const baseCycle = computeCanonicalPredictionCycle(
+    sessionId,
+    spins,
+    wheelType,
+    DEFAULT_WEIGHTS,
+    previousSnapshot?.predictionCycle
+  );
+
   const predictionCycle: PredictionCycle = {
+    ...baseCycle,
     cycleId,
     sessionId,
     variant: wheelType,
