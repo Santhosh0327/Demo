@@ -418,7 +418,7 @@ export function runEngineWalkForwardComparison(
 
     // 2. Generate Family-Normalized Engine Candidate Snapshot
     const allMethods = computeAllCandidateMethods(historicalSpins, wheelType);
-    const v2Out = runV2PatternEngine(historicalSpins, wheelType, allMethods, i);
+    const v2Out = runV2PatternEngine(historicalSpins, wheelType, allMethods, i + 1);
     const familyPockets = (v2Out.setA.length >= 18 ? v2Out.setA : v2Out.allPocketsSorted.slice(0, 18).map((p) => p.pocket)).map(normalizePocket);
 
     if (familyPockets.length > 0) {

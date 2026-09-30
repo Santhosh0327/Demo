@@ -20,16 +20,155 @@ export type CycleStatus =
   | 'NEXT_PREDICTION_CALCULATED'
   | 'COMPLETE';
 
+export type SignalQualityLabel =
+  | 'STRONG STRUCTURAL SIGNAL'
+  | 'MODERATE STRUCTURAL SIGNAL'
+  | 'LOW STRUCTURAL SIGNAL';
+
+export type MissClassification =
+  | 'BOUNDARY MISS' // rank 19-21
+  | 'NEAR MISS'     // rank 22-24
+  | 'MID MISS'      // rank 25-30
+  | 'DEEP MISS';    // rank 31-37
+
+export interface FeatureActivationMetrics {
+  numberOfPocketsWithNonZeroSignal: number;
+  scoreVariance: number;
+  effectiveContribution: number;
+  selectedCandidateContribution: number;
+}
+
+export interface FeatureActivationDiagnostics {
+  frequency: FeatureActivationMetrics;
+  recency: FeatureActivationMetrics;
+  transition: FeatureActivationMetrics;
+  sector: FeatureActivationMetrics;
+  opposite: FeatureActivationMetrics;
+}
+
+export interface FamilyDiversityDiagnostics {
+  activeIndependentFamilies: number;
+  familyAgreement: number;
+  familyDisagreement: number;
+}
+
+export interface Top18TurnoverDiagnostics {
+  retained: string[];
+  removed: string[];
+  newlyAdded: string[];
+  turnoverCount: number;
+  turnoverPercentage: number;
+}
+
+export interface BoundaryPressureItem {
+  rank: number;
+  number: string;
+  score: number;
+  distanceFromRank18: number;
+  scoreVelocity: number;
+  rankVelocity: number;
+}
+
+export interface SignalQualityDiagnostics {
+  label: SignalQualityLabel;
+  scoreSeparation: number;
+  rank18Vs19Gap: number;
+  scoreCompression: number;
+  familyAgreement: number;
+  featureActivationCount: number;
+  rankingStability: number;
+  disclaimer: string;
+}
+
+export interface PocketRankScore {
+  number: string;
+  rank: number;
+  totalScore: number;
+  previousRank?: number;
+  rankVelocity?: number;
+  previousScore?: number;
+  scoreVelocity?: number;
+  candidateAge?: number;
+}
+
 export interface PredictionCycle {
   cycleId: string;
   sessionId: string;
-  variant: WheelType;
-  historyVersion: number;
-  historyCutoff: number;
-  predictionSnapshotId: string;
-  betPlanSnapshotId: string;
+  variant?: WheelType;
+  historyVersion?: number;
+  historyCutoff?: number;
+  predictionSnapshotId?: string;
+  betPlanSnapshotId?: string;
   targetSpinIndex: number;
-  status: CycleStatus;
+  status?: CycleStatus;
+
+  // Canonical fields
+  historyCountBeforeSpin: number;
+  historyHashBeforeSpin: string;
+  createdAt: number;
+  exactTop18: string[];
+  fullRanking0to36: PocketRankScore[];
+  perPocketScores: Record<string, {
+    totalScore: number;
+    freqScore: number;
+    recencyScore: number;
+    transitionScore: number;
+    sectorScore: number;
+    oppositeScore: number;
+  }>;
+  rawMethodScores: Record<string, number>;
+  normalizedMethodScores: Record<string, number>;
+  familyScores: Record<string, number>;
+  weightsUsed: AlgorithmWeights;
+  rank18Score: number;
+  rank19Score: number;
+  scoreCompression: number;
+  candidateAge: Record<string, number>;
+  previousRank: Record<string, number>;
+  currentRank: Record<string, number>;
+  rankVelocity: Record<string, number>;
+  previousScore: Record<string, number>;
+  currentScore: Record<string, number>;
+  scoreVelocity: Record<string, number>;
+  activeFamilies: string[];
+  inactiveFamilies: string[];
+  featureActivation: FeatureActivationDiagnostics;
+  familyDiversity: FamilyDiversityDiagnostics;
+  top18Turnover: Top18TurnoverDiagnostics;
+  boundaryPressure: BoundaryPressureItem[];
+  signalQuality: SignalQualityDiagnostics;
+
+  actualResult: string | null;
+  evaluation: 'PENDING' | 'HIT' | 'MISS' | 'UNVERIFIABLE' | 'INTEGRITY_ERROR';
+  resolvedAt: number | null;
+  missClassification: MissClassification | null;
+  integrityStatus: 'VALID' | 'INTEGRITY_ERROR' | 'UNVERIFIABLE';
+  isResearchReplay?: boolean;
+}
+
+export type CanonicalPredictionCycle = PredictionCycle;
+
+export interface ValidationRun {
+  id: string;
+  sessionId: string;
+  name: string;
+  wheelType: WheelType;
+  weights: AlgorithmWeights;
+  engineVersion: string;
+  candidateCount: number; // 18
+  status: 'ACTIVE' | 'STOPPED';
+  startedAt: number;
+  stoppedAt?: number;
+  startSpinIndex: number;
+  totalEvaluatedSpins: number;
+  validHits: number;
+  validMisses: number;
+  observedCoverage: number;
+  fairCoverageReference: number; // 48.65% (EU) / 47.37% (US)
+  currentHitStreak: number;
+  longestHitStreak: number;
+  currentMissStreak: number;
+  longestMissStreak: number;
 }
 
 export interface PreSpinSnapshot {

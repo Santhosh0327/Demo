@@ -189,7 +189,7 @@ export function generateCandidatePrediction(
   });
 
   // Select EXACTLY 18 distinct top candidate numbers
-  const candidateNumbers = candidateScores.slice(0, 18).map((c) => c.number);
+  const candidateNumbers = sortedCandidateScores.slice(0, 18).map((c) => c.number);
 
   // Generate Category Candidates (Red/Black, Dozen, Column, Odd/Even, High/Low)
   const categoryCandidates = {

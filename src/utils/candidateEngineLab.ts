@@ -919,7 +919,7 @@ export function computeAllCandidateMethods(
       {
         method,
         minSpinsRequired: 10,
-        historyCutoff: 100,
+        historyCutoff: Math.max(spinStrings.length, 1),
         wheelType,
       },
       sessionId

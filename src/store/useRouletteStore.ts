@@ -5,6 +5,7 @@ import {
   CandidatePrediction,
   CandidateSnapshotRecord,
   CandidateUpdateStatus,
+  CanonicalPredictionCycle,
   ConsolidatedEvaluationRecord,
   ConsolidatedPerformanceStats,
   EvaluationTargetFilter,
@@ -12,6 +13,7 @@ import {
   PredictionEngineState,
   RouletteSession,
   SpinItem,
+  ValidationRun,
   WheelType,
 } from '../types/roulette';
 import { DEFAULT_WEIGHTS, generateCandidatePrediction } from '../utils/candidateEngine';
@@ -33,6 +35,11 @@ import {
   TheorySnapshotRecord,
 } from '../types/theoryPerformance';
 import { DEFAULT_PNL_CONFIG, UNCONFIGURED_PNL_CONFIG, computePnlSummaryStats } from '../utils/pnlCalculator';
+import {
+  computeCanonicalPredictionCycle,
+  settleCanonicalPredictionCycle,
+  convertCycleToEvaluationRecord,
+} from '../utils/canonicalEngine';
 
 interface RouletteStore {
   sessions: RouletteSession[];
@@ -58,6 +65,12 @@ interface RouletteStore {
   performanceStats: ConsolidatedPerformanceStats;
   evaluationTargetFilter: EvaluationTargetFilter;
   pnlConfig: PnlConfig;
+
+  // Canonical Single Source of Truth Cycles & Validation Runs
+  canonicalCycles: CanonicalPredictionCycle[];
+  currentCanonicalCycle: CanonicalPredictionCycle | null;
+  activeValidationRun: ValidationRun | null;
+  researchReplayCycles: CanonicalPredictionCycle[];
 
   // Spin Processing Lock & Sequential Transaction Queue
   isProcessingSpin: boolean;
@@ -89,6 +102,9 @@ interface RouletteStore {
   setWindowSize: (size: number) => void;
   setEvaluationTargetFilter: (filter: EvaluationTargetFilter) => Promise<void>;
   updatePnlConfig: (config: Partial<PnlConfig>) => Promise<void>;
+  startValidationRun: (name?: string) => Promise<boolean>;
+  stopValidationRun: () => Promise<void>;
+  runResearchReplay: () => Promise<CanonicalPredictionCycle[]>;
   toggleSidebar: () => void;
   setSidebarOpen: (open: boolean) => void;
   toggleSystemIntegrityPanel: () => void;
@@ -136,6 +152,12 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
   sidebarOpen: true,
   toast: null,
   lastSpinTimestamp: 0,
+
+  // Canonical Single Source of Truth Cycles & Validation Runs
+  canonicalCycles: [],
+  currentCanonicalCycle: null,
+  activeValidationRun: null,
+  researchReplayCycles: [],
 
   // Spin Processing Lock & Queue State Defaults
   isProcessingSpin: false,
@@ -194,7 +216,53 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       const isAutoActive = !!activeSession.isAutoModeActive;
       const cutoff = activeSession.activationCutoffIndex ?? 0;
 
-      // Recompute snapshots, evaluations, and streak metrics cleanly
+      // Load canonical cycles & validation run cleanly from DB without overwriting
+      let canonicalCycles = await db.predictionCycles
+        .where('sessionId')
+        .equals(activeSession.id)
+        .sortBy('targetSpinIndex');
+
+      let activeValidationRun =
+        (await db.validationRuns
+          .where('sessionId')
+          .equals(activeSession.id)
+          .filter((r) => r.status === 'ACTIVE')
+          .first()) || null;
+
+      if (canonicalCycles.length === 0 && spins.length > 0) {
+        const generatedCycles: CanonicalPredictionCycle[] = [];
+        let prevC: CanonicalPredictionCycle | null = null;
+        for (let i = 0; i < spins.length; i++) {
+          const sliceSpins = spins.slice(0, i);
+          let c = computeCanonicalPredictionCycle(
+            activeSession.id,
+            sliceSpins,
+            activeSession.wheelType,
+            get().algorithmWeights,
+            prevC
+          );
+          c = settleCanonicalPredictionCycle(c, spins[i], i + 1, spins);
+          // Explicitly mark migrated old historical records as UNVERIFIABLE / RESEARCH REPLAY
+          c.evaluation = 'UNVERIFIABLE';
+          c.integrityStatus = 'UNVERIFIABLE';
+          c.isResearchReplay = true;
+          generatedCycles.push(c);
+          prevC = c;
+        }
+        if (generatedCycles.length > 0) {
+          await db.predictionCycles.bulkAdd(generatedCycles);
+          canonicalCycles = generatedCycles;
+        }
+      }
+
+      const currentCanonicalCycle = computeCanonicalPredictionCycle(
+        activeSession.id,
+        spins,
+        activeSession.wheelType,
+        get().algorithmWeights,
+        canonicalCycles.length > 0 ? canonicalCycles[canonicalCycles.length - 1] : null
+      );
+
       const recomputed = recomputeSessionHistory(
         activeSession.id,
         spins,
@@ -214,15 +282,10 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         activePnlConfig
       );
 
-      // Persist recomputed snapshots & evaluations to DB
-      await db.consolidatedSnapshots.where('sessionId').equals(activeSession.id).delete();
-      await db.consolidatedEvaluations.where('sessionId').equals(activeSession.id).delete();
-      if (recomputed.snapshots.length > 0) {
-        await db.consolidatedSnapshots.bulkAdd(recomputed.snapshots);
-      }
-      if (recomputed.evaluations.length > 0) {
-        await db.consolidatedEvaluations.bulkAdd(recomputed.evaluations);
-      }
+      // Single source of truth evaluations mapped directly from canonical cycles
+      const canonicalEvals: ConsolidatedEvaluationRecord[] = canonicalCycles
+        .filter((c) => c.evaluation === 'HIT' || c.evaluation === 'MISS' || c.evaluation === 'UNVERIFIABLE' || c.evaluation === 'INTEGRITY_ERROR')
+        .map((c, idx) => convertCycleToEvaluationRecord(c, spins[idx]));
 
       set({
         sessions,
@@ -230,11 +293,14 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         wheelType: activeSession.wheelType,
         spins,
         predictions,
+        canonicalCycles,
+        currentCanonicalCycle,
+        activeValidationRun,
         isAutoModeActive: isAutoActive,
         engineState: isAutoActive ? 'AUTO_MODE_ACTIVE' : 'NOT_STARTED',
         latestSnapshot: recomputed.latestSnapshot,
         previousSnapshot: recomputed.previousSnapshot,
-        evaluations: recomputed.evaluations,
+        evaluations: canonicalEvals.length > 0 ? canonicalEvals : recomputed.evaluations,
         performanceStats: recomputed.performanceStats,
         pnlConfig: activePnlConfig,
         theorySnapshots: recomputedTheory.theorySnapshots,
@@ -591,6 +657,72 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       await db.spins.add(newSpin);
       const updatedSpins = [...spins, newSpin];
 
+      // Settle canonical prediction cycle
+      const canonicalCycles = get().canonicalCycles;
+      let pendingCycle = canonicalCycles.find(
+        (c) => c.targetSpinIndex === spins.length + 1 && c.evaluation === 'PENDING'
+      );
+      if (!pendingCycle) {
+        pendingCycle = computeCanonicalPredictionCycle(
+          activeSessionId,
+          spins,
+          wheelType,
+          get().algorithmWeights,
+          canonicalCycles.length > 0 ? canonicalCycles[canonicalCycles.length - 1] : null
+        );
+      }
+
+      const settledCycle = settleCanonicalPredictionCycle(pendingCycle, newSpin, spins.length + 1, spins);
+      await db.predictionCycles.put(settledCycle);
+
+      const updatedCycles = [
+        ...canonicalCycles.filter((c) => c.cycleId !== settledCycle.cycleId),
+        settledCycle,
+      ];
+
+      // Update Validation Run if active
+      let activeValidationRun = get().activeValidationRun;
+      if (activeValidationRun && activeValidationRun.status === 'ACTIVE') {
+        const isHit = settledCycle.evaluation === 'HIT';
+        const validHits = activeValidationRun.validHits + (isHit ? 1 : 0);
+        const validMisses = activeValidationRun.validMisses + (isHit ? 0 : 1);
+        const totalEvaluated = validHits + validMisses;
+        const observedCoverage = totalEvaluated > 0 ? Math.round((validHits / totalEvaluated) * 1000) / 10 : 0;
+        const currHitStreak = isHit ? activeValidationRun.currentHitStreak + 1 : 0;
+        const longHitStreak = Math.max(activeValidationRun.longestHitStreak, currHitStreak);
+        const currMissStreak = isHit ? 0 : activeValidationRun.currentMissStreak + 1;
+        const longMissStreak = Math.max(activeValidationRun.longestMissStreak, currMissStreak);
+
+        activeValidationRun = {
+          ...activeValidationRun,
+          totalEvaluatedSpins: totalEvaluated,
+          validHits,
+          validMisses,
+          observedCoverage,
+          currentHitStreak: currHitStreak,
+          longestHitStreak: longHitStreak,
+          currentMissStreak: currMissStreak,
+          longestMissStreak: longMissStreak,
+        };
+        await db.validationRuns.put(activeValidationRun);
+      }
+
+      // Compute upcoming canonical cycle for next spin
+      const upcomingCycle = computeCanonicalPredictionCycle(
+        activeSessionId,
+        updatedSpins,
+        wheelType,
+        get().algorithmWeights,
+        settledCycle
+      );
+      await db.predictionCycles.put(upcomingCycle);
+      updatedCycles.push(upcomingCycle);
+
+      // Map canonical cycles to ConsolidatedEvaluationRecord format so all UI components read from the same canonical source of truth
+      const canonicalEvals: ConsolidatedEvaluationRecord[] = updatedCycles
+        .filter((c) => c.evaluation === 'HIT' || c.evaluation === 'MISS' || c.evaluation === 'UNVERIFIABLE' || c.evaluation === 'INTEGRITY_ERROR')
+        .map((c, idx) => convertCycleToEvaluationRecord(c, updatedSpins[idx]));
+
       set({ candidateUpdateStatus: 'CALCULATING' });
 
       const session = await db.sessions.get(activeSessionId);
@@ -622,10 +754,10 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         get().windowSize
       );
 
-      const evaluatedRecords = updatedEvaluations.filter((e) => e.result === 'HIT' || e.result === 'MISS');
+      const evaluatedRecords = canonicalEvals.filter((e) => e.result === 'HIT' || e.result === 'MISS');
       const totalHits = evaluatedRecords.filter((e) => e.result === 'HIT').length;
       const totalMisses = evaluatedRecords.filter((e) => e.result === 'MISS').length;
-      const totalUnverified = updatedEvaluations.filter((e) => e.result === 'UNVERIFIED').length;
+      const totalUnverified = canonicalEvals.filter((e) => e.result === 'UNVERIFIED').length;
       const totalEvaluatedSpins = evaluatedRecords.length;
       const hitRatePercentage = totalEvaluatedSpins > 0 ? (totalHits / totalEvaluatedSpins) * 100 : 0;
       const observedHitRate = totalEvaluatedSpins > 0 ? totalHits / totalEvaluatedSpins : 0;
@@ -650,7 +782,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         maxDrawdown: pnlSummary.maxDrawdown,
         runningPeak: pnlSummary.runningPeak,
         setRetentionRate: calculateSetRetentionRate(preSpinSnapshot?.targetNumbers, nextSnapshot.targetNumbers),
-        streakDistribution: calculateStreakDistribution(updatedEvaluations),
+        streakDistribution: calculateStreakDistribution(canonicalEvals),
         agreementDistribution: calculateAgreementDistribution(
           nextSnapshot.allUnionNumbers ? nextSnapshot.allUnionNumbers.map(() => ({ agreementCount: 1 })) : []
         ),
@@ -666,9 +798,12 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         spins: updatedSpins,
         predictions: updatedPredictions,
         currentPrediction: nextPrediction,
+        canonicalCycles: updatedCycles,
+        currentCanonicalCycle: upcomingCycle,
+        activeValidationRun,
         latestSnapshot: nextSnapshot,
         previousSnapshot: preSpinSnapshot,
-        evaluations: updatedEvaluations,
+        evaluations: canonicalEvals,
         performanceStats: newStats,
         theorySnapshots: recomputedTheory.theorySnapshots,
         theoryEvaluations: recomputedTheory.theoryEvaluations,
@@ -954,16 +1089,22 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       await db.consolidatedEvaluations.where('sessionId').equals(activeSessionId).delete();
       await db.theorySnapshots.where('sessionId').equals(activeSessionId).delete();
       await db.theoryEvaluations.where('sessionId').equals(activeSessionId).delete();
+      await db.predictionCycles.where('sessionId').equals(activeSessionId).delete();
+      await db.validationRuns.where('sessionId').equals(activeSessionId).delete();
 
       const updatedSessions = await db.sessions.toArray();
       const nextPrediction = generateCandidatePrediction([], wheelType, algorithmWeights, windowSize);
       const clearedTheory = recomputeTheorySessionHistory(activeSessionId, [], wheelType, false, 0, targetPnlConfig);
+      const upcomingCycle = computeCanonicalPredictionCycle(activeSessionId, [], wheelType, algorithmWeights, null);
 
       set({
         sessions: updatedSessions,
         spins: [],
         predictions: [],
         currentPrediction: nextPrediction,
+        canonicalCycles: [],
+        currentCanonicalCycle: upcomingCycle,
+        activeValidationRun: null,
         isAutoModeActive: false,
         engineState: 'NOT_STARTED',
         latestSnapshot: null,
@@ -1084,6 +1225,70 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
     }
 
     get().showToast('P&L Configuration updated', 'info');
+  },
+
+  startValidationRun: async (name?: string) => {
+    const { activeSessionId, spins, wheelType, algorithmWeights } = get();
+    if (!activeSessionId) return false;
+
+    const run: ValidationRun = {
+      id: `val_${Date.now()}`,
+      sessionId: activeSessionId,
+      name: name || `Validation Run #${Date.now().toString().slice(-4)}`,
+      wheelType,
+      weights: { ...algorithmWeights },
+      engineVersion: 'v2.1.0-canonical',
+      candidateCount: 18,
+      status: 'ACTIVE',
+      startedAt: Date.now(),
+      startSpinIndex: spins.length,
+      totalEvaluatedSpins: 0,
+      validHits: 0,
+      validMisses: 0,
+      observedCoverage: 0,
+      fairCoverageReference: wheelType === 'American' ? 47.37 : 48.65,
+      currentHitStreak: 0,
+      longestHitStreak: 0,
+      currentMissStreak: 0,
+      longestMissStreak: 0,
+    };
+
+    await db.validationRuns.add(run);
+    set({ activeValidationRun: run });
+    get().showToast(`VALIDATION RUN STARTED — Engine settings frozen (${wheelType}, 18 Pockets)`, 'success');
+    return true;
+  },
+
+  stopValidationRun: async () => {
+    const { activeValidationRun } = get();
+    if (!activeValidationRun) return;
+
+    const updated: ValidationRun = {
+      ...activeValidationRun,
+      status: 'STOPPED',
+      stoppedAt: Date.now(),
+    };
+    await db.validationRuns.put(updated);
+    set({ activeValidationRun: null });
+    get().showToast('Validation run ended & saved', 'info');
+  },
+
+  runResearchReplay: async () => {
+    const { activeSessionId, spins, wheelType, algorithmWeights } = get();
+    if (!activeSessionId) return [];
+
+    const replayCycles: CanonicalPredictionCycle[] = [];
+    let prev: CanonicalPredictionCycle | null = null;
+    for (let i = 0; i < spins.length; i++) {
+      let c = computeCanonicalPredictionCycle(activeSessionId, spins.slice(0, i), wheelType, algorithmWeights, prev);
+      c = settleCanonicalPredictionCycle(c, spins[i], i + 1, spins);
+      c.isResearchReplay = true;
+      replayCycles.push(c);
+      prev = c;
+    }
+    set({ researchReplayCycles: replayCycles });
+    get().showToast(`Generated Research Replay for ${spins.length} spins (Labeled RESEARCH / BACKTEST)`, 'info');
+    return replayCycles;
   },
 
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),

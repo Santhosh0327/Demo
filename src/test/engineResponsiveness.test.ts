@@ -87,8 +87,8 @@ describe('Engine Audit & Prediction Responsiveness Tests', () => {
     const methods10 = computeAllCandidateMethods(spins10, VARIANT);
     const methods11 = computeAllCandidateMethods(spins11, VARIANT);
 
-    const v2_10 = runV2PatternEngine(spins10, VARIANT, methods10, 10);
-    const v2_11 = runV2PatternEngine(spins11, VARIANT, methods11, 11);
+    const v2_10 = runV2PatternEngine(spins10, VARIANT, methods10, 11);
+    const v2_11 = runV2PatternEngine(spins11, VARIANT, methods11, 12);
 
     // Multi-window metrics should reflect shift from 10 to 11
     const p10_pocket15 = v2_10.pockets['15'].multiWindow;
@@ -104,14 +104,14 @@ describe('Engine Audit & Prediction Responsiveness Tests', () => {
     const lastSpin20 = spins20[19].number; // '24'
 
     const methods20 = computeAllCandidateMethods(spins20, VARIANT);
-    const v2_20 = runV2PatternEngine(spins20, VARIANT, methods20, 20);
+    const v2_20 = runV2PatternEngine(spins20, VARIANT, methods20, 21);
 
     const gap24 = v2_20.pockets[normalizePocket(lastSpin20)].gapAnalysis;
     expect(gap24.currentGap).toBe(0);
 
     const spins21 = SAMPLE_25_SPINS.slice(0, 21);
     const methods21 = computeAllCandidateMethods(spins21, VARIANT);
-    const v2_21 = runV2PatternEngine(spins21, VARIANT, methods21, 21);
+    const v2_21 = runV2PatternEngine(spins21, VARIANT, methods21, 22);
 
     const gap24_after = v2_21.pockets[normalizePocket(lastSpin20)].gapAnalysis;
     expect(gap24_after.currentGap).toBe(1);
