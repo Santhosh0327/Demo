@@ -15,6 +15,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Disc,
+  BrainCircuit,
+  Cpu,
+  Binary,
 } from 'lucide-react';
 import { useRouletteStore } from '../../store/useRouletteStore';
 
@@ -32,6 +35,11 @@ export const Sidebar: React.FC = () => {
     { label: 'Roulette Table', path: '/table', icon: Grid },
     { label: 'Spin History', path: '/history', icon: History },
     { label: 'Performance Analytics', path: '/performance', icon: TrendingUp },
+    { label: 'ML Research', path: '/ml-research', icon: BrainCircuit },
+    { label: 'ML Prediction Demo', path: '/ml-synthetic-demo', icon: Sparkles },
+    { label: 'ML Replay Engine', path: '/ml-prediction-research', icon: Cpu },
+    { label: 'Live ML Monitor', path: '/ml-live-monitor', icon: Activity },
+
     { label: 'Settings', path: '/settings', icon: Settings },
   ];
 
@@ -75,7 +83,7 @@ export const Sidebar: React.FC = () => {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
+                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group ${
                     isActive
                       ? 'bg-gradient-to-r from-[#D4AF37]/20 to-amber-500/10 text-[#D4AF37] border border-[#D4AF37]/30 shadow-[0_0_12px_rgba(212,175,55,0.15)] font-semibold'
                       : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'

@@ -1,0 +1,109 @@
+{
+  "sampleSize": 1555,
+  "colors": {
+    "RED": 780,
+    "BLACK": 734,
+    "ZERO": 41,
+    "redPct": "50.16%",
+    "blackPct": "47.20%",
+    "zeroPct": "2.64%"
+  },
+  "transitions": {
+    "afterRed": {
+      "toRed": 402,
+      "toBlack": 359,
+      "toZero": 18,
+      "pRed": "0.5160",
+      "pBlack": "0.4608"
+    },
+    "afterBlack": {
+      "toRed": 362,
+      "toBlack": 351,
+      "toZero": 21,
+      "pRed": "0.4932",
+      "pBlack": "0.4782"
+    },
+    "afterGreen": {
+      "toRed": 15,
+      "toBlack": 24,
+      "toZero": 2,
+      "pRed": "0.3659",
+      "pBlack": "0.5854"
+    }
+  },
+  "streaks": {
+    "observedMaxRed": 8,
+    "observedMaxBlack": 9,
+    "simulatedExpectedMaxRed": "9.57",
+    "simulatedExpectedMaxBlack": "9.53",
+    "observedMaxAlternation": 10,
+    "simulatedExpectedMaxAlternation": "1.00"
+  },
+  "runsTest": {
+    "totalBinary": 1514,
+    "observedRuns": 745,
+    "expectedRuns": 757.3,
+    "stdDevRuns": 19.43,
+    "zScore": -0.6331,
+    "pValue": 0.5267,
+    "verdict": "CONSISTENT_WITH_RANDOM"
+  },
+  "autocorrelation": {
+    "lags": {
+      "1": 0.0157,
+      "2": -0.0102,
+      "3": -0.0373,
+      "4": 0.0615,
+      "5": -0.0148,
+      "6": -0.0207,
+      "7": 0.0224,
+      "8": 0.0364,
+      "9": -0.0427,
+      "10": 0.0218,
+      "11": -0.0214,
+      "12": 0.0313,
+      "13": -0.0187,
+      "14": -0.0541,
+      "15": -0.0374,
+      "16": -0.0207,
+      "17": 0.004,
+      "18": -0.0007,
+      "19": 0.0187,
+      "20": -0.0168
+    },
+    "ljungBoxLag10": 15.662,
+    "ljungBoxLag20": 26.6688
+  },
+  "chiSquarePocket": {
+    "stat": 44.328,
+    "df": 36,
+    "critical05": 50.998,
+    "verdict": "UNIFORM_RANDOM"
+  },
+  "dozens": {
+    "D1": 490,
+    "D2": 531,
+    "D3": 493,
+    "ZERO": 41,
+    "pcts": {
+      "D1": "31.51%",
+      "D2": "34.15%",
+      "D3": "31.70%"
+    }
+  },
+  "sectors": {
+    "voisins": 687,
+    "tiers": 537,
+    "orphelins": 331,
+    "pcts": {
+      "voisins": "44.18% (exp: 45.9%)",
+      "tiers": "34.53% (exp: 32.4%)",
+      "orphelins": "21.29% (exp: 21.6%)"
+    }
+  },
+  "rollingPredictiveCorrelation": {
+    "corrR10": 0.0136,
+    "corrR20": -0.0123,
+    "corrR50": -0.0188
+  }
+}

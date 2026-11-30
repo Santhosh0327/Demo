@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+scratch_profile
+raw-db-dump.json
 
 # Editor directories and files
 .vscode/*

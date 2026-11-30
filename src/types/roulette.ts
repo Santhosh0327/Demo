@@ -181,6 +181,7 @@ export interface PreSpinSnapshot {
   calculationVersion: number;
   sets: {
     top18: string[];
+    likelyMiss18?: string[];
     allUnion: string[];
     ge2: string[];
     ge4: string[];
@@ -696,9 +697,11 @@ export interface CandidateSnapshotRecord {
     min4: string[];
     all_applicable: string[];
     top18: string[];
+    likelyMiss18?: string[];
   };
   sets?: {
     top18: string[];
+    likelyMiss18?: string[];
     allUnion: string[];
     ge2: string[];
     ge4: string[];
@@ -713,6 +716,7 @@ export interface CandidateSnapshotRecord {
   betPlanSnapshot?: BetPlanSnapshot | null;
   preSpinSnapshot?: PreSpinSnapshot | null;
   predictionCycle?: PredictionCycle | null;
+
   categorySnapshot?: import('../utils/combinedCategoryEngine').CategorySnapshotData | null;
   v2PatternOutput?: import('../utils/patternEngineV2').V2PatternEngineOutput | null;
   responsivenessDiagnostics?: import('../utils/responsivenessEngine').EngineResponsivenessDiagnostics | null;
@@ -732,6 +736,8 @@ export interface ConsolidatedEvaluationRecord {
   snapshotTimestamp?: number;
   evaluatedFilter: EvaluationTargetFilter | null;
   evaluatedNumbers: string[];
+  evaluatedMissNumbers?: string[];
+  isMissHit?: boolean;
   evaluatedSetSize: number;
   result: EvaluationResult;
   verificationStatus?: 'VERIFIED_HIT' | 'VERIFIED_MISS' | 'NOT_EVALUATED' | 'UNVERIFIED' | 'REPAIRED_HIT' | 'REPAIRED_MISS';
@@ -742,6 +748,14 @@ export interface ConsolidatedEvaluationRecord {
   timestamp: number;
   pnlRecord?: PnlEvaluationRecord | null;
   categoryEvaluation?: import('../utils/combinedCategoryEngine').CategoryEvaluationData | null;
+}
+
+export interface MissSetPerformanceStats {
+  totalHits: number;
+  totalAvoided: number;
+  totalEvaluatedSpins: number;
+  hitRatePercentage: number;
+  latestIsMissHit: boolean;
 }
 
 export interface ConsolidatedPerformanceStats {
@@ -768,8 +782,10 @@ export interface ConsolidatedPerformanceStats {
   latestEvaluatedFilter: EvaluationTargetFilter | null;
   pnlSummary?: PnlSummaryStats;
   categoryPerformance?: import('../utils/combinedCategoryEngine').CategoryPerformanceStats;
+  missSetPerformance?: MissSetPerformanceStats;
   preSpinSnapshot?: PreSpinSnapshot | null;
   predictionCycle?: PredictionCycle | null;
+
 }
 
 

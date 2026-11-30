@@ -1,6 +1,10 @@
+import path from 'path';
+
 export default {
   plugins: {
-    '@tailwindcss/postcss': {},
+    '@tailwindcss/postcss': {
+      base: path.resolve(import.meta.dirname || '.', 'src'),
+    },
     autoprefixer: {},
   },
 }

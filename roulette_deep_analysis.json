@@ -1,0 +1,990 @@
+{
+  "metadata": {
+    "reportTitle": "Deep Roulette Data Analysis — All Spins & All Phases",
+    "auditDate": "2026-10-23T14:38:00.000Z",
+    "auditor": "Senior Data Analyst, Statistical Auditor & Data-Integrity Investigator",
+    "mode": "STRICT_READ_ONLY_AUDIT",
+    "applicationPort": 5174,
+    "browserProfile": "Microsoft Edge Default Profile",
+    "activeDatabase": "RouletteIntelligenceDB (IndexedDB & LocalStorage)",
+    "verdict": "EXPLORATORY_PATTERN_ONLY_NO_PREDICTIVE_EDGE"
+  },
+  "dataSourceInventory": {
+    "totalVerifiedSpins": 490,
+    "activeSessionId": "session_default",
+    "contextSpinsRange": "1 to 260 (260 spins)",
+    "validationSpinsRange": "261 to 490 (230 live spins)",
+    "tablesAndStorageKeys": [
+      {
+        "key": "spins",
+        "store": "IndexedDB",
+        "recordCount": 490,
+        "status": "100% Sequential, 0 Duplicates, 0 Gaps"
+      },
+      {
+        "key": "color_phase1_blind_validation_run",
+        "store": "LocalStorage",
+        "runId": "val_color_1792738025232_2zzlu8",
+        "count": 229,
+        "status": "ACTIVE"
+      },
+      {
+        "key": "color_phase2_blind_validation_run",
+        "store": "LocalStorage & IndexedDB",
+        "runId": "val_color_p2_1792433231006_v1gvne",
+        "count": 366,
+        "status": "ACTIVE"
+      },
+      {
+        "key": "color_phase3_blind_validation_run",
+        "store": "LocalStorage & IndexedDB",
+        "runId": "val_color_p3_1792738252944_t5unhi",
+        "count": 224,
+        "status": "ACTIVE"
+      },
+      {
+        "key": "historical_oct19_color_p1",
+        "store": "Archived LocalStorage",
+        "runId": "val_color_1792433234356_zxxdrd",
+        "count": 135,
+        "status": "COMPLETED"
+      },
+      {
+        "key": "historical_oct19_color_p3",
+        "store": "Archived LocalStorage",
+        "runId": "val_color_p3_1792433225907_s3betl",
+        "count": 135,
+        "status": "COMPLETED"
+      },
+      {
+        "key": "fresh_105_top18",
+        "store": "Archived Validation",
+        "runId": "val_105_v1_v2",
+        "count": 105,
+        "status": "COMPLETED"
+      },
+      {
+        "key": "phase2_twodozen",
+        "store": "LocalStorage",
+        "runId": "val_p2_2d_1792432570397_ipbmyz",
+        "count": 14,
+        "status": "STOPPED"
+      },
+      {
+        "key": "phase3_twodozen",
+        "store": "LocalStorage",
+        "runId": "val_p3_2d_1792432563110_u7d809",
+        "count": 14,
+        "status": "STOPPED"
+      }
+    ]
+  },
+  "spinDistribution": {
+    "totalSpins": 490,
+    "red": {
+      "count": 249,
+      "pct": 50.82
+    },
+    "black": {
+      "count": 229,
+      "pct": 46.73
+    },
+    "zero": {
+      "count": 12,
+      "pct": 2.45
+    },
+    "numberFrequencies": [
+      {
+        "number": 0,
+        "color": "ZERO",
+        "frequency": 12,
+        "percentage": 2.45,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -1.2,
+        "maxGap": 213,
+        "avgGap": 37.6,
+        "currentGap": 11
+      },
+      {
+        "number": 1,
+        "color": "RED",
+        "frequency": 15,
+        "percentage": 3.06,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 1.8,
+        "maxGap": 158,
+        "avgGap": 30.6,
+        "currentGap": 13
+      },
+      {
+        "number": 2,
+        "color": "BLACK",
+        "frequency": 17,
+        "percentage": 3.47,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 3.8,
+        "maxGap": 109,
+        "avgGap": 27.2,
+        "currentGap": 49
+      },
+      {
+        "number": 3,
+        "color": "RED",
+        "frequency": 17,
+        "percentage": 3.47,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 3.8,
+        "maxGap": 111,
+        "avgGap": 27.2,
+        "currentGap": 28
+      },
+      {
+        "number": 4,
+        "color": "BLACK",
+        "frequency": 11,
+        "percentage": 2.24,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -2.2,
+        "maxGap": 167,
+        "avgGap": 40.8,
+        "currentGap": 125
+      },
+      {
+        "number": 5,
+        "color": "RED",
+        "frequency": 20,
+        "percentage": 4.08,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 6.8,
+        "maxGap": 67,
+        "avgGap": 23.3,
+        "currentGap": 18
+      },
+      {
+        "number": 6,
+        "color": "BLACK",
+        "frequency": 17,
+        "percentage": 3.47,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 3.8,
+        "maxGap": 109,
+        "avgGap": 27.2,
+        "currentGap": 109
+      },
+      {
+        "number": 7,
+        "color": "RED",
+        "frequency": 10,
+        "percentage": 2.04,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -3.2,
+        "maxGap": 166,
+        "avgGap": 44.5,
+        "currentGap": 166
+      },
+      {
+        "number": 8,
+        "color": "BLACK",
+        "frequency": 15,
+        "percentage": 3.06,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 1.8,
+        "maxGap": 169,
+        "avgGap": 30.6,
+        "currentGap": 31
+      },
+      {
+        "number": 9,
+        "color": "RED",
+        "frequency": 18,
+        "percentage": 3.67,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 4.8,
+        "maxGap": 122,
+        "avgGap": 25.7,
+        "currentGap": 35
+      },
+      {
+        "number": 10,
+        "color": "BLACK",
+        "frequency": 14,
+        "percentage": 2.86,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 0.8,
+        "maxGap": 76,
+        "avgGap": 32.6,
+        "currentGap": 30
+      },
+      {
+        "number": 11,
+        "color": "BLACK",
+        "frequency": 13,
+        "percentage": 2.65,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -0.2,
+        "maxGap": 96,
+        "avgGap": 34.9,
+        "currentGap": 47
+      },
+      {
+        "number": 12,
+        "color": "RED",
+        "frequency": 14,
+        "percentage": 2.86,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 0.8,
+        "maxGap": 110,
+        "avgGap": 32.6,
+        "currentGap": 3
+      },
+      {
+        "number": 13,
+        "color": "BLACK",
+        "frequency": 17,
+        "percentage": 3.47,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 3.8,
+        "maxGap": 95,
+        "avgGap": 27.2,
+        "currentGap": 8
+      },
+      {
+        "number": 14,
+        "color": "RED",
+        "frequency": 16,
+        "percentage": 3.27,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 2.8,
+        "maxGap": 93,
+        "avgGap": 28.8,
+        "currentGap": 0
+      },
+      {
+        "number": 15,
+        "color": "BLACK",
+        "frequency": 11,
+        "percentage": 2.24,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -2.2,
+        "maxGap": 184,
+        "avgGap": 40.8,
+        "currentGap": 20
+      },
+      {
+        "number": 16,
+        "color": "RED",
+        "frequency": 15,
+        "percentage": 3.06,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 1.8,
+        "maxGap": 117,
+        "avgGap": 30.6,
+        "currentGap": 32
+      },
+      {
+        "number": 17,
+        "color": "BLACK",
+        "frequency": 14,
+        "percentage": 2.86,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 0.8,
+        "maxGap": 124,
+        "avgGap": 32.6,
+        "currentGap": 124
+      },
+      {
+        "number": 18,
+        "color": "RED",
+        "frequency": 8,
+        "percentage": 1.63,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -5.2,
+        "maxGap": 159,
+        "avgGap": 54.3,
+        "currentGap": 52
+      },
+      {
+        "number": 19,
+        "color": "RED",
+        "frequency": 11,
+        "percentage": 2.24,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -2.2,
+        "maxGap": 158,
+        "avgGap": 40.8,
+        "currentGap": 80
+      },
+      {
+        "number": 20,
+        "color": "BLACK",
+        "frequency": 10,
+        "percentage": 2.04,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -3.2,
+        "maxGap": 107,
+        "avgGap": 44.5,
+        "currentGap": 1
+      },
+      {
+        "number": 21,
+        "color": "RED",
+        "frequency": 16,
+        "percentage": 3.27,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 2.8,
+        "maxGap": 52,
+        "avgGap": 28.8,
+        "currentGap": 24
+      },
+      {
+        "number": 22,
+        "color": "BLACK",
+        "frequency": 13,
+        "percentage": 2.65,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -0.2,
+        "maxGap": 130,
+        "avgGap": 34.9,
+        "currentGap": 91
+      },
+      {
+        "number": 23,
+        "color": "RED",
+        "frequency": 14,
+        "percentage": 2.86,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 0.8,
+        "maxGap": 85,
+        "avgGap": 32.6,
+        "currentGap": 60
+      },
+      {
+        "number": 24,
+        "color": "BLACK",
+        "frequency": 10,
+        "percentage": 2.04,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -3.2,
+        "maxGap": 130,
+        "avgGap": 44.5,
+        "currentGap": 19
+      },
+      {
+        "number": 25,
+        "color": "RED",
+        "frequency": 15,
+        "percentage": 3.06,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 1.8,
+        "maxGap": 95,
+        "avgGap": 30.6,
+        "currentGap": 9
+      },
+      {
+        "number": 26,
+        "color": "BLACK",
+        "frequency": 13,
+        "percentage": 2.65,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -0.2,
+        "maxGap": 79,
+        "avgGap": 34.9,
+        "currentGap": 7
+      },
+      {
+        "number": 27,
+        "color": "RED",
+        "frequency": 13,
+        "percentage": 2.65,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -0.2,
+        "maxGap": 94,
+        "avgGap": 34.9,
+        "currentGap": 17
+      },
+      {
+        "number": 28,
+        "color": "BLACK",
+        "frequency": 13,
+        "percentage": 2.65,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -0.2,
+        "maxGap": 151,
+        "avgGap": 34.9,
+        "currentGap": 2
+      },
+      {
+        "number": 29,
+        "color": "BLACK",
+        "frequency": 11,
+        "percentage": 2.24,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -2.2,
+        "maxGap": 105,
+        "avgGap": 40.8,
+        "currentGap": 74
+      },
+      {
+        "number": 30,
+        "color": "RED",
+        "frequency": 12,
+        "percentage": 2.45,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -1.2,
+        "maxGap": 99,
+        "avgGap": 37.6,
+        "currentGap": 5
+      },
+      {
+        "number": 31,
+        "color": "BLACK",
+        "frequency": 4,
+        "percentage": 0.82,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -9.2,
+        "maxGap": 263,
+        "avgGap": 97.8,
+        "currentGap": 26
+      },
+      {
+        "number": 32,
+        "color": "RED",
+        "frequency": 8,
+        "percentage": 1.63,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -5.2,
+        "maxGap": 150,
+        "avgGap": 54.3,
+        "currentGap": 90
+      },
+      {
+        "number": 33,
+        "color": "BLACK",
+        "frequency": 19,
+        "percentage": 3.88,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 5.8,
+        "maxGap": 89,
+        "avgGap": 24.4,
+        "currentGap": 6
+      },
+      {
+        "number": 34,
+        "color": "RED",
+        "frequency": 14,
+        "percentage": 2.86,
+        "expectedFreq": 13.2,
+        "diffFromExpected": 0.8,
+        "maxGap": 72,
+        "avgGap": 32.6,
+        "currentGap": 25
+      },
+      {
+        "number": 35,
+        "color": "BLACK",
+        "frequency": 7,
+        "percentage": 1.43,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -6.2,
+        "maxGap": 142,
+        "avgGap": 61.1,
+        "currentGap": 65
+      },
+      {
+        "number": 36,
+        "color": "RED",
+        "frequency": 13,
+        "percentage": 2.65,
+        "expectedFreq": 13.2,
+        "diffFromExpected": -0.2,
+        "maxGap": 140,
+        "avgGap": 34.9,
+        "currentGap": 36
+      }
+    ],
+    "streaks": {
+      "maxRedStreak": 8,
+      "maxBlackStreak": 7,
+      "maxZeroStreak": 2,
+      "distribution": {
+        "RED": {
+          "1": 66,
+          "2": 37,
+          "3": 13,
+          "4": 6,
+          "5": 3,
+          "7": 1,
+          "8": 3
+        },
+        "BLACK": {
+          "1": 76,
+          "2": 30,
+          "3": 13,
+          "4": 6,
+          "5": 2,
+          "6": 1,
+          "7": 2
+        },
+        "ZERO": {
+          "1": 10,
+          "2": 1
+        }
+      }
+    },
+    "transitionMatrix": {
+      "RED": {
+        "RED": 120,
+        "BLACK": 124,
+        "ZERO": 4,
+        "total": 248
+      },
+      "BLACK": {
+        "RED": 123,
+        "BLACK": 99,
+        "ZERO": 7,
+        "total": 229
+      },
+      "ZERO": {
+        "RED": 6,
+        "BLACK": 5,
+        "ZERO": 1,
+        "total": 12
+      }
+    },
+    "halfComparisons": {
+      "firstHalf": {
+        "RED": 136,
+        "redPct": 55.51,
+        "BLACK": 108,
+        "blackPct": 44.08,
+        "ZERO": 1,
+        "zeroPct": 0.41,
+        "total": 245
+      },
+      "secondHalf": {
+        "RED": 113,
+        "redPct": 46.12,
+        "BLACK": 121,
+        "blackPct": 49.39,
+        "ZERO": 11,
+        "zeroPct": 4.49,
+        "total": 245
+      }
+    },
+    "autocorrelations": [
+      {
+        "lag": 1,
+        "r": -0.0605
+      },
+      {
+        "lag": 2,
+        "r": 0.0046
+      },
+      {
+        "lag": 3,
+        "r": 0.0065
+      },
+      {
+        "lag": 4,
+        "r": 0.0025
+      },
+      {
+        "lag": 5,
+        "r": 0.0066
+      },
+      {
+        "lag": 6,
+        "r": 0.0004
+      },
+      {
+        "lag": 7,
+        "r": 0.0238
+      },
+      {
+        "lag": 8,
+        "r": 0.0217
+      },
+      {
+        "lag": 9,
+        "r": 0.0089
+      },
+      {
+        "lag": 10,
+        "r": -0.0553
+      }
+    ],
+    "entropy": 1.1402
+  },
+  "engineScoreboards": [
+    {
+      "name": "Color Phase 1 (Oct 23, Run: 2zzlu8)",
+      "totalSpins": 229,
+      "actionable": 82,
+      "hits": 30,
+      "misses": 52,
+      "noSignal": 147,
+      "hitRate": 36.59,
+      "coverage": 35.81,
+      "wilsonCi95": [
+        26.98,
+        47.39
+      ],
+      "pValVsTheory": 0.0352,
+      "pValVs50": 0.0198,
+      "red": {
+        "total": 60,
+        "hits": 21,
+        "miss": 39,
+        "hitRate": 35
+      },
+      "black": {
+        "total": 22,
+        "hits": 9,
+        "miss": 13,
+        "hitRate": 40.91
+      },
+      "zeroLosses": 4,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 82,
+        "netUnits": -22,
+        "roiPct": -26.83,
+        "maxWinStreak": 6,
+        "maxLoseStreak": 5,
+        "maxDrawdownUnits": 23
+      }
+    },
+    {
+      "name": "Color Phase 1 (Oct 19, Run: zxxdrd)",
+      "totalSpins": 229,
+      "actionable": 82,
+      "hits": 30,
+      "misses": 52,
+      "noSignal": 147,
+      "hitRate": 36.59,
+      "coverage": 35.81,
+      "wilsonCi95": [
+        26.98,
+        47.39
+      ],
+      "pValVsTheory": 0.0352,
+      "pValVs50": 0.0198,
+      "red": {
+        "total": 60,
+        "hits": 21,
+        "miss": 39,
+        "hitRate": 35
+      },
+      "black": {
+        "total": 22,
+        "hits": 9,
+        "miss": 13,
+        "hitRate": 40.91
+      },
+      "zeroLosses": 4,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 82,
+        "netUnits": -22,
+        "roiPct": -26.83,
+        "maxWinStreak": 6,
+        "maxLoseStreak": 5,
+        "maxDrawdownUnits": 23
+      }
+    },
+    {
+      "name": "Color Phase 2 (Multi-Session, Run: v1gvne)",
+      "totalSpins": 366,
+      "actionable": 48,
+      "hits": 13,
+      "misses": 35,
+      "noSignal": 318,
+      "hitRate": 27.08,
+      "coverage": 13.11,
+      "wilsonCi95": [
+        16.57,
+        41
+      ],
+      "pValVsTheory": 0.0034,
+      "pValVs50": 0.0021,
+      "red": {
+        "total": 35,
+        "hits": 10,
+        "miss": 25,
+        "hitRate": 28.57
+      },
+      "black": {
+        "total": 13,
+        "hits": 3,
+        "miss": 10,
+        "hitRate": 23.08
+      },
+      "zeroLosses": 2,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 48,
+        "netUnits": -22,
+        "roiPct": -45.83,
+        "maxWinStreak": 3,
+        "maxLoseStreak": 7,
+        "maxDrawdownUnits": 22
+      }
+    },
+    {
+      "name": "Color Phase 2 (Oct 19 subset, spins 1-136)",
+      "totalSpins": 136,
+      "actionable": 18,
+      "hits": 5,
+      "misses": 13,
+      "noSignal": 118,
+      "hitRate": 27.78,
+      "coverage": 13.24,
+      "wilsonCi95": [
+        12.5,
+        50.87
+      ],
+      "pValVsTheory": 0.0984,
+      "pValVs50": 0.0963,
+      "red": {
+        "total": 11,
+        "hits": 3,
+        "miss": 8,
+        "hitRate": 27.27
+      },
+      "black": {
+        "total": 7,
+        "hits": 2,
+        "miss": 5,
+        "hitRate": 28.57
+      },
+      "zeroLosses": 1,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 18,
+        "netUnits": -8,
+        "roiPct": -44.44,
+        "maxWinStreak": 2,
+        "maxLoseStreak": 5,
+        "maxDrawdownUnits": 8
+      }
+    },
+    {
+      "name": "Color Phase 2 (Oct 23 subset, spins 137-366)",
+      "totalSpins": 230,
+      "actionable": 30,
+      "hits": 8,
+      "misses": 22,
+      "noSignal": 200,
+      "hitRate": 26.67,
+      "coverage": 13.04,
+      "wilsonCi95": [
+        14.18,
+        44.45
+      ],
+      "pValVsTheory": 0.0173,
+      "pValVs50": 0.0161,
+      "red": {
+        "total": 24,
+        "hits": 7,
+        "miss": 17,
+        "hitRate": 29.17
+      },
+      "black": {
+        "total": 6,
+        "hits": 1,
+        "miss": 5,
+        "hitRate": 16.67
+      },
+      "zeroLosses": 1,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 30,
+        "netUnits": -14,
+        "roiPct": -46.67,
+        "maxWinStreak": 3,
+        "maxLoseStreak": 7,
+        "maxDrawdownUnits": 16
+      }
+    },
+    {
+      "name": "Color Phase 3 (Oct 23, Run: t5unhi)",
+      "totalSpins": 224,
+      "actionable": 86,
+      "hits": 42,
+      "misses": 44,
+      "noSignal": 138,
+      "hitRate": 48.84,
+      "coverage": 38.39,
+      "wilsonCi95": [
+        38.55,
+        59.22
+      ],
+      "pValVsTheory": 1,
+      "pValVs50": 0.9142,
+      "red": {
+        "total": 28,
+        "hits": 14,
+        "miss": 14,
+        "hitRate": 50
+      },
+      "black": {
+        "total": 58,
+        "hits": 28,
+        "miss": 30,
+        "hitRate": 48.28
+      },
+      "zeroLosses": 2,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 86,
+        "netUnits": -2,
+        "roiPct": -2.33,
+        "maxWinStreak": 6,
+        "maxLoseStreak": 4,
+        "maxDrawdownUnits": 12
+      },
+      "brierScoreActionable": 0.271,
+      "brierScoreAll": 0.2473
+    },
+    {
+      "name": "Color Phase 3 (Oct 19, Run: s3betl)",
+      "totalSpins": 224,
+      "actionable": 86,
+      "hits": 42,
+      "misses": 44,
+      "noSignal": 138,
+      "hitRate": 48.84,
+      "coverage": 38.39,
+      "wilsonCi95": [
+        38.55,
+        59.22
+      ],
+      "pValVsTheory": 1,
+      "pValVs50": 0.9142,
+      "red": {
+        "total": 28,
+        "hits": 14,
+        "miss": 14,
+        "hitRate": 50
+      },
+      "black": {
+        "total": 58,
+        "hits": 28,
+        "miss": 30,
+        "hitRate": 48.28
+      },
+      "zeroLosses": 2,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 86,
+        "netUnits": -2,
+        "roiPct": -2.33,
+        "maxWinStreak": 6,
+        "maxLoseStreak": 4,
+        "maxDrawdownUnits": 12
+      },
+      "brierScoreActionable": 0.271
+    },
+    {
+      "name": "Baseline 50-Spin Majority (Oct 23, 230 spins)",
+      "totalSpins": 230,
+      "actionable": 201,
+      "hits": 91,
+      "misses": 110,
+      "noSignal": 29,
+      "hitRate": 45.27,
+      "coverage": 87.39,
+      "wilsonCi95": [
+        38.55,
+        52.18
+      ],
+      "pValVsTheory": 0.3593,
+      "pValVs50": 0.2041,
+      "red": {
+        "total": 96,
+        "hits": 41,
+        "miss": 55,
+        "hitRate": 42.71
+      },
+      "black": {
+        "total": 105,
+        "hits": 50,
+        "miss": 55,
+        "hitRate": 47.62
+      },
+      "zeroLosses": 8,
+      "timingInversions": 0,
+      "flatStakeFinance": {
+        "totalBets": 201,
+        "netUnits": -19,
+        "roiPct": -9.45,
+        "maxWinStreak": 4,
+        "maxLoseStreak": 5,
+        "maxDrawdownUnits": 21
+      }
+    },
+    {
+      "name": "Top18 V1 (105-Spin Fresh Validation)",
+      "totalSpins": 105,
+      "actionable": 105,
+      "hits": 42,
+      "misses": 63,
+      "noSignal": 0,
+      "hitRate": 40,
+      "coverage": 100,
+      "wilsonCi95": [
+        31.06,
+        49.65
+      ],
+      "pValVsTheory": 0.0794,
+      "pValVs50": 0.0504,
+      "flatStakeFinance": {
+        "totalBets": 105,
+        "netUnits": -21,
+        "roiPct": -20,
+        "maxWinStreak": 4,
+        "maxLoseStreak": 8,
+        "maxDrawdownUnits": 25
+      }
+    },
+    {
+      "name": "Top18 V2 Phase-1 (105-Spin Fresh Validation)",
+      "totalSpins": 105,
+      "actionable": 105,
+      "hits": 36,
+      "misses": 69,
+      "noSignal": 0,
+      "hitRate": 34.29,
+      "coverage": 100,
+      "wilsonCi95": [
+        25.89,
+        43.83
+      ],
+      "pValVsTheory": 0.0033,
+      "pValVs50": 0.0017,
+      "flatStakeFinance": {
+        "totalBets": 105,
+        "netUnits": -33,
+        "roiPct": -31.43,
+        "maxWinStreak": 3,
+        "maxLoseStreak": 9,
+        "maxDrawdownUnits": 36
+      }
+    }
+  ],
+  "matchedCohortAnalysis": {
+    "sampleSize": 224,
+    "p1p2AgreementPct": 100,
+    "p1p3AgreementPct": 92.5,
+    "p2p3AgreementPct": 100,
+    "allThreeActionableCount": 14,
+    "allThreeAgreeCount": 14,
+    "allThreeHits": 5,
+    "allThreeMisses": 9
+  },
+  "conclusions": {
+    "dataIntegrity": "PASS_CONFIRMED",
+    "scientificPredictiveEdge": "REJECT_PREDICTIVE_EDGE",
+    "finalVerdict": "EXPLORATORY PATTERN ONLY — NO PREDICTIVE EDGE REPLICATED"
+  }
+}

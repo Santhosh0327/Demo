@@ -1,0 +1,61 @@
+{
+  "totalActionableEvaluated": 472,
+  "brierScore": 0.2598,
+  "logLoss": 0.7133,
+  "calibrationTable": [
+    {
+      "bin": "50% - 54%",
+      "count": 0,
+      "hits": 0,
+      "misses": 0,
+      "expectedAccuracy": "0.00%",
+      "observedAccuracy": "0.00%",
+      "overconfidence": "0.00 pp"
+    },
+    {
+      "bin": "54% - 58%",
+      "count": 263,
+      "hits": 127,
+      "misses": 136,
+      "expectedAccuracy": "55.86%",
+      "observedAccuracy": "48.29%",
+      "overconfidence": "7.57 pp"
+    },
+    {
+      "bin": "58% - 62%",
+      "count": 169,
+      "hits": 89,
+      "misses": 80,
+      "expectedAccuracy": "59.72%",
+      "observedAccuracy": "52.66%",
+      "overconfidence": "7.06 pp"
+    },
+    {
+      "bin": "62% - 66%",
+      "count": 39,
+      "hits": 15,
+      "misses": 24,
+      "expectedAccuracy": "63.19%",
+      "observedAccuracy": "38.46%",
+      "overconfidence": "24.73 pp"
+    },
+    {
+      "bin": "66% - 70%",
+      "count": 1,
+      "hits": 0,
+      "misses": 1,
+      "expectedAccuracy": "69.57%",
+      "observedAccuracy": "0.00%",
+      "overconfidence": "69.57 pp"
+    },
+    {
+      "bin": "70%+",
+      "count": 0,
+      "hits": 0,
+      "misses": 0,
+      "expectedAccuracy": "0.00%",
+      "observedAccuracy": "0.00%",
+      "overconfidence": "0.00 pp"
+    }
+  ]
+}

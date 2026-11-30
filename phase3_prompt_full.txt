@@ -1,0 +1,178 @@
+<USER_REQUEST>
+TASK: BUILD COLOR PHASE-3 RESEARCH ENGINE + START A BRAND-NEW
+BLIND VALIDATION FROM PHASE-3 SPIN #1
+
+IMPORTANT:
+This is NOT an extension of Phase-2 validation.
+
+Phase-2 is COMPLETE and must remain permanently frozen.
+
+Phase-2 final experiment:
+200 / 200 trusted rounds
+Engine: 2.0.0-candidate
+Config: color_p2_candidate_frozen_2026_10_17
+
+DO NOT MODIFY OR DELETE ANY PHASE-2 DATA.
+
+==================================================
+SCIENTIFIC BOUNDARY
+==================================================
+
+The completed Phase-2 spins #1–#200 may now be used ONLY as:
+
+DEVELOPMENT / RESEARCH DATA FOR PHASE-3.
+
+They may be used to:
+
+study weaknesses
+measure redundancy
+design Phase-3
+fit calibration
+select architecture
+compare candidate features
+
+BUT:
+
+They MUST NEVER count as Phase-3 validation results.
+
+After Phase-3 architecture is finalized and frozen:
+
+PHASE-3 VALIDATION MUST START FROM:
+
+Phase-3 Validation Spin #1
+
+The first actual roulette result entered after Phase-3 freeze becomes:
+
+Phase-3 Validation Spin #1.
+
+Phase-3 validation counters:
+
+opportunities = 0
+evaluations = 0
+HIT = 0
+MISS = 0
+NO_SIGNAL = 0
+
+==================================================
+PART 1 — PRESERVE ALL EXISTING SYSTEMS
+==================================================
+
+DO NOT modify:
+
+Color Phase-1
+Color Phase-2
+Baseline50
+Top18
+TwoDozen
+roulette history
+existing sessions
+existing evaluations
+existing prediction cycles
+existing validation runs
+
+Phase-2 must remain available for historical comparison only.
+
+Create Phase-3 as a completely separate research engine.
+
+Suggested modules:
+
+colorPhase3Engine.ts
+colorPhase3Types.ts
+colorPhase3Validation.ts
+ColorPhase3ValidationPanel.tsx
+
+Create separate IndexedDB tables such as:
+
+colorP3ValidationRuns
+colorP3PredictionCycles
+colorP3Evaluations
+
+Do not reuse Phase-2 validation records.
+
+==================================================
+PART 2 — PHASE-2 FINDINGS PHASE-3 MUST ADDRESS
+=====
+<truncated 15910 bytes>
+ Phase-3 candidate frozen.
+4. Phase-3 validation run created.
+5. Phase-3 evaluations = 0.
+6. Phase-3 fresh opportunities = 0.
+7. Phase-3 Cycle #1 exists in persistent storage.
+8. Cycle #1 was created using current history BEFORE next result.
+9. configHash frozen.
+10. engineVersion frozen.
+11. old 200 spins are context/development only.
+12. no Phase-3 validation result exists yet.
+
+==================================================
+PART 27 — FINAL DEVELOPMENT REPORT
+==================================================
+
+Before any Phase-3 validation result is entered, output:
+
+PHASE-3 DEVELOPMENT REPORT
+
+Development dataset:
+Phase-2 completed 200-spin dataset
+
+Candidate features:
+Retained features:
+Removed redundant features:
+Removed non-contributing features:
+
+Walk-forward development performance:
+Coverage:
+Accuracy:
+Brier score:
+
+Probability calibration:
+Redundancy analysis:
+Ablation analysis:
+
+Selected frozen architecture:
+Engine version:
+Config hash:
+
+IMPORTANT:
+Development performance is NOT blind validation performance.
+
+==================================================
+FINAL TERMINAL OUTPUT
+==================================================
+
+Print exactly:
+
+COLOR PHASE-3 BUILD COMPLETE
+
+Phase-2 frozen #1-200 preserved: YES/NO
+
+Phase-3 development complete: YES/NO
+Development data counted as validation: YES/NO
+
+Phase-3 engine version:
+Phase-3 config hash:
+Config locked:
+
+New Phase-3 validation run ID:
+
+Phase-3 validation opportunities: 0
+Phase-3 evaluations: 0
+
+Frozen Cycle #1 persisted: YES/NO
+Cycle #1 history length:
+Cycle #1 history hash:
+
+Phase1 comparison frozen: YES/NO
+Baseline50 comparison frozen: YES/NO
+Phase2 comparison frozen: YES/NO
+Phase3 prediction frozen: YES/NO
+
+Future leakage detected: YES/NO
+
+SAFE TO ENTER PHASE-3 VALIDATION SPIN #1: YES/NO
+
+Do NOT enter any fake test spin into the real validation run.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-18T02:00:45+05:30.
+</ADDITIONAL_METADATA>

@@ -1,3 +1,4 @@
+console.log("[BOOT] main.tsx loaded");
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -21,6 +22,7 @@ import { db } from './db'
   }
 })();
 
+console.log("[BOOT] mounting React");
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

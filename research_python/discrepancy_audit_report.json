@@ -1,0 +1,537 @@
+{
+  "auditTitle": "Roulette Intelligence \u2014 Python ML Evaluation Correctness Audit",
+  "discrepancies": [
+    {
+      "Metric / Evaluation Item": "Phase 3 Test RED Accuracy",
+      "Old / Previously Reported": "50.00%",
+      "Corrected Value": "54.17% (13 / 24)",
+      "Root Cause & Scientific Explanation": "Hardcoded placeholder string (\"50.00%\") in reproduce_walkforward_models.py replaced with dynamic evaluation from test set records."
+    },
+    {
+      "Metric / Evaluation Item": "Phase 3 Test BLACK Accuracy",
+      "Old / Previously Reported": "48.28%",
+      "Corrected Value": "55.56% (30 / 54)",
+      "Root Cause & Scientific Explanation": "Hardcoded placeholder string (\"48.28%\") replaced with dynamic evaluation from test set records."
+    },
+    {
+      "Metric / Evaluation Item": "Phase 3 Test Total Accuracy (N=78)",
+      "Old / Previously Reported": "55.13% (43 / 78)",
+      "Corrected Value": "55.13% (43 / 78)",
+      "Root Cause & Scientific Explanation": "Consistent across all evaluations. Exact match with stored HIT/MISS records."
+    },
+    {
+      "Metric / Evaluation Item": "Phase 3 Test Brier Score (Binary P(RED))",
+      "Old / Previously Reported": "0.2538",
+      "Corrected Value": "0.2515 (cycle pRed) / 0.2494 (eval pRed)",
+      "Root Cause & Scientific Explanation": "Probability inversion bug: phase3Probability represents direction confidence (>=0.50). Old script treated it directly as P(RED) for BLACK predictions ((0.58-0)^2=0.3364 vs correct (0.42-0)^2=0.1764)."
+    },
+    {
+      "Metric / Evaluation Item": "Phase 3 Test Log Loss (Binary P(RED))",
+      "Old / Previously Reported": "0.7009",
+      "Corrected Value": "0.6965",
+      "Root Cause & Scientific Explanation": "Corrected by evaluating true pre-spin calibrated P(RED) rather than direction confidence for BLACK predictions."
+    },
+    {
+      "Metric / Evaluation Item": "Lifetime Decision Confidence Brier (N=472)",
+      "Old / Previously Reported": "0.2598 (unlabeled semantic)",
+      "Corrected Value": "0.2598 (Decision-Level Confidence Brier)",
+      "Root Cause & Scientific Explanation": "Mathematically verified: evaluates predicted confidence c in [0.5, 1.0] vs I(HIT). Demonstrates overconfidence vs 0.2500 coin baseline. Now explicitly labeled to prevent semantic confusion."
+    },
+    {
+      "Metric / Evaluation Item": "Lifetime Binary P(RED) Brier (N=1514 non-zero)",
+      "Old / Previously Reported": "Not previously reported",
+      "Corrected Value": "0.2538 (all non-zero) / 0.2577 (actionable)",
+      "Root Cause & Scientific Explanation": "Evaluates true continuous P(RED) vs I(RED) conditional on non-zero outcomes. Higher than fair wheel (0.2497) due to calibration over-extremity."
+    },
+    {
+      "Metric / Evaluation Item": "Lifetime 3-Class Categorical Brier (N=1555)",
+      "Old / Previously Reported": "Not previously reported",
+      "Corrected Value": "0.5339 (vs fair wheel 0.5253)",
+      "Root Cause & Scientific Explanation": "Multi-category Brier score on [RED, BLACK, GREEN]. Penalizes Phase 3 because model outputs pGreen=0, incurring 1.0 penalty on all 41 green outcomes."
+    },
+    {
+      "Metric / Evaluation Item": "Dataset Spin Uniqueness",
+      "Old / Previously Reported": "1,555 unique physical spins",
+      "Corrected Value": "1,555 unique physical spins across 18 sequential disjoint runs",
+      "Root Cause & Scientific Explanation": "Audited source IDs and timestamps. spinNumber resets to 1 per validation run (max 321), but 100% of 1,555 spins have unique timestamps and zero temporal overlap."
+    },
+    {
+      "Metric / Evaluation Item": "Feature & Timestamp Leakage",
+      "Old / Previously Reported": "Preserved strictly prior history",
+      "Corrected Value": "0 timing inversions; lead time median = 32.11 s",
+      "Root Cause & Scientific Explanation": "100% of cycles created before spin outcome settled (min 1.79s, median 32.11s). Features use running_history ending strictly at T-1."
+    },
+    {
+      "Metric / Evaluation Item": "Model Selection / Holdout Integrity",
+      "Old / Previously Reported": "Untouched Holdout Test Set (N=301)",
+      "Corrected Value": "Qualified Holdout (Phase 3 prospectively frozen; Phase 4 offline retrospective)",
+      "Root Cause & Scientific Explanation": "Phase 3 was frozen on 2026-10-18 prior to all 1,555 spins (genuine blind validation). Phase 4 ML models trained on Train (N=903) and evaluated on Test (N=301), but are retrospective benchmarks."
+    }
+  ],
+  "statisticalReproduction": [
+    {
+      "Test": "Sample Size (N)",
+      "JS": 1555,
+      "Python": 1555,
+      "Match": true
+    },
+    {
+      "Test": "Red Outcomes",
+      "JS": 780,
+      "Python": 780,
+      "Match": true
+    },
+    {
+      "Test": "Black Outcomes",
+      "JS": 734,
+      "Python": 734,
+      "Match": true
+    },
+    {
+      "Test": "Green Outcomes",
+      "JS": 41,
+      "Python": 41,
+      "Match": true
+    },
+    {
+      "Test": "Runs Test Z-score",
+      "JS": -0.6331,
+      "Python": -0.6331,
+      "Match": true
+    },
+    {
+      "Test": "Runs Test p-value",
+      "JS": 0.5267,
+      "Python": 0.5267,
+      "Match": true
+    },
+    {
+      "Test": "Chi-Square Stat",
+      "JS": 44.328,
+      "Python": 44.328,
+      "Match": true
+    },
+    {
+      "Test": "Autocorrelation Lag 1",
+      "JS": 0.0157,
+      "Python": 0.0157,
+      "Match": true
+    },
+    {
+      "Test": "Ljung-Box Q (Lag 10)",
+      "JS": 15.662,
+      "Python": 15.662,
+      "Match": true
+    },
+    {
+      "Test": "Ljung-Box Q (Lag 20)",
+      "JS": 26.6688,
+      "Python": 26.6688,
+      "Match": true
+    }
+  ],
+  "datasetIntegrity": {
+    "totalRecords": 1555,
+    "uniqueRecords": 1555,
+    "uniqueTimestamps": 1555,
+    "totalValidationRuns": 18,
+    "runsOverlap": false,
+    "runsDetail": [
+      {
+        "validationRunId": "val_color_p3_1792432531301_hnpnjm",
+        "spin_count": "14",
+        "min_spin": "1",
+        "max_spin": "14",
+        "start_time": "2026-10-19 17:56:40.309",
+        "end_time": "2026-10-19 18:04:06.515"
+      },
+      {
+        "validationRunId": "val_color_p3_1792433225907_s3betl",
+        "spin_count": "137",
+        "min_spin": "1",
+        "max_spin": "137",
+        "start_time": "2026-10-19 18:07:29.861",
+        "end_time": "2026-10-23 06:46:48.097"
+      },
+      {
+        "validationRunId": "val_color_p3_1792738252944_t5unhi",
+        "spin_count": "225",
+        "min_spin": "1",
+        "max_spin": "225",
+        "start_time": "2026-10-23 06:51:13.120",
+        "end_time": "2026-10-23 08:56:15.410"
+      },
+      {
+        "validationRunId": "val_color_p3_1792755651952_3bzqq6",
+        "spin_count": "43",
+        "min_spin": "1",
+        "max_spin": "43",
+        "start_time": "2026-10-23 11:41:12.544",
+        "end_time": "2026-10-23 12:04:40.341"
+      },
+      {
+        "validationRunId": "val_color_p3_1792760273070_ke2fd8",
+        "spin_count": "63",
+        "min_spin": "1",
+        "max_spin": "63",
+        "start_time": "2026-10-23 12:58:02.655",
+        "end_time": "2026-10-23 13:35:27.286"
+      },
+      {
+        "validationRunId": "val_color_p3_1792765209061_qwewz1",
+        "spin_count": "35",
+        "min_spin": "1",
+        "max_spin": "35",
+        "start_time": "2026-10-23 14:20:57.804",
+        "end_time": "2026-10-23 14:46:59.536"
+      },
+      {
+        "validationRunId": "val_color_p3_1792821448958_9uyksa",
+        "spin_count": "102",
+        "min_spin": "1",
+        "max_spin": "102",
+        "start_time": "2026-10-24 05:57:48.115",
+        "end_time": "2026-10-24 06:55:24.894"
+      },
+      {
+        "validationRunId": "val_color_p3_1792838094295_ff5ktu",
+        "spin_count": "124",
+        "min_spin": "1",
+        "max_spin": "124",
+        "start_time": "2026-10-24 10:35:46.435",
+        "end_time": "2026-10-24 11:43:46.833"
+      },
+      {
+        "validationRunId": "val_color_p3_1792907953579_8pc02r",
+        "spin_count": "47",
+        "min_spin": "1",
+        "max_spin": "47",
+        "start_time": "2026-10-25 05:59:46.226",
+        "end_time": "2026-10-25 06:25:28.510"
+      },
+      {
+        "validationRunId": "val_color_p3_1792925853938_yt6xbz",
+        "spin_count": "321",
+        "min_spin": "1",
+        "max_spin": "321",
+        "start_time": "2026-10-25 10:57:44.429",
+        "end_time": "2026-10-25 14:06:16.670"
+      },
+      {
+        "validationRunId": "val_color_p3_1792938182990_t62jfn",
+        "spin_count": "42",
+        "min_spin": "1",
+        "max_spin": "42",
+        "start_time": "2026-10-25 14:23:48.494",
+        "end_time": "2026-10-25 14:50:43.585"
+      },
+      {
+        "validationRunId": "val_color_p3_1792999036302_dyb7jg",
+        "spin_count": "39",
+        "min_spin": "1",
+        "max_spin": "39",
+        "start_time": "2026-10-26 07:17:58.957",
+        "end_time": "2026-10-26 07:51:35.738"
+      },
+      {
+        "validationRunId": "val_color_p3_1793090058093_wylmd0",
+        "spin_count": "87",
+        "min_spin": "1",
+        "max_spin": "87",
+        "start_time": "2026-10-27 08:34:37.358",
+        "end_time": "2026-10-27 09:20:52.294"
+      },
+      {
+        "validationRunId": "val_color_p3_1793097648187_o194z4",
+        "spin_count": "108",
+        "min_spin": "1",
+        "max_spin": "108",
+        "start_time": "2026-10-27 10:42:50.886",
+        "end_time": "2026-10-27 11:40:12.673"
+      },
+      {
+        "validationRunId": "val_color_p3_1793283780859_xg1c4b",
+        "spin_count": "81",
+        "min_spin": "1",
+        "max_spin": "81",
+        "start_time": "2026-10-29 14:26:06.384",
+        "end_time": "2026-10-29 15:18:24.848"
+      },
+      {
+        "validationRunId": "val_color_p3_1793287125632_e08hty",
+        "spin_count": "29",
+        "min_spin": "1",
+        "max_spin": "29",
+        "start_time": "2026-10-29 15:19:03.818",
+        "end_time": "2026-10-29 15:37:54.935"
+      },
+      {
+        "validationRunId": "val_color_p3_1793288293102_6qemie",
+        "spin_count": "23",
+        "min_spin": "1",
+        "max_spin": "23",
+        "start_time": "2026-10-29 15:38:36.898",
+        "end_time": "2026-10-29 15:53:36.131"
+      },
+      {
+        "validationRunId": "val_color_p3_1793289388086_i3hkdy",
+        "spin_count": "35",
+        "min_spin": "1",
+        "max_spin": "35",
+        "start_time": "2026-10-29 15:57:03.626",
+        "end_time": "2026-10-29 16:20:42.296"
+      }
+    ],
+    "timingDeltasSeconds": {
+      "min": 1.789,
+      "median": 32.109,
+      "max": 300122.574,
+      "inversions": 0
+    },
+    "pocketMismatches": 0,
+    "labelDiscrepancies": 0
+  },
+  "decisionConfidenceCalibration": {
+    "totalActionableEvaluated": 472,
+    "totalHits": 231,
+    "totalMisses": 241,
+    "greenMisses": 13,
+    "overallAccuracy": 0.4894,
+    "brierScoreConfidence": 0.2598,
+    "brierScoreReference50": 0.25,
+    "brierScoreReferenceFair": 0.2499,
+    "logLossConfidence": 0.7133,
+    "logLossReference": 0.6931,
+    "calibrationBins": [
+      {
+        "bin": "50% - 54%",
+        "count": 0,
+        "hits": 0,
+        "misses": 0,
+        "expectedAccuracy": "0.00%",
+        "observedAccuracy": "0.00%",
+        "overconfidence_pp": "0.00 pp",
+        "exp_acc_val": 0.0,
+        "obs_acc_val": 0.0
+      },
+      {
+        "bin": "54% - 58%",
+        "count": 263,
+        "hits": 127,
+        "misses": 136,
+        "expectedAccuracy": "55.86%",
+        "observedAccuracy": "48.29%",
+        "overconfidence_pp": "+7.57 pp",
+        "exp_acc_val": 0.5586,
+        "obs_acc_val": 0.4829
+      },
+      {
+        "bin": "58% - 62%",
+        "count": 169,
+        "hits": 89,
+        "misses": 80,
+        "expectedAccuracy": "59.72%",
+        "observedAccuracy": "52.66%",
+        "overconfidence_pp": "+7.06 pp",
+        "exp_acc_val": 0.5972,
+        "obs_acc_val": 0.5266
+      },
+      {
+        "bin": "62% - 66%",
+        "count": 39,
+        "hits": 15,
+        "misses": 24,
+        "expectedAccuracy": "63.19%",
+        "observedAccuracy": "38.46%",
+        "overconfidence_pp": "+24.73 pp",
+        "exp_acc_val": 0.6319,
+        "obs_acc_val": 0.3846
+      },
+      {
+        "bin": "66% - 70%",
+        "count": 1,
+        "hits": 0,
+        "misses": 1,
+        "expectedAccuracy": "69.57%",
+        "observedAccuracy": "0.00%",
+        "overconfidence_pp": "+69.57 pp",
+        "exp_acc_val": 0.6957,
+        "obs_acc_val": 0.0
+      },
+      {
+        "bin": "70%+",
+        "count": 0,
+        "hits": 0,
+        "misses": 0,
+        "expectedAccuracy": "0.00%",
+        "observedAccuracy": "0.00%",
+        "overconfidence_pp": "0.00 pp",
+        "exp_acc_val": 0.0,
+        "obs_acc_val": 0.0
+      }
+    ]
+  },
+  "binaryRedCalibration": {
+    "allNonZeroSpins": {
+      "N": 1514,
+      "brierScore": 0.2538,
+      "logLoss": 0.7009
+    },
+    "actionableNonZeroSpins": {
+      "N": 459,
+      "brierScore": 0.2577
+    }
+  },
+  "threeClassCategoricalEvaluation": {
+    "N": 1555,
+    "classes": [
+      "RED",
+      "BLACK",
+      "GREEN"
+    ],
+    "brierScorePhase3": 0.5339,
+    "brierScoreEuropeanFairWheel": 0.5253
+  },
+  "correctedMLBenchmarkTestSet": [
+    {
+      "model": "Phase 3 (Calibrated Ensemble V3)",
+      "opps": 301,
+      "issued": 78,
+      "noSignal": 223,
+      "coverage": "25.91%",
+      "hits": 43,
+      "misses": 35,
+      "accuracy": "55.13%",
+      "redAccuracy": "54.17%",
+      "blackAccuracy": "55.56%",
+      "brierScore": 0.2515,
+      "logLoss": 0.6965
+    },
+    {
+      "model": "Phase 4: Regularized Logistic Regression (L2)",
+      "opps": 301,
+      "issued": 197,
+      "noSignal": 104,
+      "coverage": "65.45%",
+      "hits": 99,
+      "misses": 98,
+      "accuracy": "50.25%",
+      "redAccuracy": "50.38%",
+      "blackAccuracy": "50.00%",
+      "brierScore": 0.2514,
+      "logLoss": 0.696
+    },
+    {
+      "model": "Phase 4: Gaussian Naive Bayes",
+      "opps": 301,
+      "issued": 240,
+      "noSignal": 61,
+      "coverage": "79.73%",
+      "hits": 117,
+      "misses": 123,
+      "accuracy": "48.75%",
+      "redAccuracy": "50.29%",
+      "blackAccuracy": "44.78%",
+      "brierScore": 0.2553,
+      "logLoss": 0.7048
+    },
+    {
+      "model": "Phase 4: Gradient Boosted Trees (10 Stumps)",
+      "opps": 301,
+      "issued": 0,
+      "noSignal": 301,
+      "coverage": "0.00%",
+      "hits": 0,
+      "misses": 0,
+      "accuracy": "N/A",
+      "redAccuracy": "N/A",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2496,
+      "logLoss": 0.6923
+    },
+    {
+      "model": "Phase 4: 1st-Order Markov Only",
+      "opps": 301,
+      "issued": 155,
+      "noSignal": 146,
+      "coverage": "51.50%",
+      "hits": 78,
+      "misses": 77,
+      "accuracy": "50.32%",
+      "redAccuracy": "50.32%",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2504,
+      "logLoss": 0.694
+    },
+    {
+      "model": "Phase 4: 2nd-Order Markov Only",
+      "opps": 301,
+      "issued": 77,
+      "noSignal": 224,
+      "coverage": "25.58%",
+      "hits": 37,
+      "misses": 40,
+      "accuracy": "48.05%",
+      "redAccuracy": "48.05%",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2523,
+      "logLoss": 0.6978
+    },
+    {
+      "model": "Baseline: Constant RED",
+      "opps": 301,
+      "issued": 301,
+      "noSignal": 0,
+      "coverage": "100.00%",
+      "hits": 155,
+      "misses": 146,
+      "accuracy": "51.50%",
+      "redAccuracy": "51.50%",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.4687,
+      "logLoss": 2.207
+    },
+    {
+      "model": "Baseline: Constant BLACK",
+      "opps": 301,
+      "issued": 301,
+      "noSignal": 0,
+      "coverage": "100.00%",
+      "hits": 142,
+      "misses": 159,
+      "accuracy": "47.18%",
+      "redAccuracy": "N/A",
+      "blackAccuracy": "47.18%",
+      "brierScore": 0.5115,
+      "logLoss": 2.4082
+    },
+    {
+      "model": "Baseline: Fair Wheel (18/37)",
+      "opps": 301,
+      "issued": 0,
+      "noSignal": 301,
+      "coverage": "0.00%",
+      "hits": 0,
+      "misses": 0,
+      "accuracy": "N/A",
+      "redAccuracy": "N/A",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2508,
+      "logLoss": 0.6947
+    },
+    {
+      "model": "Baseline: Rolling 50 Majority",
+      "opps": 301,
+      "issued": 228,
+      "noSignal": 73,
+      "coverage": "75.75%",
+      "hits": 96,
+      "misses": 132,
+      "accuracy": "42.11%",
+      "redAccuracy": "47.01%",
+      "blackAccuracy": "35.11%",
+      "brierScore": 0.2589,
+      "logLoss": 0.7112
+    }
+  ]
+}

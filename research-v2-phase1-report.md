@@ -2,9 +2,9 @@
 
 **Dataset**: Development Diagnostic Set (Spins 253 to 352 / Test Spins 1 to 100)  
 **Execution Type**: IN-SAMPLE / DEVELOPMENT REPLAY  
-**Engine Version**: `2.0.0-phase1`  
-**Config Hash**: `v2_phase1_hash_2026_10_01`  
-**Date**: 2026-10-01  
+**Engine Version**: `2.0.1-phase1`  
+**Config Hash**: `v2_phase1_frozen_2026_10_15`  
+**Date**: 2026-10-15  
 
 > [!NOTE]
 > **DEVELOPMENT REPLAY DATA PROTECTION**  
@@ -27,9 +27,9 @@
 
 | Signal Quality State | Total Spins | Hits | Misses | Hit Rate |
 | :--- | :---: | :---: | :---: | :---: |
-| **STRONG SIGNAL** | 0 | 0 | 0 | **0%** |
-| **MEDIUM SIGNAL** | 68 | 41 | 27 | **60.3%** |
-| **WEAK SIGNAL** | 32 | 16 | 16 | **50%** |
+| **STRONG SIGNAL** | 13 | 11 | 2 | **84.6%** |
+| **MEDIUM SIGNAL** | 87 | 46 | 41 | **52.9%** |
+| **WEAK SIGNAL** | 0 | 0 | 0 | **0%** |
 | **NO SIGNAL (Abstain)** | 0 | 0 | 0 | **0%** |
 
 ---

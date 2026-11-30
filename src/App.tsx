@@ -14,10 +14,15 @@ import { PerformanceAnalyticsPage } from './pages/PerformanceAnalyticsPage';
 import { TheoryPerformancePage } from './pages/TheoryPerformancePage';
 import { StrategyLabPage } from './pages/StrategyLabPage';
 import { WheelMotionAnalysisPage } from './pages/WheelMotionAnalysisPage';
+import { MLResearchPage } from './pages/MLResearchPage';
+import { MLPredictionResearchPage } from './pages/MLPredictionResearchPage';
+import { MLLiveMonitorPage } from './pages/MLLiveMonitorPage';
+import { SyntheticMlDemoPage } from './pages/SyntheticMlDemoPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { Loader2 } from 'lucide-react';
 
 export const App: React.FC = () => {
+  console.log("[BOOT] App rendering");
   const { initializeStore, isLoading, sidebarOpen } = useRouletteStore();
 
   useEffect(() => {
@@ -73,6 +78,11 @@ export const App: React.FC = () => {
             <Route path="/table" element={<RouletteTablePage />} />
             <Route path="/history" element={<SpinHistoryPage />} />
             <Route path="/performance" element={<PerformanceAnalyticsPage />} />
+            <Route path="/ml-research" element={<MLResearchPage />} />
+            <Route path="/ml-prediction-research" element={<MLPredictionResearchPage />} />
+            <Route path="/ml-live-monitor" element={<MLLiveMonitorPage />} />
+            <Route path="/ml-synthetic-demo" element={<SyntheticMlDemoPage />} />
+            <Route path="/research" element={<Navigate to="/ml-research" replace />} />
             <Route path="/theory-performance" element={<TheoryPerformancePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

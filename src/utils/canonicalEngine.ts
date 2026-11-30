@@ -14,10 +14,27 @@ import {
   WheelType,
 } from '../types/roulette';
 import { generateCandidatePrediction } from './candidateEngine';
-import { computeAllCandidateMethods } from './candidateEngineLab';
 import { normalizePocket } from './candidateDiff';
 import { getAllWheelNumbers, getPocketColor } from './rouletteRules';
-import { sortNumbersDeterministically } from './candidateEngineLab';
+import { computeAllCandidateMethods, sortNumbersDeterministically } from './candidateEngineLab';
+import { DEFAULT_WEIGHTS } from './candidateEngine';
+
+export const ENGINE_V1_VERSION = '1.0.0-canonical';
+export const V1_CONFIG_HASH = 'v1_canonical_frozen_hash_2026';
+
+/**
+ * Permanent frozen identifier for Canonical Engine V1.
+ * V1 prediction logic, weights, candidate selection, and history remain 100% frozen.
+ */
+export const ENGINE_V1_FROZEN = Object.freeze({
+  engineVersion: ENGINE_V1_VERSION,
+  configHash: V1_CONFIG_HASH,
+  weights: Object.freeze({ ...DEFAULT_WEIGHTS }),
+  candidateCount: 18,
+  fullWheelCoverage: 37,
+  createdAt: 1790789000000,
+  isFrozen: true,
+});
 
 /**
  * Computes a deterministic SHA-like simple string hash for a sequence of spins.
@@ -358,19 +375,22 @@ export function computeCanonicalPredictionCycle(
   const rank37Score = fullRanking0to36[fullRanking0to36.length - 1]?.totalScore || 0;
   const scoreCompression = Math.round((1 - (rank1Score - rank18Score) / (rank1Score - rank37Score || 1)) * 100) / 100;
 
-  // Raw method scores summary
   const rawMethodScores: Record<string, number> = {};
   const normalizedMethodScores: Record<string, number> = {};
   const familyScores: Record<string, number> = {};
+  const methodNumbers: Record<string, number[]> = {};
 
-  Object.entries(rawMethods).forEach(([mId, scores]) => {
-    const sum = Array.isArray(scores) ? scores.reduce((a, b) => a + b, 0) : 0;
+  Object.entries(rawMethods).forEach(([mId, snap]) => {
+    const numbersList = snap?.selectedNumbers || [];
+    const nums: number[] = numbersList.map((n: string) => Number(n));
+    methodNumbers[mId] = nums;
+    const sum = nums.reduce((a: number, b: number) => a + b, 0);
     rawMethodScores[mId] = Math.round(sum * 100) / 100;
-    normalizedMethodScores[mId] = Math.round((sum / (scores.length || 1)) * 100) / 100;
+    normalizedMethodScores[mId] = Math.round((sum / (nums.length || 1)) * 100) / 100;
   });
 
   const featureActivation = computeFeatureActivation(perPocketScores, top18Set, weights);
-  const familyDiversity = computeFamilyDiversity(rawMethods);
+  const familyDiversity = computeFamilyDiversity(methodNumbers);
   const top18Turnover = computeTop18Turnover(previousCycle?.exactTop18, exactTop18);
   const boundaryPressure = computeBoundaryPressure(fullRanking0to36);
   const signalQuality = computeSignalQuality(fullRanking0to36, familyDiversity, featureActivation);

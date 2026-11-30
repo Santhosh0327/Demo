@@ -298,7 +298,8 @@ export function computeCandidateSnapshot(
   const unionResult = buildTheoryUnion(allMethods, wheelType);
   const filterNumbers = extractFilterNumbers(
     unionResult.allUnionPockets,
-    unionResult.applicableTheoryCount
+    unionResult.applicableTheoryCount,
+    wheelType
   );
   const targetNumbers = getNumbersForFilter(filterNumbers, targetFilter, v2PatternOutput);
 
@@ -352,6 +353,7 @@ export function computeCandidateSnapshot(
     filterNumbers,
     sets: {
       top18: filterNumbers.top18.map(normalizePocket),
+      likelyMiss18: filterNumbers.likelyMiss18 ? filterNumbers.likelyMiss18.map(normalizePocket) : [],
       allUnion: filterNumbers.all.map(normalizePocket),
       ge2: filterNumbers.min2.map(normalizePocket),
       ge4: filterNumbers.min4.map(normalizePocket),
@@ -460,6 +462,8 @@ export function evaluateSpinAgainstSnapshot(
       snapshotTimestamp: snapshot ? snapshot.timestamp : 0,
       evaluatedFilter: snapshot ? snapshot.targetFilter : null,
       evaluatedNumbers: [],
+      evaluatedMissNumbers: [],
+      isMissHit: false,
       evaluatedSetSize: 0,
       result: 'NOT_EVALUATED',
       verificationStatus: 'NOT_EVALUATED',
@@ -491,6 +495,8 @@ export function evaluateSpinAgainstSnapshot(
       snapshotTimestamp: snapshot.timestamp,
       evaluatedFilter: snapshot.targetFilter,
       evaluatedNumbers: [...snapshot.targetNumbers],
+      evaluatedMissNumbers: snapshot.sets?.likelyMiss18 ? [...snapshot.sets.likelyMiss18] : [],
+      isMissHit: false,
       evaluatedSetSize: snapshot.targetNumbers.length,
       result: 'UNVERIFIED',
       verificationStatus: 'UNVERIFIED',
@@ -510,6 +516,8 @@ export function evaluateSpinAgainstSnapshot(
   const isHit = targetExactNumbers.includes(normalizedSpinNumber);
   const result: EvaluationResult = isHit ? 'HIT' : 'MISS';
   const verificationStatus = isHit ? 'VERIFIED_HIT' : 'VERIFIED_MISS';
+  const missExactNumbers = snapshot.sets?.likelyMiss18 || (snapshot.filterNumbers?.likelyMiss18 ? snapshot.filterNumbers.likelyMiss18.map(normalizePocket) : []);
+  const isMissHit = missExactNumbers.includes(normalizedSpinNumber);
 
   // Development & Runtime Invariant Verification
   if (result === 'HIT' && !targetExactNumbers.includes(normalizedSpinNumber)) {
@@ -552,6 +560,8 @@ export function evaluateSpinAgainstSnapshot(
     snapshotTimestamp: snapshot.timestamp,
     evaluatedFilter: snapshot.targetFilter,
     evaluatedNumbers: [...targetExactNumbers],
+    evaluatedMissNumbers: [...missExactNumbers],
+    isMissHit,
     evaluatedSetSize: targetExactNumbers.length,
     result,
     verificationStatus,
@@ -618,6 +628,13 @@ export function recomputeSessionHistory(
       latestEvaluatedVersion: null,
       latestEvaluatedSetSize: 0,
       latestEvaluatedFilter: null,
+      missSetPerformance: {
+        totalHits: 0,
+        totalAvoided: 0,
+        totalEvaluatedSpins: 0,
+        hitRatePercentage: 0,
+        latestIsMissHit: false,
+      },
       pnlSummary: computePnlSummaryStats([], activePnlConfig),
     };
 
@@ -695,6 +712,10 @@ export function recomputeSessionHistory(
   const hitRatePercentage = totalEvaluatedSpins > 0 ? (totalHits / totalEvaluatedSpins) * 100 : 0;
   const observedHitRate = totalEvaluatedSpins > 0 ? totalHits / totalEvaluatedSpins : 0;
 
+  const totalMissSetHits = evaluations.filter((e) => e.isMissHit).length;
+  const totalMissSetAvoided = Math.max(0, totalEvaluatedSpins - totalMissSetHits);
+  const missSetHitRatePercentage = totalEvaluatedSpins > 0 ? (totalMissSetHits / totalEvaluatedSpins) * 100 : 0;
+
   const latestSnapshot = snapshots.length > 0 ? snapshots[snapshots.length - 1] : null;
   const previousSnapshot = snapshots.length > 1 ? snapshots[snapshots.length - 2] : null;
 
@@ -748,6 +769,13 @@ export function recomputeSessionHistory(
     latestEvaluatedFilter: lastEval ? lastEval.evaluatedFilter : null,
     pnlSummary,
     categoryPerformance,
+    missSetPerformance: {
+      totalHits: totalMissSetHits,
+      totalAvoided: totalMissSetAvoided,
+      totalEvaluatedSpins,
+      hitRatePercentage: missSetHitRatePercentage,
+      latestIsMissHit: lastEval ? Boolean(lastEval.isMissHit) : false,
+    },
     preSpinSnapshot: latestSnapshot?.preSpinSnapshot || null,
     predictionCycle: latestSnapshot?.predictionCycle || null,
   };

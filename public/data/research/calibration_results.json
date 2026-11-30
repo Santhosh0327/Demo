@@ -1,0 +1,108 @@
+{
+  "auditExplanation": {
+    "phase3ProbabilitySemantic": "Confidence in favored direction (c in [0.50, 1.00]). Evaluated against binary HIT/MISS indicator in Decision Calibration.",
+    "greenHandling": "Green outcomes result in MISS (y=0) for all issued RED/BLACK predictions. Evaluated as non-event loss in decision calibration, penalized in 3-class Brier score, and conditioned out in binary non-zero Brier score.",
+    "metricsDistinction": "Script provides 3 distinct mathematical evaluations: 1) Decision Confidence Calibration (N=472), 2) Binary P(RED) Calibration (N=1514), and 3) Three-Class Categorical Calibration (N=1555)."
+  },
+  "decisionConfidenceCalibration": {
+    "totalActionableEvaluated": 472,
+    "totalHits": 231,
+    "totalMisses": 241,
+    "greenMisses": 13,
+    "overallAccuracy": 0.4894,
+    "brierScoreConfidence": 0.2598,
+    "brierScoreReference50": 0.25,
+    "brierScoreReferenceFair": 0.2499,
+    "logLossConfidence": 0.7133,
+    "logLossReference": 0.6931,
+    "calibrationBins": [
+      {
+        "bin": "50% - 54%",
+        "count": 0,
+        "hits": 0,
+        "misses": 0,
+        "expectedAccuracy": "0.00%",
+        "observedAccuracy": "0.00%",
+        "overconfidence_pp": "0.00 pp",
+        "exp_acc_val": 0.0,
+        "obs_acc_val": 0.0
+      },
+      {
+        "bin": "54% - 58%",
+        "count": 263,
+        "hits": 127,
+        "misses": 136,
+        "expectedAccuracy": "55.86%",
+        "observedAccuracy": "48.29%",
+        "overconfidence_pp": "+7.57 pp",
+        "exp_acc_val": 0.5586,
+        "obs_acc_val": 0.4829
+      },
+      {
+        "bin": "58% - 62%",
+        "count": 169,
+        "hits": 89,
+        "misses": 80,
+        "expectedAccuracy": "59.72%",
+        "observedAccuracy": "52.66%",
+        "overconfidence_pp": "+7.06 pp",
+        "exp_acc_val": 0.5972,
+        "obs_acc_val": 0.5266
+      },
+      {
+        "bin": "62% - 66%",
+        "count": 39,
+        "hits": 15,
+        "misses": 24,
+        "expectedAccuracy": "63.19%",
+        "observedAccuracy": "38.46%",
+        "overconfidence_pp": "+24.73 pp",
+        "exp_acc_val": 0.6319,
+        "obs_acc_val": 0.3846
+      },
+      {
+        "bin": "66% - 70%",
+        "count": 1,
+        "hits": 0,
+        "misses": 1,
+        "expectedAccuracy": "69.57%",
+        "observedAccuracy": "0.00%",
+        "overconfidence_pp": "+69.57 pp",
+        "exp_acc_val": 0.6957,
+        "obs_acc_val": 0.0
+      },
+      {
+        "bin": "70%+",
+        "count": 0,
+        "hits": 0,
+        "misses": 0,
+        "expectedAccuracy": "0.00%",
+        "observedAccuracy": "0.00%",
+        "overconfidence_pp": "0.00 pp",
+        "exp_acc_val": 0.0,
+        "obs_acc_val": 0.0
+      }
+    ]
+  },
+  "binaryRedCalibration": {
+    "allNonZeroSpins": {
+      "N": 1514,
+      "brierScore": 0.2538,
+      "logLoss": 0.7009
+    },
+    "actionableNonZeroSpins": {
+      "N": 459,
+      "brierScore": 0.2577
+    }
+  },
+  "threeClassCategoricalEvaluation": {
+    "N": 1555,
+    "classes": [
+      "RED",
+      "BLACK",
+      "GREEN"
+    ],
+    "brierScorePhase3": 0.5339,
+    "brierScoreEuropeanFairWheel": 0.5253
+  }
+}

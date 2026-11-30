@@ -1,0 +1,27 @@
+{
+  "sampleSize": 1555,
+  "colors": {
+    "RED": 780,
+    "BLACK": 734,
+    "ZERO": 41
+  },
+  "runsTest": {
+    "zScore": -0.6331,
+    "pValue": 0.5267
+  },
+  "chiSquarePocket": {
+    "stat": 44.328,
+    "pValue": 0.1606
+  },
+  "autocorrelationLag1": 0.0157,
+  "ljungBoxLag10": 15.662,
+  "ljungBoxLag20": 26.6688,
+  "sectors": {
+    "voisins": 687,
+    "tiers": 537,
+    "orphelins": 331
+  },
+  "rollingCorrelationW10": 0.0094,
+  "rollingCorrelationW20": -0.0203,
+  "rollingCorrelationW50": -0.0208
+}

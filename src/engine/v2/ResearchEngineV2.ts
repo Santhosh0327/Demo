@@ -21,8 +21,59 @@ import {
   V2PredictionCycle,
 } from './v2Types';
 
-export const ENGINE_V2_VERSION = '2.0.0-phase1';
-export const V2_CONFIG_HASH = 'v2_phase1_hash_2026_10_01';
+export const ENGINE_V2_VERSION = '2.0.1-phase1';
+export const V2_CONFIG_HASH = 'v2_phase1_frozen_2026_10_15';
+
+/**
+ * Permanent frozen identifier for Research Engine V2 Phase-1.
+ * Prediction behaviour and configuration must not silently change.
+ */
+export const ENGINE_V2_PHASE1_FROZEN = Object.freeze({
+  engineVersion: ENGINE_V2_VERSION,
+  configHash: V2_CONFIG_HASH,
+  familyConfiguration: {
+    familyA_frequency: 20,
+    familyB_recency: 15,
+    familyC_transition: 20,
+    familyD_markov: 20,
+    familyE_wheelGeometry: 15,
+    familyF_sectorTransition: 10,
+    familyG_candidateDynamics: 10,
+  },
+  familyWeights: { ...DEFAULT_V2_FAMILY_WEIGHTS },
+  signalQualityConfiguration: Object.freeze({
+    weights: {
+      familyAgreement: 0.25,
+      rankingSeparation: 0.20,
+      top18CutoffMargin: 0.15,
+      regimeStability: 0.15,
+      sampleReliability: 0.15,
+      windowAgreement: 0.10,
+    },
+    thresholds: {
+      strongMinScore: 70,
+      strongMinCutoffMargin: 0.05,
+      mediumMinScore: 45,
+      weakMinScore: 25,
+      minSampleReliability: 0.20,
+      minActiveFamilies: 2,
+    },
+  }),
+  regimeConfiguration: Object.freeze({
+    windowRecent: 15,
+    windowPrior: 35,
+    highVolatilityThreshold: 0.65,
+    transitioningThreshold: 0.35,
+    minSpinsForInformation: 15,
+  }),
+  featureConfiguration: Object.freeze({
+    effectiveFamiliesCount: 7,
+    candidatePoolSize: 18,
+    fullWheelCoverage: 37,
+  }),
+  createdAt: 1790789997000,
+  isFrozen: true,
+});
 
 /**
  * Computes deterministic simple hash for V2 configuration.
@@ -33,7 +84,8 @@ export function getV2ConfigFingerprint(familyWeights = DEFAULT_V2_FAMILY_WEIGHTS
     configHash: V2_CONFIG_HASH,
     methodArchitecture: '7_FAMILY_AGREEMENT_ARCHITECTURE',
     familyWeights: { ...familyWeights },
-    createdAt: 1790789997000,
+    createdAt: ENGINE_V2_PHASE1_FROZEN.createdAt,
+    frozenConfig: ENGINE_V2_PHASE1_FROZEN,
   };
 }
 

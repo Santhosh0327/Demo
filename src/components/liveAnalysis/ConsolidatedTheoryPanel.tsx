@@ -12,19 +12,20 @@
  *  - Collapsible detailed theory-contributions table
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { CandidateMethodId, CandidateSnapshotRecord as LabCandidateSnapshotRecord } from '../../utils/candidateEngineLab';
 import { WheelType, CandidateSnapshotRecord, EvaluationTargetFilter } from '../../types/roulette';
 import {
   buildTheoryUnion,
   applyUnionFilter,
   getTopNByAgreement,
+  getLikelyMissPockets,
   METHOD_LABELS,
   METHOD_ORDER,
   FilterLevel,
   UnionPocketEntry,
 } from '../../utils/theoryUnion';
-import { getPocketColor, getPocketNumericValue, sortRouletteNumbersAscending } from '../../utils/rouletteRules';
+import { getPocketColor, getPocketNumericValue, sortRouletteNumbersAscending, getAllWheelNumbers } from '../../utils/rouletteRules';
 import { useRouletteStore } from '../../store/useRouletteStore';
 import { LivePerformanceStrip } from './LivePerformanceStrip';
 import { RecalculationProofStrip } from './RecalculationProofStrip';
@@ -45,8 +46,12 @@ import {
   ShieldAlert,
   Sparkles,
   Star,
+  Volume2,
+  VolumeX,
+  Square,
   X,
 } from 'lucide-react';
+import { useVoiceAnnouncer } from '../../hooks/useVoiceAnnouncer';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -214,6 +219,7 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
     isAutoModeActive,
     evaluationTargetFilter,
     setEvaluationTargetFilter,
+    evaluations,
   } = useRouletteStore();
 
   const activeFilter = evaluationTargetFilter;
@@ -324,6 +330,90 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
   const displayRemoved = useMemo(() => {
     return sortRouletteNumbersAscending(candidateDiff.removed || []);
   }, [candidateDiff.removed]);
+
+  // ── Voice Announcers (Hit 18 in <9s & Likely Miss 18 in <5s) ───────
+  const {
+    isVoiceEnabled,
+    isSpeaking,
+    isSpeakingMiss,
+    toggleVoice,
+    speakNumbers: triggerVoiceAnnouncement,
+    speakMissNumbers: triggerMissVoiceAnnouncement,
+    stopVoice,
+  } = useVoiceAnnouncer();
+
+  // Canonical 18 numbers to announce: Top 18 Shortlist or current 18 display candidates
+  const numbersToAnnounce = useMemo(() => {
+    if (displayCandidates.length === 18) {
+      return displayCandidates.map((d) => d.entry.number);
+    }
+    if (top18.length === 18) {
+      return sortRouletteNumbersAscending(top18.map((p) => p.number));
+    }
+    return displayCandidates.map((d) => d.entry.number);
+  }, [displayCandidates, top18]);
+
+  // ── 18 Likely Miss / Excluded Numbers (Strictly Mutually Exclusive with Top 18) ──
+  const likelyMiss18 = useMemo(() => {
+    return getLikelyMissPockets(union.allUnionPockets, numbersToAnnounce, wheelType, 18);
+  }, [union.allUnionPockets, numbersToAnnounce, wheelType]);
+
+  const missNumbersArray = useMemo(() => likelyMiss18.map((m) => m.number), [likelyMiss18]);
+
+  // ── Accuracy & Actual Hit Count by Number of Predictions ──
+  const missStats = useMemo(() => {
+    if (performanceStats.missSetPerformance && performanceStats.missSetPerformance.totalEvaluatedSpins > 0) {
+      return performanceStats.missSetPerformance;
+    }
+    const validEvals = (evaluations || []).filter(
+      (e) => e.result === 'HIT' || e.result === 'MISS'
+    );
+    const totalEval = validEvals.length;
+    let missHits = 0;
+    validEvals.forEach((e) => {
+      if (e.isMissHit !== undefined) {
+        if (e.isMissHit) missHits++;
+      } else if (e.evaluatedMissNumbers && e.evaluatedMissNumbers.length > 0) {
+        if (e.evaluatedMissNumbers.map(normalizePocket).includes(normalizePocket(e.spinNumber))) {
+          missHits++;
+        }
+      } else if (e.evaluatedNumbers && e.evaluatedNumbers.length > 0) {
+        const wasInTop = e.evaluatedNumbers.map(normalizePocket).includes(normalizePocket(e.spinNumber));
+        if (!wasInTop) {
+          missHits++;
+        }
+      }
+    });
+    const totalAvoided = Math.max(0, totalEval - missHits);
+    const hitRatePct = totalEval > 0 ? (missHits / totalEval) * 100 : 0;
+    const latestEval = validEvals[validEvals.length - 1];
+    const latestIsMissHit = latestEval
+      ? (latestEval.isMissHit ?? (performanceStats.latestSpinNumber ? missNumbersArray.map(normalizePocket).includes(normalizePocket(performanceStats.latestSpinNumber)) : false))
+      : false;
+
+    return {
+      totalHits: missHits,
+      totalAvoided,
+      totalEvaluatedSpins: totalEval,
+      hitRatePercentage: hitRatePct,
+      latestIsMissHit,
+    };
+  }, [performanceStats, evaluations, missNumbersArray]);
+
+  const lastSpokenSpinCountRef = useRef<number | null>(null);
+
+  // Auto-announce 18 numbers whenever generated & again whenever a new number is entered
+  useEffect(() => {
+    if (!isVoiceEnabled || numbersToAnnounce.length === 0) return;
+
+    const isNewSpin = lastSpokenSpinCountRef.current !== null && totalSpins !== lastSpokenSpinCountRef.current;
+    const isInitial = lastSpokenSpinCountRef.current === null && numbersToAnnounce.length === 18;
+
+    if (isInitial || isNewSpin) {
+      lastSpokenSpinCountRef.current = totalSpins;
+      triggerVoiceAnnouncement(numbersToAnnounce);
+    }
+  }, [totalSpins, numbersToAnnounce, isVoiceEnabled, triggerVoiceAnnouncement]);
 
   // ── Selected pocket detail ────────────────────────────────────────────────
   const selectedEntry = useMemo(
@@ -511,6 +601,87 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
           </div>
         ) : (
           <>
+            {/* ── Voice Announcement Control Bar (Loud & Clear 18-Number Voice in <15s) ── */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/35 bg-[#0D1219] p-3 shadow-md">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all ${
+                    isSpeaking
+                      ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30 animate-pulse'
+                      : isVoiceEnabled
+                      ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40'
+                      : 'bg-slate-800 text-slate-500 border border-slate-700'
+                  }`}
+                >
+                  {isVoiceEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-black uppercase tracking-wider text-slate-100">
+                      18 Numbers Voice Announcement
+                    </span>
+
+                    {isSpeaking ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-0.5 text-[10px] font-black text-amber-300 animate-pulse">
+                        <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+                        Speaking 18 Numbers... (&lt;9s)
+                      </span>
+                    ) : (
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                          isVoiceEnabled
+                            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                            : 'bg-slate-800 text-slate-400 border-slate-700'
+                        }`}
+                      >
+                        {isVoiceEnabled ? '● Voice Active' : '○ Voice Muted'}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    Loud &amp; clear English · Spelled correctly · Spoken in ~9s · Re-announces on each new spin
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {isSpeaking ? (
+                  <button
+                    onClick={stopVoice}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600/20 text-rose-300 border border-rose-500/40 hover:bg-rose-600/30 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    <Square className="h-3.5 w-3.5 fill-current" />
+                    <span>Stop</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => triggerVoiceAnnouncement(numbersToAnnounce)}
+                    disabled={numbersToAnnounce.length === 0}
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#D4AF37] text-slate-950 hover:bg-[#e5c158] active:scale-95 text-xs font-black shadow-md transition-all disabled:opacity-40 cursor-pointer"
+                    title="Speak the 18 numbers out loud"
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                    <span>Speak 18 Numbers</span>
+                  </button>
+                )}
+
+                <button
+                  onClick={toggleVoice}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    isVoiceEnabled
+                      ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
+                      : 'bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500/25'
+                  }`}
+                  title={isVoiceEnabled ? 'Mute automatic voice announcements' : 'Enable automatic voice announcements'}
+                >
+                  {isVoiceEnabled ? <VolumeX className="h-3.5 w-3.5 text-slate-400" /> : <Volume2 className="h-3.5 w-3.5 text-amber-400" />}
+                  <span>{isVoiceEnabled ? 'Mute' : 'Enable Voice'}</span>
+                </button>
+              </div>
+            </div>
+
             {/* Grid header */}
             <div className="flex items-center justify-between text-[11px] text-slate-400">
               <span>
@@ -635,6 +806,213 @@ export const ConsolidatedTheoryPanel: React.FC<ConsolidatedTheoryPanelProps> = (
                 <span className="text-[11px] text-slate-400 font-semibold">
                   {candidateDiff.unchangedCount} pocket{candidateDiff.unchangedCount !== 1 ? 's' : ''} remain unchanged
                 </span>
+              </div>
+            )}
+
+            {/* ── 18 LIKELY MISS / EXCLUDED NUMBERS (ANTI-PREDICTION SET — 5s VOICE) ── */}
+            {likelyMiss18.length > 0 && (
+              <div className="rounded-2xl border-2 border-rose-500/40 bg-gradient-to-b from-[#18111A] to-[#100D13] p-5 shadow-2xl space-y-4 mt-6">
+                {/* Header Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rose-500/20 pb-3.5">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 shadow-md">
+                      <ShieldAlert className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-black uppercase tracking-wider text-slate-100">
+                          18 Likely Miss / Excluded Pockets
+                        </h3>
+                        <span className="rounded-full bg-rose-500/20 border border-rose-500/40 px-2.5 py-0.5 text-[10px] font-black text-rose-300">
+                          Opposite 18 Set · Cannot Repeat Top 18
+                        </span>
+                        {performanceStats.latestSpinNumber !== null && (
+                          missNumbersArray.some((m) => normalizePocket(m) === normalizePocket(performanceStats.latestSpinNumber!)) ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 px-2.5 py-0.5 text-[10px] font-black text-emerald-300 animate-pulse">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+                              Latest Spin #{performanceStats.latestSpinNumber}: HIT in Miss Set!
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[10px] font-bold text-slate-300">
+                              Latest Spin #{performanceStats.latestSpinNumber}: Avoided (Missed) ✓
+                            </span>
+                          )
+                        )}
+                        {isSpeakingMiss && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/30 border border-rose-400 px-2.5 py-0.5 text-[10px] font-black text-rose-200 animate-pulse">
+                            <span className="h-2 w-2 rounded-full bg-rose-400 animate-ping" />
+                            Speaking 18 Miss Numbers... (&lt;5s)
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5">
+                        18 mutually exclusive pockets with lowest theory agreement · High probability of miss · Spoken within 5 seconds
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Voice Controls for Miss Numbers */}
+                  <div className="flex items-center gap-2">
+                    {isSpeakingMiss ? (
+                      <button
+                        onClick={stopVoice}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600/30 text-rose-200 border border-rose-500/50 hover:bg-rose-600/40 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                      >
+                        <Square className="h-3.5 w-3.5 fill-current" />
+                        <span>Stop</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => triggerMissVoiceAnnouncement(missNumbersArray)}
+                        disabled={missNumbersArray.length === 0}
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 text-white hover:from-rose-500 hover:to-rose-600 active:scale-95 text-xs font-black shadow-lg shadow-rose-900/40 border border-rose-400/30 transition-all disabled:opacity-40 cursor-pointer"
+                        title="Speak all 18 likely miss numbers within 5 seconds"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                        <span>Speak Miss Numbers (5s)</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* 18 Numbers Grid */}
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+                  {likelyMiss18.map((item) => {
+                    const isMissPocketHit =
+                      performanceStats.latestSpinNumber !== null &&
+                      normalizePocket(item.number) === normalizePocket(performanceStats.latestSpinNumber);
+
+                    return (
+                      <div
+                        key={item.number}
+                        className={`relative flex flex-col items-center justify-center rounded-xl border-2 font-black text-sm text-white px-3 py-2 shadow-md transition-all select-none hover:scale-105 ${pocketBg(item.number)}
+                          ${isMissPocketHit
+                            ? 'ring-4 ring-emerald-400 border-emerald-400 bg-emerald-950/90 shadow-[0_0_20px_#22c55e] scale-105 motion-safe:animate-pulse z-10'
+                            : 'opacity-90 hover:opacity-100 border-rose-500/50'
+                          }
+                        `}
+                        style={{ minWidth: '46px', minHeight: '52px' }}
+                        title={`Pocket ${item.number}: Supported by only ${item.agreementCount}/${union.applicableTheoryCount} theories (Likely Miss)${isMissPocketHit ? ' — LATEST HIT!' : ''}`}
+                      >
+                        {/* Agreement badge */}
+                        <span
+                          className={`absolute -top-2 -right-2 flex h-4 px-1 min-w-[20px] items-center justify-center rounded-full text-[9px] font-black shadow-md ${
+                            isMissPocketHit
+                              ? 'bg-emerald-500 text-slate-950 border border-emerald-300 font-extrabold'
+                              : 'bg-rose-950 text-rose-300 border border-rose-500/60'
+                          }`}
+                        >
+                          {item.agreementCount}/{union.applicableTheoryCount}
+                        </span>
+
+                        {/* Pocket Number */}
+                        <span className="text-base font-black leading-tight text-white">{item.number}</span>
+
+                        {/* Status text */}
+                        {isMissPocketHit ? (
+                          <span className="text-[8px] font-black tracking-tight text-emerald-300 uppercase bg-emerald-950/90 px-1 py-0.2 rounded border border-emerald-400/60 leading-tight mt-0.5">
+                            HIT ✓
+                          </span>
+                        ) : (
+                          <span className="text-[8px] font-bold tracking-tight text-rose-300 uppercase leading-tight mt-0.5">
+                            Miss
+                          </span>
+                        )}
+
+                        {/* Floating Hit Ribbon */}
+                        {isMissPocketHit && (
+                          <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 flex items-center justify-center bg-emerald-500 text-slate-950 text-[8px] font-extrabold px-1.5 py-0.5 rounded-full shadow-lg border border-emerald-300 z-20 whitespace-nowrap">
+                            HIT ✓
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* ── Accuracy & Actual Hit Count by Number of Predictions ── */}
+                <div className="rounded-xl border border-rose-500/25 bg-[#0D0910] p-3.5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/15 pb-2">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-[#D4AF37]" />
+                      <span className="text-xs font-black uppercase tracking-wider text-slate-200">
+                        Prediction Accuracy &amp; Actual Hit Counters
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-slate-400">
+                      Total Evaluated:{' '}
+                      <strong className="text-amber-300 font-extrabold">
+                        {performanceStats.totalEvaluatedSpins}
+                      </strong>{' '}
+                      predictions
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Card 1: 18 Likely Miss Actual Hits */}
+                    <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-3 flex flex-col justify-between">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                          <ShieldAlert className="h-3.5 w-3.5 text-rose-400" />
+                          18 Likely Miss Actual Hits
+                        </span>
+                        <span className="rounded-md bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 text-[10px] font-extrabold text-rose-200">
+                          Anti-Prediction Set
+                        </span>
+                      </div>
+
+                      <div className="mt-2 flex items-baseline gap-2">
+                        <span className="text-2xl font-black text-rose-100">
+                          {missStats.totalHits} / {missStats.totalEvaluatedSpins}
+                        </span>
+                        <span className="text-sm font-bold text-rose-400">
+                          ({missStats.hitRatePercentage.toFixed(1)}% landed in Miss Set)
+                        </span>
+                      </div>
+
+                      <p className="text-[11px] text-slate-400 mt-1">
+                        <span className="text-emerald-400 font-bold">{missStats.totalAvoided}</span> of {missStats.totalEvaluatedSpins} predictions successfully avoided ({((missStats.totalAvoided / (missStats.totalEvaluatedSpins || 1)) * 100).toFixed(1)}% safe)
+                      </p>
+                    </div>
+
+                    {/* Card 2: Top 18 Predicted Set Actual Hits */}
+                    <div className="rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 p-3 flex flex-col justify-between">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                          <Star className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          Top 18 Predictions Actual Hits
+                        </span>
+                        <span className="rounded-md bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-2 py-0.5 text-[10px] font-extrabold text-amber-200">
+                          Primary Prediction Set
+                        </span>
+                      </div>
+
+                      <div className="mt-2 flex items-baseline gap-2">
+                        <span className="text-2xl font-black text-[#D4AF37]">
+                          {performanceStats.totalHits} / {performanceStats.totalEvaluatedSpins}
+                        </span>
+                        <span className="text-sm font-bold text-amber-300">
+                          ({performanceStats.hitRatePercentage.toFixed(1)}% Hit Rate)
+                        </span>
+                      </div>
+
+                      <p className="text-[11px] text-slate-400 mt-1">
+                        <span className="text-emerald-400 font-bold">{performanceStats.totalHits}</span> Hits · <span className="text-rose-400 font-bold">{performanceStats.totalMisses}</span> Misses across {performanceStats.totalEvaluatedSpins} predictions
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mathematical Invariant Guarantee Footer */}
+                <div className="flex items-center justify-between text-[11px] text-slate-400 border-t border-rose-500/15 pt-2.5 flex-wrap gap-2">
+                  <span className="flex items-center gap-1.5 text-rose-300/90 font-medium">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                    <span>Strictly Non-Repeating: 0 numbers overlap with the 18 Top Predictions set</span>
+                  </span>
+                  <span className="text-slate-500 hidden sm:inline">
+                    Theoretical Split: 18 Predicted HIT vs 18 Likely MISS
+                  </span>
+                </div>
               </div>
             )}
 

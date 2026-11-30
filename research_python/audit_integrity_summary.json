@@ -1,0 +1,161 @@
+{
+  "totalRecords": 1555,
+  "uniqueRecords": 1555,
+  "uniqueTimestamps": 1555,
+  "totalValidationRuns": 18,
+  "runsOverlap": false,
+  "runsDetail": [
+    {
+      "validationRunId": "val_color_p3_1792432531301_hnpnjm",
+      "spin_count": "14",
+      "min_spin": "1",
+      "max_spin": "14",
+      "start_time": "2026-10-19 17:56:40.309",
+      "end_time": "2026-10-19 18:04:06.515"
+    },
+    {
+      "validationRunId": "val_color_p3_1792433225907_s3betl",
+      "spin_count": "137",
+      "min_spin": "1",
+      "max_spin": "137",
+      "start_time": "2026-10-19 18:07:29.861",
+      "end_time": "2026-10-23 06:46:48.097"
+    },
+    {
+      "validationRunId": "val_color_p3_1792738252944_t5unhi",
+      "spin_count": "225",
+      "min_spin": "1",
+      "max_spin": "225",
+      "start_time": "2026-10-23 06:51:13.120",
+      "end_time": "2026-10-23 08:56:15.410"
+    },
+    {
+      "validationRunId": "val_color_p3_1792755651952_3bzqq6",
+      "spin_count": "43",
+      "min_spin": "1",
+      "max_spin": "43",
+      "start_time": "2026-10-23 11:41:12.544",
+      "end_time": "2026-10-23 12:04:40.341"
+    },
+    {
+      "validationRunId": "val_color_p3_1792760273070_ke2fd8",
+      "spin_count": "63",
+      "min_spin": "1",
+      "max_spin": "63",
+      "start_time": "2026-10-23 12:58:02.655",
+      "end_time": "2026-10-23 13:35:27.286"
+    },
+    {
+      "validationRunId": "val_color_p3_1792765209061_qwewz1",
+      "spin_count": "35",
+      "min_spin": "1",
+      "max_spin": "35",
+      "start_time": "2026-10-23 14:20:57.804",
+      "end_time": "2026-10-23 14:46:59.536"
+    },
+    {
+      "validationRunId": "val_color_p3_1792821448958_9uyksa",
+      "spin_count": "102",
+      "min_spin": "1",
+      "max_spin": "102",
+      "start_time": "2026-10-24 05:57:48.115",
+      "end_time": "2026-10-24 06:55:24.894"
+    },
+    {
+      "validationRunId": "val_color_p3_1792838094295_ff5ktu",
+      "spin_count": "124",
+      "min_spin": "1",
+      "max_spin": "124",
+      "start_time": "2026-10-24 10:35:46.435",
+      "end_time": "2026-10-24 11:43:46.833"
+    },
+    {
+      "validationRunId": "val_color_p3_1792907953579_8pc02r",
+      "spin_count": "47",
+      "min_spin": "1",
+      "max_spin": "47",
+      "start_time": "2026-10-25 05:59:46.226",
+      "end_time": "2026-10-25 06:25:28.510"
+    },
+    {
+      "validationRunId": "val_color_p3_1792925853938_yt6xbz",
+      "spin_count": "321",
+      "min_spin": "1",
+      "max_spin": "321",
+      "start_time": "2026-10-25 10:57:44.429",
+      "end_time": "2026-10-25 14:06:16.670"
+    },
+    {
+      "validationRunId": "val_color_p3_1792938182990_t62jfn",
+      "spin_count": "42",
+      "min_spin": "1",
+      "max_spin": "42",
+      "start_time": "2026-10-25 14:23:48.494",
+      "end_time": "2026-10-25 14:50:43.585"
+    },
+    {
+      "validationRunId": "val_color_p3_1792999036302_dyb7jg",
+      "spin_count": "39",
+      "min_spin": "1",
+      "max_spin": "39",
+      "start_time": "2026-10-26 07:17:58.957",
+      "end_time": "2026-10-26 07:51:35.738"
+    },
+    {
+      "validationRunId": "val_color_p3_1793090058093_wylmd0",
+      "spin_count": "87",
+      "min_spin": "1",
+      "max_spin": "87",
+      "start_time": "2026-10-27 08:34:37.358",
+      "end_time": "2026-10-27 09:20:52.294"
+    },
+    {
+      "validationRunId": "val_color_p3_1793097648187_o194z4",
+      "spin_count": "108",
+      "min_spin": "1",
+      "max_spin": "108",
+      "start_time": "2026-10-27 10:42:50.886",
+      "end_time": "2026-10-27 11:40:12.673"
+    },
+    {
+      "validationRunId": "val_color_p3_1793283780859_xg1c4b",
+      "spin_count": "81",
+      "min_spin": "1",
+      "max_spin": "81",
+      "start_time": "2026-10-29 14:26:06.384",
+      "end_time": "2026-10-29 15:18:24.848"
+    },
+    {
+      "validationRunId": "val_color_p3_1793287125632_e08hty",
+      "spin_count": "29",
+      "min_spin": "1",
+      "max_spin": "29",
+      "start_time": "2026-10-29 15:19:03.818",
+      "end_time": "2026-10-29 15:37:54.935"
+    },
+    {
+      "validationRunId": "val_color_p3_1793288293102_6qemie",
+      "spin_count": "23",
+      "min_spin": "1",
+      "max_spin": "23",
+      "start_time": "2026-10-29 15:38:36.898",
+      "end_time": "2026-10-29 15:53:36.131"
+    },
+    {
+      "validationRunId": "val_color_p3_1793289388086_i3hkdy",
+      "spin_count": "35",
+      "min_spin": "1",
+      "max_spin": "35",
+      "start_time": "2026-10-29 15:57:03.626",
+      "end_time": "2026-10-29 16:20:42.296"
+    }
+  ],
+  "timingDeltasSeconds": {
+    "min": 1.789,
+    "median": 32.109,
+    "max": 300122.574,
+    "inversions": 0
+  },
+  "pocketMismatches": 0,
+  "labelDiscrepancies": 0
+}

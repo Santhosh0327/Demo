@@ -25,6 +25,12 @@ import {
 import { PlusCircle, FileText, Clipboard, Monitor } from 'lucide-react';
 
 import { ThreeSetConsensusPanel } from '../components/liveAnalysis/ThreeSetConsensusPanel';
+import { ResearchV2DiagnosticsPanel } from '../components/liveAnalysis/ResearchV2DiagnosticsPanel';
+import { Phase2ValidationPanel } from '../components/liveAnalysis/Phase2ValidationPanel';
+import { TwoDozenPhase3Panel } from '../components/liveAnalysis/TwoDozenPhase3Panel';
+import { ColorPredictionPanel } from '../components/liveAnalysis/ColorPredictionPanel';
+import { ColorPhase2ValidationPanel } from '../components/liveAnalysis/ColorPhase2ValidationPanel';
+import { ColorPhase3ValidationPanel } from '../components/liveAnalysis/ColorPhase3ValidationPanel';
 
 export const EnterResultsPage: React.FC = () => {
   const { spins, wheelType, predictions } = useRouletteStore();
@@ -101,10 +107,7 @@ export const EnterResultsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* ── 2. NEXT-SPIN ANALYTICS: 3-SET CONSENSUS & CATEGORY SIGNALS V2 ─────── */}
-      <ThreeSetConsensusPanel />
-
-      {/* ── 2. MAIN PREDICTION SECTION (Consolidated Theory Panel) ─────────────── */}
+      {/* ── 2. MAIN PREDICTION SECTION (Consolidated Theory Panel - 18 Numbers Section) ── */}
       <ConsolidatedTheoryPanel
         allMethods={instantAnalysis.allCandidateMethods}
         wheelType={wheelType}
@@ -128,16 +131,27 @@ export const EnterResultsPage: React.FC = () => {
         <PredictionActivationBar />
       </div>
 
-      {/* ── 4. CATEGORY PREDICTIONS (Top 2 Dozens, Top 2 Columns, Red/Black) ───── */}
+      {/* ── 4. NEXT-SPIN ANALYTICS: 3-SET CONSENSUS & CATEGORY SIGNALS V2 ─────── */}
+      <ThreeSetConsensusPanel />
+
+      {/* ── 5. CATEGORY PREDICTIONS (Top 2 Dozens, Top 2 Columns, Red/Black) ───── */}
       <CombinedCategoryPredictionPanel allMethods={instantAnalysis.allCandidateMethods} />
 
-      {/* ── 5. HOT / COLD TREND ANALYSIS ───────────────────────────────────────── */}
+      {/* ── 6. HOT / COLD TREND ANALYSIS ───────────────────────────────────────── */}
       <HotColdTrendPanel />
 
-      {/* ── 6. HYPOTHETICAL P&L CALCULATOR & TRACKER ─────────────────────────────── */}
+      {/* ── 7. HYPOTHETICAL P&L CALCULATOR & TRACKER ─────────────────────────────── */}
       <PnlDashboardPanel />
 
-      {/* ── 7. OTHER SECONDARY ANALYSIS GROUPS ─────────────────────────────────── */}
+      {/* ── 8. BLIND VALIDATION & RESEARCH DIAGNOSTICS ─────────────────────────── */}
+      <ColorPhase3ValidationPanel />
+      <ColorPhase2ValidationPanel />
+      <ColorPredictionPanel />
+      <TwoDozenPhase3Panel />
+      <Phase2ValidationPanel />
+      <ResearchV2DiagnosticsPanel />
+
+      {/* ── 9. OTHER SECONDARY ANALYSIS GROUPS ─────────────────────────────────── */}
       <div className="space-y-4">
         {/* Frequency + Bayesian smoothed number analysis */}
         <NumberAnalysisGroup

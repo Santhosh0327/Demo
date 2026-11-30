@@ -187,6 +187,7 @@ export function evaluateSpinAgainstTheorySnapshot(
 
 /**
  * Recomputes theory performance history across all 13 mathematical methods.
+ * Supports high-speed O(1) incremental update when previousData is provided.
  */
 export function recomputeTheorySessionHistory(
   sessionId: string,
@@ -194,7 +195,11 @@ export function recomputeTheorySessionHistory(
   wheelType: WheelType,
   isAutoModeActive: boolean,
   activationCutoffIndex: number = 0,
-  pnlConfig?: PnlConfig
+  pnlConfig?: PnlConfig,
+  previousData?: {
+    theorySnapshots?: Record<CandidateMethodId, TheorySnapshotRecord[]>;
+    theoryEvaluations?: Record<CandidateMethodId, TheoryEvaluationRecord[]>;
+  }
 ): {
   theorySnapshots: Record<CandidateMethodId, TheorySnapshotRecord[]>;
   theoryEvaluations: Record<CandidateMethodId, TheoryEvaluationRecord[]>;
@@ -270,18 +275,63 @@ export function recomputeTheorySessionHistory(
   }
 
   const startCutoff = activationCutoffIndex ?? 0;
-  let currentSnapshotsByMethod = computeTheorySnapshotsForCutoff(
-    sessionId,
-    spins.slice(0, startCutoff),
-    wheelType,
-    activePnlConfig
-  );
+  const prevEvals = previousData?.theoryEvaluations;
+  const prevSnaps = previousData?.theorySnapshots;
 
-  METHOD_ORDER.forEach((m) => {
-    theorySnapshots[m].push(currentSnapshotsByMethod[m]);
-  });
+  // Check if we can perform high-speed incremental update (spins increased by exactly 1)
+  const canUseIncremental =
+    Boolean(prevEvals) &&
+    Boolean(prevSnaps) &&
+    spins.length > startCutoff &&
+    METHOD_ORDER.every((m) => {
+      const e = prevEvals?.[m];
+      const s = prevSnaps?.[m];
+      return (
+        Array.isArray(e) &&
+        Array.isArray(s) &&
+        e.length === spins.length - 1 - startCutoff &&
+        s.length === spins.length - startCutoff
+      );
+    });
 
-  for (let i = startCutoff; i < spins.length; i++) {
+  let startIndex = startCutoff;
+  let currentSnapshotsByMethod: Record<CandidateMethodId, TheorySnapshotRecord>;
+
+  if (canUseIncremental && prevSnaps && prevEvals) {
+    startIndex = spins.length - 1;
+    currentSnapshotsByMethod = {} as any;
+    METHOD_ORDER.forEach((m) => {
+      theorySnapshots[m] = [...prevSnaps[m]];
+      theoryEvaluations[m] = [...prevEvals[m]];
+      currentSnapshotsByMethod[m] = prevSnaps[m][prevSnaps[m].length - 1];
+
+      const lastEval = prevEvals[m][prevEvals[m].length - 1];
+      if (lastEval) {
+        stateByMethod[m] = {
+          currentStreak: lastEval.currentStreak,
+          longestStreak: lastEval.longestStreak,
+          currentMissStreak: lastEval.currentMissStreak ?? 0,
+          longestMissStreak: lastEval.longestMissStreak ?? 0,
+          runningHits: lastEval.runningHits,
+          runningTotal: lastEval.runningTotal,
+          prevCumulativePnl: lastEval.pnlRecord ? lastEval.pnlRecord.cumulativePnl : 0,
+        };
+      }
+    });
+  } else {
+    currentSnapshotsByMethod = computeTheorySnapshotsForCutoff(
+      sessionId,
+      spins.slice(0, startCutoff),
+      wheelType,
+      activePnlConfig
+    );
+
+    METHOD_ORDER.forEach((m) => {
+      theorySnapshots[m].push(currentSnapshotsByMethod[m]);
+    });
+  }
+
+  for (let i = startIndex; i < spins.length; i++) {
     const spin = spins[i];
     const spinIndex = i + 1;
 

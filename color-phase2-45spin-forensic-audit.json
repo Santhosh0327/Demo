@@ -1,0 +1,5248 @@
+{
+  "auditMetadata": {
+    "timestamp": 1792248504397,
+    "auditDate": "2026-10-17T20:17:00Z",
+    "runId": "val_color_p2_1792244716501_po16ek",
+    "startedAt": 1792244716501,
+    "engineVersion": "2.0.0-candidate",
+    "configHash": "color_p2_candidate_frozen_2026_10_17",
+    "startingHistoryLength": 255,
+    "startingHistoryHash": "h_255_u9hwjc",
+    "currentHistoryLength": 302,
+    "totalFreshRounds": 47,
+    "persistedDbEvaluationsCount": 0,
+    "persistedDbCyclesCount": 7
+  },
+  "integritySummary": {
+    "status": "INTEGRITY_FAILURES_DETECTED_IN_PERSISTED_STORAGE",
+    "rootCause": "Transaction lifecycle error [LIFECYCLE ERROR] No pre-spin prediction cycle frozen for spin #... before outcome arrived! aborted settlement writes on all 47 spins.",
+    "duplicateSettlements": 0,
+    "duplicateSpinNumbersInCycles": 5,
+    "persistedCyclesCount": 7,
+    "unpersistedCyclesCount": 42,
+    "unsettledSpinsCount": 47,
+    "trustedPersistedEvaluations": 0,
+    "trustedPersistedCycles": 5,
+    "reconstructedPreSpinEvaluations": 47
+  },
+  "masterPerformance": {
+    "phase1": {
+      "opportunities": 47,
+      "predictions": 31,
+      "hits": 13,
+      "misses": 18,
+      "noSignal": 16,
+      "accuracy": 41.94,
+      "coverage": 65.96,
+      "diffVsRaw": -6.71,
+      "diffVs50": -8.06,
+      "ci95": [
+        2640,
+        5920
+      ]
+    },
+    "baseline50": {
+      "opportunities": 47,
+      "predictions": 42,
+      "hits": 22,
+      "misses": 20,
+      "noSignal": 5,
+      "accuracy": 52.38,
+      "coverage": 89.36,
+      "diffVsRaw": 3.73,
+      "diffVs50": 2.38,
+      "ci95": [
+        3770,
+        6660
+      ]
+    },
+    "phase2": {
+      "opportunities": 47,
+      "predictions": 9,
+      "hits": 2,
+      "misses": 7,
+      "noSignal": 38,
+      "accuracy": 22.22,
+      "coverage": 19.15,
+      "diffVsRaw": -26.43,
+      "diffVs50": -27.78,
+      "ci95": [
+        630,
+        5470
+      ]
+    },
+    "pairwiseDifferencesPp": {
+      "phase2MinusPhase1": -19.72,
+      "phase2MinusBaseline": -30.16,
+      "phase1MinusBaseline": -10.44
+    }
+  },
+  "headToHead": {
+    "p1VsP2": {
+      "pair": "Phase-1 vs Phase-2",
+      "comparable": 9,
+      "bothHit": 2,
+      "aOnlyHit": 0,
+      "bOnlyHit": 0,
+      "bothMiss": 7
+    },
+    "p2VsB50": {
+      "pair": "Phase-2 vs Baseline50",
+      "comparable": 9,
+      "bothHit": 2,
+      "aOnlyHit": 0,
+      "bOnlyHit": 1,
+      "bothMiss": 6
+    },
+    "p1VsB50": {
+      "pair": "Phase-1 vs Baseline50",
+      "comparable": 28,
+      "bothHit": 8,
+      "aOnlyHit": 2,
+      "bOnlyHit": 7,
+      "bothMiss": 11
+    }
+  },
+  "signalCalibration": {
+    "STRONG": {
+      "opportunities": 0,
+      "predictions": 0,
+      "hits": 0,
+      "misses": 0,
+      "accuracy": 0,
+      "share": 0
+    },
+    "MEDIUM": {
+      "opportunities": 2,
+      "predictions": 2,
+      "hits": 1,
+      "misses": 1,
+      "accuracy": 50,
+      "share": 4.3
+    },
+    "WEAK": {
+      "opportunities": 7,
+      "predictions": 7,
+      "hits": 1,
+      "misses": 6,
+      "accuracy": 14.29,
+      "share": 14.9
+    },
+    "NO_SIGNAL": {
+      "opportunities": 38,
+      "predictions": 0,
+      "hits": 0,
+      "misses": 0,
+      "accuracy": 0,
+      "share": 80.9
+    }
+  },
+  "marginCalibration": [
+    {
+      "bucket": "Low (< 2.4)",
+      "total": 15,
+      "predictions": 0,
+      "hits": 0,
+      "misses": 0,
+      "accuracy": 0
+    },
+    {
+      "bucket": "Medium (2.4 - 6)",
+      "total": 19,
+      "predictions": 0,
+      "hits": 0,
+      "misses": 0,
+      "accuracy": 0
+    },
+    {
+      "bucket": "High (> 6)",
+      "total": 13,
+      "predictions": 9,
+      "hits": 2,
+      "misses": 7,
+      "accuracy": 22.22
+    }
+  ],
+  "regimePerformance": [
+    {
+      "regime": "HIGH_ENTROPY",
+      "rounds": 25,
+      "phase2": {
+        "predictions": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 25,
+        "accuracy": 0
+      },
+      "phase1": {
+        "predictions": 13,
+        "hits": 7,
+        "misses": 6,
+        "accuracy": 53.85
+      },
+      "baseline50": {
+        "predictions": 21,
+        "hits": 12,
+        "misses": 9,
+        "accuracy": 57.14
+      }
+    },
+    {
+      "regime": "STREAKING",
+      "rounds": 2,
+      "phase2": {
+        "predictions": 2,
+        "hits": 0,
+        "misses": 2,
+        "noSignal": 0,
+        "accuracy": 0
+      },
+      "phase1": {
+        "predictions": 2,
+        "hits": 0,
+        "misses": 2,
+        "accuracy": 0
+      },
+      "baseline50": {
+        "predictions": 2,
+        "hits": 0,
+        "misses": 2,
+        "accuracy": 0
+      }
+    },
+    {
+      "regime": "ALTERNATING",
+      "rounds": 7,
+      "phase2": {
+        "predictions": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 7,
+        "accuracy": 0
+      },
+      "phase1": {
+        "predictions": 7,
+        "hits": 3,
+        "misses": 4,
+        "accuracy": 42.86
+      },
+      "baseline50": {
+        "predictions": 6,
+        "hits": 4,
+        "misses": 2,
+        "accuracy": 66.67
+      }
+    },
+    {
+      "regime": "TRANSITIONING",
+      "rounds": 1,
+      "phase2": {
+        "predictions": 1,
+        "hits": 0,
+        "misses": 1,
+        "noSignal": 0,
+        "accuracy": 0
+      },
+      "phase1": {
+        "predictions": 1,
+        "hits": 0,
+        "misses": 1,
+        "accuracy": 0
+      },
+      "baseline50": {
+        "predictions": 1,
+        "hits": 1,
+        "misses": 0,
+        "accuracy": 100
+      }
+    },
+    {
+      "regime": "BALANCED",
+      "rounds": 7,
+      "phase2": {
+        "predictions": 2,
+        "hits": 1,
+        "misses": 1,
+        "noSignal": 5,
+        "accuracy": 50
+      },
+      "phase1": {
+        "predictions": 4,
+        "hits": 2,
+        "misses": 2,
+        "accuracy": 50
+      },
+      "baseline50": {
+        "predictions": 7,
+        "hits": 3,
+        "misses": 4,
+        "accuracy": 42.86
+      }
+    },
+    {
+      "regime": "BLACK_DOMINANT",
+      "rounds": 5,
+      "phase2": {
+        "predictions": 4,
+        "hits": 1,
+        "misses": 3,
+        "noSignal": 1,
+        "accuracy": 25
+      },
+      "phase1": {
+        "predictions": 4,
+        "hits": 1,
+        "misses": 3,
+        "accuracy": 25
+      },
+      "baseline50": {
+        "predictions": 5,
+        "hits": 2,
+        "misses": 3,
+        "accuracy": 40
+      }
+    }
+  ],
+  "colorBias": {
+    "actualDistribution": {
+      "red": 19,
+      "black": 25,
+      "zero": 3
+    },
+    "phase1": {
+      "name": "Phase-1",
+      "red": {
+        "predictions": 14,
+        "hits": 4,
+        "misses": 10,
+        "accuracy": 28.57
+      },
+      "black": {
+        "predictions": 17,
+        "hits": 9,
+        "misses": 8,
+        "accuracy": 52.94
+      }
+    },
+    "baseline50": {
+      "name": "Baseline-50",
+      "red": {
+        "predictions": 21,
+        "hits": 9,
+        "misses": 12,
+        "accuracy": 42.86
+      },
+      "black": {
+        "predictions": 21,
+        "hits": 13,
+        "misses": 8,
+        "accuracy": 61.9
+      }
+    },
+    "phase2": {
+      "name": "Phase-2",
+      "red": {
+        "predictions": 1,
+        "hits": 0,
+        "misses": 1,
+        "accuracy": 0
+      },
+      "black": {
+        "predictions": 8,
+        "hits": 2,
+        "misses": 6,
+        "accuracy": 25
+      }
+    }
+  },
+  "chronologicalBlocks": [
+    {
+      "block": "1–15",
+      "rounds": 15,
+      "phase1": {
+        "predictions": 10,
+        "hits": 5,
+        "misses": 5,
+        "accuracy": 50
+      },
+      "baseline50": {
+        "predictions": 15,
+        "hits": 7,
+        "misses": 8,
+        "accuracy": 46.7
+      },
+      "phase2": {
+        "predictions": 2,
+        "hits": 0,
+        "misses": 2,
+        "accuracy": 0
+      }
+    },
+    {
+      "block": "16–30",
+      "rounds": 15,
+      "phase1": {
+        "predictions": 9,
+        "hits": 4,
+        "misses": 5,
+        "accuracy": 44.4
+      },
+      "baseline50": {
+        "predictions": 10,
+        "hits": 5,
+        "misses": 5,
+        "accuracy": 50
+      },
+      "phase2": {
+        "predictions": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0
+      }
+    },
+    {
+      "block": "31–47",
+      "rounds": 17,
+      "phase1": {
+        "predictions": 12,
+        "hits": 4,
+        "misses": 8,
+        "accuracy": 33.3
+      },
+      "baseline50": {
+        "predictions": 17,
+        "hits": 10,
+        "misses": 7,
+        "accuracy": 58.8
+      },
+      "phase2": {
+        "predictions": 7,
+        "hits": 2,
+        "misses": 5,
+        "accuracy": 28.6
+      }
+    }
+  ],
+  "flatBetSimulation": {
+    "phase1": {
+      "competitor": "Phase-1",
+      "startingBankroll": 4000,
+      "endingBankroll": 3500,
+      "netPnl": -500,
+      "lowestBankroll": 3500,
+      "maxDrawdown": 700
+    },
+    "baseline50": {
+      "competitor": "Baseline-50",
+      "startingBankroll": 4000,
+      "endingBankroll": 4200,
+      "netPnl": 200,
+      "lowestBankroll": 3600,
+      "maxDrawdown": 600
+    },
+    "phase2": {
+      "competitor": "Phase-2",
+      "startingBankroll": 4000,
+      "endingBankroll": 3500,
+      "netPnl": -500,
+      "lowestBankroll": 3500,
+      "maxDrawdown": 500
+    }
+  },
+  "rounds": [
+    {
+      "validationSpinNumber": 1,
+      "globalSpinIndex": 256,
+      "actualPocket": 27,
+      "actualColor": "RED",
+      "spinTimestamp": 1792244769685,
+      "historyLength": 255,
+      "historyHash": "h_255_u9hwjc",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 51.9,
+        "blackScore": 45.7,
+        "scoreMargin": 6.2,
+        "qualityScore": 75.2
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 28,
+        "blackCount": 22,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 52.1,
+        "blackScore": 47.9,
+        "scoreMargin": 4.2,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 54,
+          "evidenceContribution": 0.179,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.04,
+          "stability": 0.429,
+          "momentum": 0.15,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w20": {
+            "redShare": 0.45,
+            "blackShare": 0.55
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.56,
+            "blackShare": 0.44
+          },
+          "w100": {
+            "redShare": 0.536,
+            "blackShare": 0.464
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.008,
+          "sample": 117,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 2,
+      "globalSpinIndex": 257,
+      "actualPocket": 12,
+      "actualColor": "RED",
+      "spinTimestamp": 1792244770685,
+      "historyLength": 256,
+      "historyHash": "h_256_11o90x",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 53.6,
+        "blackScore": 46,
+        "scoreMargin": 7.6,
+        "qualityScore": 78.1
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 28,
+        "blackCount": 22,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 52.9,
+        "blackScore": 47.1,
+        "scoreMargin": 5.8,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 55,
+          "evidenceContribution": 0.193,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.04,
+          "stability": 0.714,
+          "momentum": 0.1,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.533,
+            "blackShare": 0.467
+          },
+          "w50": {
+            "redShare": 0.56,
+            "blackShare": 0.44
+          },
+          "w100": {
+            "redShare": 0.541,
+            "blackShare": 0.459
+          },
+          "full": {
+            "redShare": 0.498,
+            "blackShare": 0.502
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": 0,
+          "sample": 118,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 3,
+          "altLength": 1,
+          "repeatTendency": 0.51,
+          "switchTendency": 0.49
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 3,
+      "globalSpinIndex": 258,
+      "actualPocket": 22,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792244850676,
+      "historyLength": 257,
+      "historyHash": "h_257_34s6es",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "PERSISTED_PRE_SPIN_CYCLE_BUT_DUPLICATE_SPINNUMBER_1_AND_ABORTED_SETTLEMENT",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 53.5,
+        "blackScore": 46.1,
+        "scoreMargin": 7.4,
+        "qualityScore": 76.6
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 29,
+        "blackCount": 21,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 54.2,
+        "blackScore": 45.8,
+        "scoreMargin": 8.4,
+        "activeRegime": "STREAKING",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 56,
+          "evidenceContribution": 0.207,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.22,
+          "stability": 0.714,
+          "momentum": 0.3,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.8,
+            "blackShare": 0.2
+          },
+          "w10": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.567,
+            "blackShare": 0.433
+          },
+          "w50": {
+            "redShare": 0.58,
+            "blackShare": 0.42
+          },
+          "w100": {
+            "redShare": 0.541,
+            "blackShare": 0.459
+          },
+          "full": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": 0.008,
+          "sample": 119,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 4,
+          "altLength": 1,
+          "repeatTendency": 0.512,
+          "switchTendency": 0.488
+        },
+        "regimeEvidence": {
+          "detectedRegime": "STREAKING",
+          "confidence": 0.85,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 4,
+      "globalSpinIndex": 259,
+      "actualPocket": 24,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792244851676,
+      "historyLength": 258,
+      "historyHash": "h_258_26zbiw",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 54.8,
+        "blackScore": 44.7,
+        "scoreMargin": 10.1,
+        "qualityScore": 81.1
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 28,
+        "blackCount": 22,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 53.5,
+        "blackScore": 46.5,
+        "scoreMargin": 7,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 57,
+          "evidenceContribution": 0.153,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.24,
+          "stability": 0.714,
+          "momentum": 0.3,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.8,
+            "blackShare": 0.2
+          },
+          "w10": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.533,
+            "blackShare": 0.467
+          },
+          "w50": {
+            "redShare": 0.56,
+            "blackShare": 0.44
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.498,
+            "blackShare": 0.502
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.04,
+          "sample": 123,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.51,
+          "switchTendency": 0.49
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 5,
+      "globalSpinIndex": 260,
+      "actualPocket": 27,
+      "actualColor": "RED",
+      "spinTimestamp": 1792244914660,
+      "historyLength": 259,
+      "historyHash": "h_259_pve7gi",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "PERSISTED_PRE_SPIN_CYCLE_BUT_DUPLICATE_SPINNUMBER_1_AND_ABORTED_SETTLEMENT",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.7,
+        "blackScore": 50.2,
+        "scoreMargin": 0.5,
+        "qualityScore": 58.4
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 28,
+        "blackCount": 22,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.3,
+        "blackScore": 49.7,
+        "scoreMargin": 0.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 64,
+          "evidenceContribution": -0.182,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.04,
+          "stability": 0.429,
+          "momentum": 0.1,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.56,
+            "blackShare": 0.44
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.048,
+          "sample": 124,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.512,
+          "switchTendency": 0.488
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.195,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 6,
+      "globalSpinIndex": 261,
+      "actualPocket": 26,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792244915660,
+      "historyLength": 260,
+      "historyHash": "h_260_oky7dz",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.7,
+        "blackScore": 50.7,
+        "scoreMargin": 2,
+        "qualityScore": 57.7
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 28,
+        "blackCount": 22,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.6,
+        "blackScore": 49.4,
+        "scoreMargin": 1.2,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 57,
+          "evidenceContribution": -0.153,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.04,
+          "stability": 0.571,
+          "momentum": 0.1,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.56,
+            "blackShare": 0.44
+          },
+          "w100": {
+            "redShare": 0.541,
+            "blackShare": 0.459
+          },
+          "full": {
+            "redShare": 0.498,
+            "blackShare": 0.502
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": 0,
+          "sample": 120,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.51,
+          "switchTendency": 0.49
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.195,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 7,
+      "globalSpinIndex": 262,
+      "actualPocket": 23,
+      "actualColor": "RED",
+      "spinTimestamp": 1792244926546,
+      "historyLength": 261,
+      "historyHash": "h_261_8wr5pt",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 51.6,
+        "blackScore": 48.4,
+        "scoreMargin": 3.2,
+        "qualityScore": 71.6
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 27,
+        "blackCount": 23,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.3,
+        "blackScore": 49.7,
+        "scoreMargin": 0.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 58,
+          "evidenceContribution": 0.133,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": -0.14,
+          "stability": 0.286,
+          "momentum": -0.1,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.467,
+            "blackShare": 0.533
+          },
+          "w50": {
+            "redShare": 0.54,
+            "blackShare": 0.46
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.039,
+          "sample": 125,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 3,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 8,
+      "globalSpinIndex": 263,
+      "actualPocket": 10,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245011982,
+      "historyLength": 262,
+      "historyHash": "h_262_sevmb8",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 44.9,
+        "blackScore": 54,
+        "scoreMargin": 9.1,
+        "qualityScore": 76.2
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 27,
+        "blackCount": 23,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.2,
+        "blackScore": 49.8,
+        "scoreMargin": 0.4,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 1,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 58,
+          "evidenceContribution": -0.167,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": -0.14,
+          "stability": 0.571,
+          "momentum": -0.15,
+          "persistence": 0.25,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w20": {
+            "redShare": 0.55,
+            "blackShare": 0.45
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.54,
+            "blackShare": 0.46
+          },
+          "w100": {
+            "redShare": 0.541,
+            "blackShare": 0.459
+          },
+          "full": {
+            "redShare": 0.498,
+            "blackShare": 0.502
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.008,
+          "sample": 121,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 4,
+          "repeatTendency": 0.506,
+          "switchTendency": 0.494
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.208,
+          "ruleConsistencyScore": 0.667,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 9,
+      "globalSpinIndex": 264,
+      "actualPocket": 0,
+      "actualColor": "ZERO",
+      "spinTimestamp": 1792245022596,
+      "historyLength": 263,
+      "historyHash": "h_263_relyh7",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 53.4,
+        "blackScore": 46.5,
+        "scoreMargin": 6.9,
+        "qualityScore": 76
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 27,
+        "blackCount": 23,
+        "zeroCount": 0
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 51.7,
+        "blackScore": 48.3,
+        "scoreMargin": 3.4,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 59,
+          "evidenceContribution": 0.148,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": -0.14,
+          "stability": 0.429,
+          "momentum": -0.1,
+          "persistence": 0.25,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.467,
+            "blackShare": 0.533
+          },
+          "w50": {
+            "redShare": 0.54,
+            "blackShare": 0.46
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.031,
+          "sample": 126,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 5,
+          "repeatTendency": 0.504,
+          "switchTendency": 0.496
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 10,
+      "globalSpinIndex": 265,
+      "actualPocket": 6,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245039065,
+      "historyLength": 264,
+      "historyHash": "h_264_j0c3yd",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.4,
+        "blackScore": 51.8,
+        "scoreMargin": 3.4,
+        "qualityScore": 52
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 26,
+        "blackCount": 23,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.8,
+        "blackScore": 49.2,
+        "scoreMargin": 1.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": null,
+          "supportCount": 0,
+          "evidenceContribution": 0,
+          "direction": "NEUTRAL"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": -0.031,
+          "stability": 0.429,
+          "momentum": 0.026,
+          "persistence": 0.25,
+          "w5": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w10": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w20": {
+            "redShare": 0.474,
+            "blackShare": 0.526
+          },
+          "w30": {
+            "redShare": 0.483,
+            "blackShare": 0.517
+          },
+          "w50": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "w100": {
+            "redShare": 0.536,
+            "blackShare": 0.464
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "ZERO",
+          "bias": 0,
+          "sample": 248,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": null,
+          "runLength": 0,
+          "altLength": 1,
+          "repeatTendency": 0.504,
+          "switchTendency": 0.496
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 1
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.293,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 11,
+      "globalSpinIndex": 266,
+      "actualPocket": 28,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245075631,
+      "historyLength": 265,
+      "historyHash": "h_265_bywv8l",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.7,
+        "blackScore": 51.8,
+        "scoreMargin": 3.1,
+        "qualityScore": 51.7
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 26,
+        "blackCount": 23,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.2,
+        "blackScore": 51.8,
+        "scoreMargin": 3.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": null,
+          "supportCount": 0,
+          "evidenceContribution": 0,
+          "direction": "NEUTRAL"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.281,
+          "stability": 0.429,
+          "momentum": -0.224,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.25,
+            "blackShare": 0.75
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.474,
+            "blackShare": 0.526
+          },
+          "w30": {
+            "redShare": 0.448,
+            "blackShare": 0.552
+          },
+          "w50": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "w100": {
+            "redShare": 0.526,
+            "blackShare": 0.474
+          },
+          "full": {
+            "redShare": 0.494,
+            "blackShare": 0.506
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.031,
+          "sample": 126,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 1,
+          "repeatTendency": 0.504,
+          "switchTendency": 0.496
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.995
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.293,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 12,
+      "globalSpinIndex": 267,
+      "actualPocket": 11,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245105332,
+      "historyLength": 266,
+      "historyHash": "h_266_ykh64l",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 46.5,
+        "blackScore": 53.4,
+        "scoreMargin": 6.9,
+        "qualityScore": 65
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 26,
+        "blackCount": 23,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 47,
+        "blackScore": 53,
+        "scoreMargin": 6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 65,
+          "evidenceContribution": -0.164,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.281,
+          "stability": 0.429,
+          "momentum": -0.224,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.25,
+            "blackShare": 0.75
+          },
+          "w10": {
+            "redShare": 0.333,
+            "blackShare": 0.667
+          },
+          "w20": {
+            "redShare": 0.474,
+            "blackShare": 0.526
+          },
+          "w30": {
+            "redShare": 0.448,
+            "blackShare": 0.552
+          },
+          "w50": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "w100": {
+            "redShare": 0.526,
+            "blackShare": 0.474
+          },
+          "full": {
+            "redShare": 0.492,
+            "blackShare": 0.508
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.039,
+          "sample": 127,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.506,
+          "switchTendency": 0.494
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.995
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 13,
+      "globalSpinIndex": 268,
+      "actualPocket": 21,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245177269,
+      "historyLength": 267,
+      "historyHash": "h_267_yaozd",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 41.9,
+        "blackScore": 58.5,
+        "scoreMargin": 16.6,
+        "qualityScore": 85.9
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 26,
+        "blackCount": 23,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 45,
+        "blackScore": 55,
+        "scoreMargin": 10,
+        "activeRegime": "TRANSITIONING",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 66,
+          "evidenceContribution": -0.176,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.531,
+          "stability": 0.571,
+          "momentum": -0.421,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0,
+            "blackShare": 1
+          },
+          "w10": {
+            "redShare": 0.222,
+            "blackShare": 0.778
+          },
+          "w20": {
+            "redShare": 0.421,
+            "blackShare": 0.579
+          },
+          "w30": {
+            "redShare": 0.414,
+            "blackShare": 0.586
+          },
+          "w50": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "w100": {
+            "redShare": 0.515,
+            "blackShare": 0.485
+          },
+          "full": {
+            "redShare": 0.49,
+            "blackShare": 0.51
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.046,
+          "sample": 128,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 3,
+          "altLength": 1,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "TRANSITIONING",
+          "confidence": 0.7,
+          "entropy": 0.995
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 14,
+      "globalSpinIndex": 269,
+      "actualPocket": 21,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245204929,
+      "historyLength": 268,
+      "historyHash": "h_268_rz759m",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 47.2,
+        "blackScore": 52.9,
+        "scoreMargin": 5.7,
+        "qualityScore": 66.6
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 26,
+        "blackCount": 23,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 47,
+        "blackScore": 53,
+        "scoreMargin": 6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 59,
+          "evidenceContribution": -0.18,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.281,
+          "stability": 0.429,
+          "momentum": -0.224,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.25,
+            "blackShare": 0.75
+          },
+          "w10": {
+            "redShare": 0.333,
+            "blackShare": 0.667
+          },
+          "w20": {
+            "redShare": 0.474,
+            "blackShare": 0.526
+          },
+          "w30": {
+            "redShare": 0.448,
+            "blackShare": 0.552
+          },
+          "w50": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "w100": {
+            "redShare": 0.52,
+            "blackShare": 0.48
+          },
+          "full": {
+            "redShare": 0.492,
+            "blackShare": 0.508
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.016,
+          "sample": 122,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.506,
+          "switchTendency": 0.494
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.995
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 15,
+      "globalSpinIndex": 270,
+      "actualPocket": 34,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245225153,
+      "historyLength": 269,
+      "historyHash": "h_269_4i56cz",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 53.4,
+        "blackScore": 44.7,
+        "scoreMargin": 8.7,
+        "qualityScore": 74.4
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 27,
+        "blackCount": 22,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.7,
+        "blackScore": 49.3,
+        "scoreMargin": 1.4,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 57,
+          "evidenceContribution": 0.186,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": -0.151,
+          "stability": 0.286,
+          "momentum": -0.074,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.474,
+            "blackShare": 0.526
+          },
+          "w30": {
+            "redShare": 0.483,
+            "blackShare": 0.517
+          },
+          "w50": {
+            "redShare": 0.551,
+            "blackShare": 0.449
+          },
+          "w100": {
+            "redShare": 0.52,
+            "blackShare": 0.48
+          },
+          "full": {
+            "redShare": 0.494,
+            "blackShare": 0.506
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.008,
+          "sample": 123,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.995
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 16,
+      "globalSpinIndex": 271,
+      "actualPocket": 11,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245310295,
+      "historyLength": 270,
+      "historyHash": "h_270_3ptkrw",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 53.8,
+        "blackScore": 46.1,
+        "scoreMargin": 7.7,
+        "qualityScore": 77
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 27,
+        "blackCount": 22,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 52.3,
+        "blackScore": 47.7,
+        "scoreMargin": 4.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 58,
+          "evidenceContribution": 0.2,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.049,
+          "stability": 0.429,
+          "momentum": 0.074,
+          "persistence": 0,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.526,
+            "blackShare": 0.474
+          },
+          "w30": {
+            "redShare": 0.483,
+            "blackShare": 0.517
+          },
+          "w50": {
+            "redShare": 0.551,
+            "blackShare": 0.449
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": 0,
+          "sample": 124,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 3,
+          "altLength": 1,
+          "repeatTendency": 0.51,
+          "switchTendency": 0.49
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 1
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 17,
+      "globalSpinIndex": 272,
+      "actualPocket": 0,
+      "actualColor": "ZERO",
+      "spinTimestamp": 1792245311295,
+      "historyLength": 271,
+      "historyHash": "h_271_npq8m",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 52.3,
+        "blackScore": 46.8,
+        "scoreMargin": 5.5,
+        "qualityScore": 74.4
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 26,
+        "blackCount": 23,
+        "zeroCount": 1
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 51.9,
+        "blackScore": 48.1,
+        "scoreMargin": 3.8,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 59,
+          "evidenceContribution": 0.148,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.069,
+          "stability": 0.429,
+          "momentum": 0.126,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.474,
+            "blackShare": 0.526
+          },
+          "w30": {
+            "redShare": 0.483,
+            "blackShare": 0.517
+          },
+          "w50": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.494,
+            "blackShare": 0.506
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.038,
+          "sample": 129,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 1
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 18,
+      "globalSpinIndex": 273,
+      "actualPocket": 19,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245378882,
+      "historyLength": 272,
+      "historyHash": "h_272_lql1xi",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.8,
+        "blackScore": 50.8,
+        "scoreMargin": 2,
+        "qualityScore": 38.9
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 25,
+        "blackCount": 23,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50,
+        "blackScore": 50,
+        "scoreMargin": 0,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": null,
+          "supportCount": 0,
+          "evidenceContribution": 0,
+          "direction": "NEUTRAL"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": 0.229,
+          "stability": 0.286,
+          "momentum": 0.25,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.75,
+            "blackShare": 0.25
+          },
+          "w10": {
+            "redShare": 0.375,
+            "blackShare": 0.625
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.521,
+            "blackShare": 0.479
+          },
+          "w100": {
+            "redShare": 0.536,
+            "blackShare": 0.464
+          },
+          "full": {
+            "redShare": 0.494,
+            "blackShare": 0.506
+          }
+        },
+        "transition": {
+          "lastColor": "ZERO",
+          "bias": 0,
+          "sample": 254,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": null,
+          "runLength": 0,
+          "altLength": 1,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.146,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 19,
+      "globalSpinIndex": 274,
+      "actualPocket": 13,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245379882,
+      "historyLength": 273,
+      "historyHash": "h_273_jwd5w0",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49.1,
+        "blackScore": 51,
+        "scoreMargin": 1.9,
+        "qualityScore": 57.8
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 25,
+        "blackCount": 23,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 51.6,
+        "blackScore": 48.4,
+        "scoreMargin": 3.2,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": null,
+          "supportCount": 0,
+          "evidenceContribution": 0,
+          "direction": "NEUTRAL"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.229,
+          "stability": 0.429,
+          "momentum": 0.194,
+          "persistence": 0,
+          "w5": {
+            "redShare": 0.75,
+            "blackShare": 0.25
+          },
+          "w10": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w20": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.521,
+            "blackShare": 0.479
+          },
+          "w100": {
+            "redShare": 0.546,
+            "blackShare": 0.454
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.008,
+          "sample": 125,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 1,
+          "repeatTendency": 0.508,
+          "switchTendency": 0.492
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.293,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 20,
+      "globalSpinIndex": 275,
+      "actualPocket": 14,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245419579,
+      "historyLength": 274,
+      "historyHash": "h_274_5muftg",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.3,
+        "blackScore": 48.9,
+        "scoreMargin": 1.4,
+        "qualityScore": 61.3
+      },
+      "baseline50": {
+        "prediction": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redCount": 24,
+        "blackCount": 24,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.4,
+        "blackScore": 49.6,
+        "scoreMargin": 0.8,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 59,
+          "evidenceContribution": 0.148,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": 0,
+          "stability": 0.286,
+          "momentum": 0,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.464,
+            "blackShare": 0.536
+          },
+          "w50": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w100": {
+            "redShare": 0.546,
+            "blackShare": 0.454
+          },
+          "full": {
+            "redShare": 0.494,
+            "blackShare": 0.506
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.038,
+          "sample": 129,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.506,
+          "switchTendency": 0.494
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 21,
+      "globalSpinIndex": 276,
+      "actualPocket": 33,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245434914,
+      "historyLength": 275,
+      "historyHash": "h_275_rf3t3t",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "HIT",
+        "redScore": 43.5,
+        "blackScore": 55.2,
+        "scoreMargin": 11.7,
+        "qualityScore": 83
+      },
+      "baseline50": {
+        "prediction": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redCount": 24,
+        "blackCount": 24,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49.3,
+        "blackScore": 50.7,
+        "scoreMargin": 1.4,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 60,
+          "evidenceContribution": -0.161,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": 0,
+          "stability": 0.286,
+          "momentum": 0,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w10": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w100": {
+            "redShare": 0.557,
+            "blackShare": 0.443
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.016,
+          "sample": 126,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 3,
+          "repeatTendency": 0.504,
+          "switchTendency": 0.496
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 22,
+      "globalSpinIndex": 277,
+      "actualPocket": 12,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245470195,
+      "historyLength": 276,
+      "historyHash": "h_276_qywftr",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 52.6,
+        "blackScore": 45.9,
+        "scoreMargin": 6.7,
+        "qualityScore": 72
+      },
+      "baseline50": {
+        "prediction": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redCount": 24,
+        "blackCount": 24,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.8,
+        "blackScore": 49.2,
+        "scoreMargin": 1.6,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 60,
+          "evidenceContribution": 0.161,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": 0,
+          "stability": 0.286,
+          "momentum": 0.056,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w10": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w20": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w100": {
+            "redShare": 0.557,
+            "blackShare": 0.443
+          },
+          "full": {
+            "redShare": 0.494,
+            "blackShare": 0.506
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.03,
+          "sample": 130,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 4,
+          "repeatTendency": 0.502,
+          "switchTendency": 0.498
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 23,
+      "globalSpinIndex": 278,
+      "actualPocket": 7,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245530392,
+      "historyLength": 277,
+      "historyHash": "h_277_xzs4f6",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "PERSISTED_PRE_SPIN_CYCLE_BUT_DUPLICATE_SPINNUMBER_1_AND_ABORTED_SETTLEMENT",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 43.7,
+        "blackScore": 55.7,
+        "scoreMargin": 12,
+        "qualityScore": 78.4
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "HIT",
+        "redCount": 25,
+        "blackCount": 23,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.2,
+        "blackScore": 49.8,
+        "scoreMargin": 0.4,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 1,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 61,
+          "evidenceContribution": -0.175,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.079,
+          "stability": 0.429,
+          "momentum": 0.156,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.667,
+            "blackShare": 0.333
+          },
+          "w20": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.521,
+            "blackShare": 0.479
+          },
+          "w100": {
+            "redShare": 0.567,
+            "blackShare": 0.433
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.023,
+          "sample": 127,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 5,
+          "repeatTendency": 0.5,
+          "switchTendency": 0.5
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.208,
+          "ruleConsistencyScore": 0.667,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 24,
+      "globalSpinIndex": 279,
+      "actualPocket": 24,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245541860,
+      "historyLength": 278,
+      "historyHash": "h_278_ep0tnr",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 54.9,
+        "blackScore": 43.8,
+        "scoreMargin": 11.1,
+        "qualityScore": 82.3
+      },
+      "baseline50": {
+        "prediction": "RED",
+        "result": "MISS",
+        "redCount": 25,
+        "blackCount": 23,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 52.5,
+        "blackScore": 47.5,
+        "scoreMargin": 5,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 59,
+          "evidenceContribution": 0.18,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.079,
+          "stability": 0.571,
+          "momentum": 0.1,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.667,
+            "blackShare": 0.333
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.536,
+            "blackShare": 0.464
+          },
+          "w50": {
+            "redShare": 0.521,
+            "blackShare": 0.479
+          },
+          "w100": {
+            "redShare": 0.577,
+            "blackShare": 0.423
+          },
+          "full": {
+            "redShare": 0.498,
+            "blackShare": 0.502
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.015,
+          "sample": 128,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.502,
+          "switchTendency": 0.498
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 25,
+      "globalSpinIndex": 280,
+      "actualPocket": 32,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245659924,
+      "historyLength": 279,
+      "historyHash": "h_279_kzktoh",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 51.9,
+        "blackScore": 47.2,
+        "scoreMargin": 4.7,
+        "qualityScore": 73.4
+      },
+      "baseline50": {
+        "prediction": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redCount": 24,
+        "blackCount": 24,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 52,
+        "blackScore": 48,
+        "scoreMargin": 4,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 61,
+          "evidenceContribution": 0.175,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.1,
+          "stability": 0.429,
+          "momentum": 0.1,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w100": {
+            "redShare": 0.577,
+            "blackShare": 0.423
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.023,
+          "sample": 131,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.5,
+          "switchTendency": 0.5
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 26,
+      "globalSpinIndex": 281,
+      "actualPocket": 33,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245673609,
+      "historyLength": 280,
+      "historyHash": "h_280_fpbw3o",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 45.2,
+        "blackScore": 53.9,
+        "scoreMargin": 8.7,
+        "qualityScore": 74.4
+      },
+      "baseline50": {
+        "prediction": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redCount": 24,
+        "blackCount": 24,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 50.6,
+        "blackScore": 49.4,
+        "scoreMargin": 1.2,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 62,
+          "evidenceContribution": -0.156,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.1,
+          "stability": 0.571,
+          "momentum": 0.1,
+          "persistence": 0.25,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.536,
+            "blackShare": 0.464
+          },
+          "w50": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w100": {
+            "redShare": 0.577,
+            "blackShare": 0.423
+          },
+          "full": {
+            "redShare": 0.498,
+            "blackShare": 0.502
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.023,
+          "sample": 129,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 3,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.195,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 27,
+      "globalSpinIndex": 282,
+      "actualPocket": 2,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245680547,
+      "historyLength": 281,
+      "historyHash": "h_281_h7f3sm",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 54.4,
+        "blackScore": 43.7,
+        "scoreMargin": 10.7,
+        "qualityScore": 81.8
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 23,
+        "blackCount": 25,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 52.4,
+        "blackScore": 47.6,
+        "scoreMargin": 4.8,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 62,
+          "evidenceContribution": 0.188,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "RED",
+          "divergence": 0.121,
+          "stability": 0.429,
+          "momentum": 0.1,
+          "persistence": 0.75,
+          "w5": {
+            "redShare": 0.6,
+            "blackShare": 0.4
+          },
+          "w10": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.479,
+            "blackShare": 0.521
+          },
+          "w100": {
+            "redShare": 0.567,
+            "blackShare": 0.433
+          },
+          "full": {
+            "redShare": 0.496,
+            "blackShare": 0.504
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.015,
+          "sample": 132,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 4,
+          "repeatTendency": 0.496,
+          "switchTendency": 0.504
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 28,
+      "globalSpinIndex": 283,
+      "actualPocket": 0,
+      "actualColor": "ZERO",
+      "spinTimestamp": 1792245695847,
+      "historyLength": 282,
+      "historyHash": "h_282_g1ym4",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.4,
+        "blackScore": 52.3,
+        "scoreMargin": 3.9,
+        "qualityScore": 69.9
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 23,
+        "blackCount": 25,
+        "zeroCount": 2
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49.3,
+        "blackScore": 50.7,
+        "scoreMargin": 1.4,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 67,
+          "evidenceContribution": -0.159,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "NEUTRAL",
+          "divergence": -0.079,
+          "stability": 0.286,
+          "momentum": -0.044,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w20": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w30": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w50": {
+            "redShare": 0.479,
+            "blackShare": 0.521
+          },
+          "w100": {
+            "redShare": 0.557,
+            "blackShare": 0.443
+          },
+          "full": {
+            "redShare": 0.495,
+            "blackShare": 0.505
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.022,
+          "sample": 133,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 29,
+      "globalSpinIndex": 284,
+      "actualPocket": 15,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245717753,
+      "historyLength": 283,
+      "historyHash": "h_283_epsqb0",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49,
+        "blackScore": 51.4,
+        "scoreMargin": 2.4,
+        "qualityScore": 41.1
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.3,
+        "blackScore": 51.7,
+        "scoreMargin": 3.4,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": null,
+          "supportCount": 0,
+          "evidenceContribution": 0,
+          "direction": "NEUTRAL"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.218,
+          "stability": 0.429,
+          "momentum": -0.221,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.25,
+            "blackShare": 0.75
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.471,
+            "blackShare": 0.529
+          },
+          "w30": {
+            "redShare": 0.519,
+            "blackShare": 0.481
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.552,
+            "blackShare": 0.448
+          },
+          "full": {
+            "redShare": 0.495,
+            "blackShare": 0.505
+          }
+        },
+        "transition": {
+          "lastColor": "ZERO",
+          "bias": 0,
+          "sample": 263,
+          "direction": "NEUTRAL"
+        },
+        "streak": {
+          "streakColor": null,
+          "runLength": 0,
+          "altLength": 1,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.994
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.293,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 30,
+      "globalSpinIndex": 285,
+      "actualPocket": 26,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245745586,
+      "historyLength": 284,
+      "historyHash": "h_284_qlcmdq",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 47.5,
+        "blackScore": 52.8,
+        "scoreMargin": 5.3,
+        "qualityScore": 57.4
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48,
+        "blackScore": 52,
+        "scoreMargin": 4,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 1,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": null,
+          "supportCount": 0,
+          "evidenceContribution": 0,
+          "direction": "NEUTRAL"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.218,
+          "stability": 0.571,
+          "momentum": -0.194,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.25,
+            "blackShare": 0.75
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w30": {
+            "redShare": 0.481,
+            "blackShare": 0.519
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.542,
+            "blackShare": 0.458
+          },
+          "full": {
+            "redShare": 0.493,
+            "blackShare": 0.507
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.022,
+          "sample": 133,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 1,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.994
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.293,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 31,
+      "globalSpinIndex": 286,
+      "actualPocket": 1,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245783103,
+      "historyLength": 285,
+      "historyHash": "h_285_kr5e56",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 43.6,
+        "blackScore": 56,
+        "scoreMargin": 12.4,
+        "qualityScore": 70.6
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 41.9,
+        "blackScore": 58.1,
+        "scoreMargin": 16.2,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 67,
+          "evidenceContribution": -0.159,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.447,
+          "stability": 0.714,
+          "momentum": -0.444,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0,
+            "blackShare": 1
+          },
+          "w10": {
+            "redShare": 0.333,
+            "blackShare": 0.667
+          },
+          "w20": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w30": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.542,
+            "blackShare": 0.458
+          },
+          "full": {
+            "redShare": 0.491,
+            "blackShare": 0.509
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.029,
+          "sample": 134,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.5,
+          "switchTendency": 0.5
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.976
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.65,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 32,
+      "globalSpinIndex": 287,
+      "actualPocket": 30,
+      "actualColor": "RED",
+      "spinTimestamp": 1792245873875,
+      "historyLength": 286,
+      "historyHash": "h_286_pf6kz9",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49,
+        "blackScore": 51.7,
+        "scoreMargin": 2.7,
+        "qualityScore": 52.2
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 46.7,
+        "blackScore": 53.3,
+        "scoreMargin": 6.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 63,
+          "evidenceContribution": -0.169,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.218,
+          "stability": 0.571,
+          "momentum": -0.25,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.25,
+            "blackShare": 0.75
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.542,
+            "blackShare": 0.458
+          },
+          "full": {
+            "redShare": 0.493,
+            "blackShare": 0.507
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.03,
+          "sample": 130,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.994
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 33,
+      "globalSpinIndex": 288,
+      "actualPocket": 2,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245883089,
+      "historyLength": 287,
+      "historyHash": "h_287_hrste6",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 53.6,
+        "blackScore": 44.6,
+        "scoreMargin": 9,
+        "qualityScore": 66.7
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49.7,
+        "blackScore": 50.3,
+        "scoreMargin": 0.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-RED",
+          "supportCount": 60,
+          "evidenceContribution": 0.161,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": 0.032,
+          "stability": 0.429,
+          "momentum": -0.056,
+          "persistence": 0.5,
+          "w5": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w10": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w20": {
+            "redShare": 0.556,
+            "blackShare": 0.444
+          },
+          "w30": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.552,
+            "blackShare": 0.448
+          },
+          "full": {
+            "redShare": 0.495,
+            "blackShare": 0.505
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.023,
+          "sample": 131,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.5,
+          "switchTendency": 0.5
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.994
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.195,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 34,
+      "globalSpinIndex": 289,
+      "actualPocket": 4,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245906552,
+      "historyLength": 288,
+      "historyHash": "h_288_i8ii80",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 52.4,
+        "blackScore": 46.5,
+        "scoreMargin": 5.9,
+        "qualityScore": 63.4
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49.4,
+        "blackScore": 50.6,
+        "scoreMargin": 1.2,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 63,
+          "evidenceContribution": 0.169,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.068,
+          "stability": 0.571,
+          "momentum": -0.1,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.333,
+            "blackShare": 0.667
+          },
+          "w20": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "w30": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.542,
+            "blackShare": 0.458
+          },
+          "full": {
+            "redShare": 0.493,
+            "blackShare": 0.507
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.022,
+          "sample": 135,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.994
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.195,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 35,
+      "globalSpinIndex": 290,
+      "actualPocket": 26,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245939673,
+      "historyLength": 289,
+      "historyHash": "h_289_xk29kk",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.1,
+        "blackScore": 51.7,
+        "scoreMargin": 3.6,
+        "qualityScore": 67
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 47.1,
+        "blackScore": 52.9,
+        "scoreMargin": 5.8,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 68,
+          "evidenceContribution": -0.143,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.068,
+          "stability": 0.714,
+          "momentum": -0.044,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.333,
+            "blackShare": 0.667
+          },
+          "w20": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w30": {
+            "redShare": 0.444,
+            "blackShare": 0.556
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.531,
+            "blackShare": 0.469
+          },
+          "full": {
+            "redShare": 0.491,
+            "blackShare": 0.509
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.029,
+          "sample": 136,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.5,
+          "switchTendency": 0.5
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 36,
+      "globalSpinIndex": 291,
+      "actualPocket": 33,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792245963197,
+      "historyLength": 290,
+      "historyHash": "h_290_y0nct8",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "HIT",
+        "redScore": 44,
+        "blackScore": 56.8,
+        "scoreMargin": 12.8,
+        "qualityScore": 84.4
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 47,
+        "blackScore": 53,
+        "scoreMargin": 6,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 69,
+          "evidenceContribution": -0.155,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.047,
+          "stability": 0.714,
+          "momentum": 0.011,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.222,
+            "blackShare": 0.778
+          },
+          "w20": {
+            "redShare": 0.389,
+            "blackShare": 0.611
+          },
+          "w30": {
+            "redShare": 0.407,
+            "blackShare": 0.593
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.521,
+            "blackShare": 0.479
+          },
+          "full": {
+            "redShare": 0.489,
+            "blackShare": 0.511
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.036,
+          "sample": 137,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 3,
+          "altLength": 1,
+          "repeatTendency": 0.502,
+          "switchTendency": 0.498
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 37,
+      "globalSpinIndex": 292,
+      "actualPocket": 14,
+      "actualColor": "RED",
+      "spinTimestamp": 1792246048264,
+      "historyLength": 291,
+      "historyHash": "h_291_wia1su",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 45,
+        "blackScore": 55.7,
+        "scoreMargin": 10.7,
+        "qualityScore": 73.8
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 45.8,
+        "blackScore": 54.2,
+        "scoreMargin": 8.4,
+        "activeRegime": "STREAKING",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 70,
+          "evidenceContribution": -0.167,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.247,
+          "stability": 0.714,
+          "momentum": -0.189,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.2,
+            "blackShare": 0.8
+          },
+          "w10": {
+            "redShare": 0.222,
+            "blackShare": 0.778
+          },
+          "w20": {
+            "redShare": 0.389,
+            "blackShare": 0.611
+          },
+          "w30": {
+            "redShare": 0.407,
+            "blackShare": 0.593
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.488,
+            "blackShare": 0.512
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.043,
+          "sample": 138,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 4,
+          "altLength": 1,
+          "repeatTendency": 0.504,
+          "switchTendency": 0.496
+        },
+        "regimeEvidence": {
+          "detectedRegime": "STREAKING",
+          "confidence": 0.85,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 38,
+      "globalSpinIndex": 293,
+      "actualPocket": 24,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792246055730,
+      "historyLength": 292,
+      "historyHash": "h_292_rjx47t",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.3,
+        "blackScore": 52.7,
+        "scoreMargin": 4.4,
+        "qualityScore": 70.5
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 22,
+        "blackCount": 25,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 46.2,
+        "blackScore": 53.8,
+        "scoreMargin": 7.6,
+        "activeRegime": "HIGH_ENTROPY",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 64,
+          "evidenceContribution": -0.152,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.268,
+          "stability": 0.714,
+          "momentum": -0.221,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.2,
+            "blackShare": 0.8
+          },
+          "w10": {
+            "redShare": 0.333,
+            "blackShare": 0.667
+          },
+          "w20": {
+            "redShare": 0.421,
+            "blackShare": 0.579
+          },
+          "w30": {
+            "redShare": 0.407,
+            "blackShare": 0.593
+          },
+          "w50": {
+            "redShare": 0.468,
+            "blackShare": 0.532
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.489,
+            "blackShare": 0.511
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.03,
+          "sample": 132,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.502,
+          "switchTendency": 0.498
+        },
+        "regimeEvidence": {
+          "detectedRegime": "HIGH_ENTROPY",
+          "confidence": 0.8,
+          "entropy": 0.999
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 39,
+      "globalSpinIndex": 294,
+      "actualPocket": 16,
+      "actualColor": "RED",
+      "spinTimestamp": 1792246075499,
+      "historyLength": 293,
+      "historyHash": "h_293_uj9d83",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48,
+        "blackScore": 50.7,
+        "scoreMargin": 2.7,
+        "qualityScore": 63.5
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.6,
+        "blackScore": 51.4,
+        "scoreMargin": 2.8,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 0,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 64,
+          "evidenceContribution": 0.152,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.247,
+          "stability": 0.714,
+          "momentum": -0.168,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.2,
+            "blackShare": 0.8
+          },
+          "w10": {
+            "redShare": 0.3,
+            "blackShare": 0.7
+          },
+          "w20": {
+            "redShare": 0.368,
+            "blackShare": 0.632
+          },
+          "w30": {
+            "redShare": 0.407,
+            "blackShare": 0.593
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.488,
+            "blackShare": 0.512
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.035,
+          "sample": 139,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 3,
+          "repeatTendency": 0.5,
+          "switchTendency": 0.5
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.195,
+          "ruleConsistencyScore": 0.5,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 40,
+      "globalSpinIndex": 295,
+      "actualPocket": 35,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792246111054,
+      "historyLength": 294,
+      "historyHash": "h_294_a5nbsc",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "HIT",
+        "redScore": 43.6,
+        "blackScore": 55.7,
+        "scoreMargin": 12.1,
+        "qualityScore": 82.3
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 46.7,
+        "blackScore": 53.3,
+        "scoreMargin": 6.6,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 65,
+          "evidenceContribution": -0.164,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.047,
+          "stability": 0.714,
+          "momentum": -0.021,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w20": {
+            "redShare": 0.421,
+            "blackShare": 0.579
+          },
+          "w30": {
+            "redShare": 0.429,
+            "blackShare": 0.571
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.489,
+            "blackShare": 0.511
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.037,
+          "sample": 133,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 4,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.988
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.39,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 41,
+      "globalSpinIndex": 296,
+      "actualPocket": 26,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792246179633,
+      "historyLength": 295,
+      "historyHash": "h_295_jyx1ek",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "PERSISTED_PRE_SPIN_CYCLE_BUT_DUPLICATE_SPINNUMBER_1_AND_ABORTED_SETTLEMENT",
+      "phase1": {
+        "prediction": "RED",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 52,
+        "blackScore": 46.7,
+        "scoreMargin": 5.3,
+        "qualityScore": 70.4
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.8,
+        "blackScore": 51.2,
+        "scoreMargin": 2.4,
+        "activeRegime": "ALTERNATING",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 1,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 65,
+          "evidenceContribution": 0.164,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.047,
+          "stability": 0.714,
+          "momentum": 0.032,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w20": {
+            "redShare": 0.368,
+            "blackShare": 0.632
+          },
+          "w30": {
+            "redShare": 0.429,
+            "blackShare": 0.571
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "full": {
+            "redShare": 0.488,
+            "blackShare": 0.512
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.028,
+          "sample": 140,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 5,
+          "repeatTendency": 0.496,
+          "switchTendency": 0.504
+        },
+        "regimeEvidence": {
+          "detectedRegime": "ALTERNATING",
+          "confidence": 0.85,
+          "entropy": 0.966
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.347,
+          "ruleConsistencyScore": 0.667,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 42,
+      "globalSpinIndex": 297,
+      "actualPocket": 25,
+      "actualColor": "RED",
+      "spinTimestamp": 1792246188173,
+      "historyLength": 296,
+      "historyHash": "h_296_bsyq6c",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 46.7,
+        "blackScore": 52.3,
+        "scoreMargin": 5.6,
+        "qualityScore": 70.7
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 44.8,
+        "blackScore": 55.2,
+        "scoreMargin": 10.4,
+        "activeRegime": "BLACK_DOMINANT",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 71,
+          "evidenceContribution": -0.151,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.047,
+          "stability": 0.714,
+          "momentum": 0.032,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.3,
+            "blackShare": 0.7
+          },
+          "w20": {
+            "redShare": 0.368,
+            "blackShare": 0.632
+          },
+          "w30": {
+            "redShare": 0.429,
+            "blackShare": 0.571
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "full": {
+            "redShare": 0.486,
+            "blackShare": 0.514
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.035,
+          "sample": 141,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BLACK_DOMINANT",
+          "confidence": 0.75,
+          "entropy": 0.966
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.65,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 43,
+      "globalSpinIndex": 298,
+      "actualPocket": 28,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792246216645,
+      "historyLength": 297,
+      "historyHash": "h_297_1ew2mt",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 47.4,
+        "blackScore": 53.5,
+        "scoreMargin": 6.1,
+        "qualityScore": 72.6
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 44.8,
+        "blackScore": 55.2,
+        "scoreMargin": 10.4,
+        "activeRegime": "BALANCED",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 66,
+          "evidenceContribution": -0.176,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.047,
+          "stability": 0.714,
+          "momentum": 0.032,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.3,
+            "blackShare": 0.7
+          },
+          "w20": {
+            "redShare": 0.368,
+            "blackShare": 0.632
+          },
+          "w30": {
+            "redShare": 0.464,
+            "blackShare": 0.536
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.488,
+            "blackShare": 0.512
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.044,
+          "sample": 134,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.496,
+          "switchTendency": 0.504
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BALANCED",
+          "confidence": 0.65,
+          "entropy": 0.98
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.65,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 44,
+      "globalSpinIndex": 299,
+      "actualPocket": 35,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792246268128,
+      "historyLength": 298,
+      "historyHash": "h_298_n89kwl",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "PERSISTED_PRE_SPIN_CYCLE_BUT_DUPLICATE_SPINNUMBER_1_AND_ABORTED_SETTLEMENT",
+      "phase1": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 49.3,
+        "blackScore": 49.6,
+        "scoreMargin": 0.3,
+        "qualityScore": 64.4
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 21,
+        "blackCount": 26,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "NO_SIGNAL",
+        "signal": "NO_SIGNAL",
+        "result": "NOT_EVALUATED",
+        "redScore": 48.3,
+        "blackScore": 51.7,
+        "scoreMargin": 3.4,
+        "activeRegime": "BLACK_DOMINANT",
+        "independentAgreementCount": 2,
+        "conflictingFamilyCount": 1,
+        "motif": {
+          "matchedMotif": "RED-BLACK",
+          "supportCount": 66,
+          "evidenceContribution": 0.147,
+          "direction": "RED"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.047,
+          "stability": 0.714,
+          "momentum": 0.084,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.3,
+            "blackShare": 0.7
+          },
+          "w20": {
+            "redShare": 0.316,
+            "blackShare": 0.684
+          },
+          "w30": {
+            "redShare": 0.429,
+            "blackShare": 0.571
+          },
+          "w50": {
+            "redShare": 0.447,
+            "blackShare": 0.553
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.486,
+            "blackShare": 0.514
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.028,
+          "sample": 142,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 1,
+          "altLength": 3,
+          "repeatTendency": 0.495,
+          "switchTendency": 0.505
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BLACK_DOMINANT",
+          "confidence": 0.75,
+          "entropy": 0.954
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.347,
+          "ruleConsistencyScore": 0.667,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 45,
+      "globalSpinIndex": 300,
+      "actualPocket": 13,
+      "actualColor": "BLACK",
+      "spinTimestamp": 1792246287757,
+      "historyLength": 299,
+      "historyHash": "h_299_a1pvrx",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "HIT",
+        "redScore": 45,
+        "blackScore": 54.2,
+        "scoreMargin": 9.2,
+        "qualityScore": 76.3
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "HIT",
+        "redCount": 20,
+        "blackCount": 27,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "HIT",
+        "redScore": 43.3,
+        "blackScore": 56.7,
+        "scoreMargin": 13.4,
+        "activeRegime": "BLACK_DOMINANT",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 72,
+          "evidenceContribution": -0.135,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.226,
+          "stability": 0.714,
+          "momentum": -0.116,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.2,
+            "blackShare": 0.8
+          },
+          "w10": {
+            "redShare": 0.3,
+            "blackShare": 0.7
+          },
+          "w20": {
+            "redShare": 0.316,
+            "blackShare": 0.684
+          },
+          "w30": {
+            "redShare": 0.393,
+            "blackShare": 0.607
+          },
+          "w50": {
+            "redShare": 0.426,
+            "blackShare": 0.574
+          },
+          "w100": {
+            "redShare": 0.51,
+            "blackShare": 0.49
+          },
+          "full": {
+            "redShare": 0.484,
+            "blackShare": 0.516
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.034,
+          "sample": 143,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 2,
+          "altLength": 1,
+          "repeatTendency": 0.496,
+          "switchTendency": 0.504
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BLACK_DOMINANT",
+          "confidence": 0.75,
+          "entropy": 0.954
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.65,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 46,
+      "globalSpinIndex": 301,
+      "actualPocket": 30,
+      "actualColor": "RED",
+      "spinTimestamp": 1792246320519,
+      "historyLength": 300,
+      "historyHash": "h_300_38lskh",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 44.1,
+        "blackScore": 56.4,
+        "scoreMargin": 12.3,
+        "qualityScore": 82.5
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 20,
+        "blackCount": 27,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "MEDIUM",
+        "result": "MISS",
+        "redScore": 43.1,
+        "blackScore": 56.9,
+        "scoreMargin": 13.8,
+        "activeRegime": "BLACK_DOMINANT",
+        "independentAgreementCount": 3,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-BLACK",
+          "supportCount": 73,
+          "evidenceContribution": -0.147,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.226,
+          "stability": 0.714,
+          "momentum": -0.063,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.2,
+            "blackShare": 0.8
+          },
+          "w10": {
+            "redShare": 0.3,
+            "blackShare": 0.7
+          },
+          "w20": {
+            "redShare": 0.263,
+            "blackShare": 0.737
+          },
+          "w30": {
+            "redShare": 0.357,
+            "blackShare": 0.643
+          },
+          "w50": {
+            "redShare": 0.426,
+            "blackShare": 0.574
+          },
+          "w100": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "full": {
+            "redShare": 0.483,
+            "blackShare": 0.517
+          }
+        },
+        "transition": {
+          "lastColor": "BLACK",
+          "bias": -0.041,
+          "sample": 144,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "BLACK",
+          "runLength": 3,
+          "altLength": 1,
+          "repeatTendency": 0.498,
+          "switchTendency": 0.502
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BLACK_DOMINANT",
+          "confidence": 0.75,
+          "entropy": 0.918
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.65,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    },
+    {
+      "validationSpinNumber": 47,
+      "globalSpinIndex": 302,
+      "actualPocket": 36,
+      "actualColor": "RED",
+      "spinTimestamp": 1792246370626,
+      "historyLength": 301,
+      "historyHash": "h_301_o8di58",
+      "integrityStatus": "UNVERIFIABLE",
+      "integrityReason": "TRANSACTION_LIFECYCLE_ABORT_PREVENTED_PERSISTENCE",
+      "phase1": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 47,
+        "blackScore": 53.9,
+        "scoreMargin": 6.9,
+        "qualityScore": 76
+      },
+      "baseline50": {
+        "prediction": "BLACK",
+        "result": "MISS",
+        "redCount": 20,
+        "blackCount": 27,
+        "zeroCount": 3
+      },
+      "phase2": {
+        "prediction": "BLACK",
+        "signal": "WEAK",
+        "result": "MISS",
+        "redScore": 44.4,
+        "blackScore": 55.6,
+        "scoreMargin": 11.2,
+        "activeRegime": "BLACK_DOMINANT",
+        "independentAgreementCount": 4,
+        "conflictingFamilyCount": 0,
+        "motif": {
+          "matchedMotif": "BLACK-RED",
+          "supportCount": 67,
+          "evidenceContribution": -0.188,
+          "direction": "BLACK"
+        },
+        "multiWindow": {
+          "favoredColor": "BLACK",
+          "divergence": -0.026,
+          "stability": 0.714,
+          "momentum": 0.084,
+          "persistence": 1,
+          "w5": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w10": {
+            "redShare": 0.4,
+            "blackShare": 0.6
+          },
+          "w20": {
+            "redShare": 0.316,
+            "blackShare": 0.684
+          },
+          "w30": {
+            "redShare": 0.393,
+            "blackShare": 0.607
+          },
+          "w50": {
+            "redShare": 0.426,
+            "blackShare": 0.574
+          },
+          "w100": {
+            "redShare": 0.5,
+            "blackShare": 0.5
+          },
+          "full": {
+            "redShare": 0.485,
+            "blackShare": 0.515
+          }
+        },
+        "transition": {
+          "lastColor": "RED",
+          "bias": -0.051,
+          "sample": 135,
+          "direction": "BLACK"
+        },
+        "streak": {
+          "streakColor": "RED",
+          "runLength": 1,
+          "altLength": 2,
+          "repeatTendency": 0.496,
+          "switchTendency": 0.504
+        },
+        "regimeEvidence": {
+          "detectedRegime": "BLACK_DOMINANT",
+          "confidence": 0.75,
+          "entropy": 0.954
+        },
+        "crossTable": {
+          "shrinkageFactor": 0.65,
+          "ruleConsistencyScore": 1,
+          "historicalStabilityFactor": 0.65
+        }
+      }
+    }
+  ]
+}

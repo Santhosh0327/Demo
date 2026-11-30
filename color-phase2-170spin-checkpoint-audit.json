@@ -1,0 +1,2100 @@
+{
+  "checkpointMetadata": {
+    "runId": "val_color_p2_1792261221945_wt4vhb",
+    "engineVersion": "2.0.0-candidate",
+    "configHash": "color_p2_candidate_frozen_2026_10_17",
+    "isConfigLocked": true,
+    "startingHistoryLength": 254,
+    "totalPersistedSpins": 430,
+    "previousCheckpointCutoff": 107,
+    "latestSettledSpin": 176,
+    "newExtensionSampleRequested": 63,
+    "newExtensionSampleActual": 69,
+    "pendingCycleTargetSpin": 177
+  },
+  "integrityVerdictExtension": {
+    "trustedRounds": 69,
+    "unverifiableRounds": 0,
+    "corruptedRounds": 0,
+    "futureLeakageDetected": false,
+    "zeroHandlingVerified": true
+  },
+  "windowsSummary": {
+    "windowA_previous_1_107": {
+      "phase1": {
+        "competitor": "phase1",
+        "totalOpportunities": 107,
+        "issued": 37,
+        "hits": 21,
+        "misses": 16,
+        "noSignal": 70,
+        "coverage": 34.58,
+        "accuracy": 56.76,
+        "overallHitRate": 19.63,
+        "diffVsRef": 8.11,
+        "diffVs50": 6.76,
+        "wilsonCi95": [
+          40.91,
+          71.33
+        ],
+        "pValRef": 0.3301,
+        "pVal50": 0.5114,
+        "redPred": 8,
+        "redHits": 4,
+        "redMisses": 4,
+        "redAcc": 50,
+        "blackPred": 29,
+        "blackHits": 17,
+        "blackMisses": 12,
+        "blackAcc": 58.62,
+        "redShareIssued": 21.62,
+        "blackShareIssued": 78.38,
+        "noSignalPct": 65.42
+      },
+      "baseline50": {
+        "competitor": "baseline50",
+        "totalOpportunities": 107,
+        "issued": 91,
+        "hits": 38,
+        "misses": 53,
+        "noSignal": 16,
+        "coverage": 85.05,
+        "accuracy": 41.76,
+        "overallHitRate": 35.51,
+        "diffVsRef": -6.89,
+        "diffVs50": -8.24,
+        "wilsonCi95": [
+          32.16,
+          52.02
+        ],
+        "pValRef": 0.2086,
+        "pVal50": 0.1418,
+        "redPred": 19,
+        "redHits": 5,
+        "redMisses": 14,
+        "redAcc": 26.32,
+        "blackPred": 72,
+        "blackHits": 33,
+        "blackMisses": 39,
+        "blackAcc": 45.83,
+        "redShareIssued": 20.88,
+        "blackShareIssued": 79.12,
+        "noSignalPct": 14.95
+      },
+      "phase2": {
+        "competitor": "phase2",
+        "totalOpportunities": 107,
+        "issued": 26,
+        "hits": 10,
+        "misses": 16,
+        "noSignal": 81,
+        "coverage": 24.3,
+        "accuracy": 38.46,
+        "overallHitRate": 9.35,
+        "diffVsRef": -10.19,
+        "diffVs50": -11.54,
+        "wilsonCi95": [
+          22.43,
+          57.47
+        ],
+        "pValRef": 0.3316,
+        "pVal50": 0.3269,
+        "redPred": 0,
+        "redHits": 0,
+        "redMisses": 0,
+        "redAcc": 0,
+        "blackPred": 26,
+        "blackHits": 10,
+        "blackMisses": 16,
+        "blackAcc": 38.46,
+        "redShareIssued": 0,
+        "blackShareIssued": 100,
+        "noSignalPct": 75.7
+      }
+    },
+    "windowB_newExtension_108_170": {
+      "phase1": {
+        "competitor": "phase1",
+        "totalOpportunities": 63,
+        "issued": 22,
+        "hits": 9,
+        "misses": 13,
+        "noSignal": 41,
+        "coverage": 34.92,
+        "accuracy": 40.91,
+        "overallHitRate": 14.29,
+        "diffVsRef": -7.74,
+        "diffVs50": -9.09,
+        "wilsonCi95": [
+          23.26,
+          61.27
+        ],
+        "pValRef": 0.5268,
+        "pVal50": 0.5235,
+        "redPred": 8,
+        "redHits": 3,
+        "redMisses": 5,
+        "redAcc": 37.5,
+        "blackPred": 14,
+        "blackHits": 6,
+        "blackMisses": 8,
+        "blackAcc": 42.86,
+        "redShareIssued": 36.36,
+        "blackShareIssued": 63.64,
+        "noSignalPct": 65.08
+      },
+      "baseline50": {
+        "competitor": "baseline50",
+        "totalOpportunities": 63,
+        "issued": 62,
+        "hits": 29,
+        "misses": 33,
+        "noSignal": 1,
+        "coverage": 98.41,
+        "accuracy": 46.77,
+        "overallHitRate": 46.03,
+        "diffVsRef": -1.87,
+        "diffVs50": -3.23,
+        "wilsonCi95": [
+          34.91,
+          59.02
+        ],
+        "pValRef": 0.8004,
+        "pVal50": 0.7035,
+        "redPred": 43,
+        "redHits": 21,
+        "redMisses": 22,
+        "redAcc": 48.84,
+        "blackPred": 19,
+        "blackHits": 8,
+        "blackMisses": 11,
+        "blackAcc": 42.11,
+        "redShareIssued": 69.35,
+        "blackShareIssued": 30.65,
+        "noSignalPct": 1.59
+      },
+      "phase2": {
+        "competitor": "phase2",
+        "totalOpportunities": 63,
+        "issued": 12,
+        "hits": 6,
+        "misses": 6,
+        "noSignal": 51,
+        "coverage": 19.05,
+        "accuracy": 50,
+        "overallHitRate": 9.52,
+        "diffVsRef": 1.35,
+        "diffVs50": 0,
+        "wilsonCi95": [
+          25.38,
+          74.62
+        ],
+        "pValRef": 1,
+        "pVal50": 1,
+        "redPred": 7,
+        "redHits": 3,
+        "redMisses": 4,
+        "redAcc": 42.86,
+        "blackPred": 5,
+        "blackHits": 3,
+        "blackMisses": 2,
+        "blackAcc": 60,
+        "redShareIssued": 58.33,
+        "blackShareIssued": 41.67,
+        "noSignalPct": 80.95
+      }
+    },
+    "windowB_newExtension_108_latest": {
+      "phase1": {
+        "competitor": "phase1",
+        "totalOpportunities": 69,
+        "issued": 27,
+        "hits": 12,
+        "misses": 15,
+        "noSignal": 42,
+        "coverage": 39.13,
+        "accuracy": 44.44,
+        "overallHitRate": 17.39,
+        "diffVsRef": -4.2,
+        "diffVs50": -5.56,
+        "wilsonCi95": [
+          27.59,
+          62.69
+        ],
+        "pValRef": 0.7039,
+        "pVal50": 0.7011,
+        "redPred": 8,
+        "redHits": 3,
+        "redMisses": 5,
+        "redAcc": 37.5,
+        "blackPred": 19,
+        "blackHits": 9,
+        "blackMisses": 10,
+        "blackAcc": 47.37,
+        "redShareIssued": 29.63,
+        "blackShareIssued": 70.37,
+        "noSignalPct": 60.87
+      },
+      "baseline50": {
+        "competitor": "baseline50",
+        "totalOpportunities": 69,
+        "issued": 68,
+        "hits": 32,
+        "misses": 36,
+        "noSignal": 1,
+        "coverage": 98.55,
+        "accuracy": 47.06,
+        "overallHitRate": 46.38,
+        "diffVsRef": -1.59,
+        "diffVs50": -2.94,
+        "wilsonCi95": [
+          35.67,
+          58.76
+        ],
+        "pValRef": 0.8095,
+        "pVal50": 0.7163,
+        "redPred": 44,
+        "redHits": 21,
+        "redMisses": 23,
+        "redAcc": 47.73,
+        "blackPred": 24,
+        "blackHits": 11,
+        "blackMisses": 13,
+        "blackAcc": 45.83,
+        "redShareIssued": 64.71,
+        "blackShareIssued": 35.29,
+        "noSignalPct": 1.45
+      },
+      "phase2": {
+        "competitor": "phase2",
+        "totalOpportunities": 69,
+        "issued": 17,
+        "hits": 9,
+        "misses": 8,
+        "noSignal": 52,
+        "coverage": 24.64,
+        "accuracy": 52.94,
+        "overallHitRate": 13.04,
+        "diffVsRef": 4.29,
+        "diffVs50": 2.94,
+        "wilsonCi95": [
+          30.96,
+          73.83
+        ],
+        "pValRef": 0.8106,
+        "pVal50": 1,
+        "redPred": 7,
+        "redHits": 3,
+        "redMisses": 4,
+        "redAcc": 42.86,
+        "blackPred": 10,
+        "blackHits": 6,
+        "blackMisses": 4,
+        "blackAcc": 60,
+        "redShareIssued": 41.18,
+        "blackShareIssued": 58.82,
+        "noSignalPct": 75.36
+      }
+    },
+    "windowC_cumulative_1_170": {
+      "phase1": {
+        "competitor": "phase1",
+        "totalOpportunities": 170,
+        "issued": 59,
+        "hits": 30,
+        "misses": 29,
+        "noSignal": 111,
+        "coverage": 34.71,
+        "accuracy": 50.85,
+        "overallHitRate": 17.65,
+        "diffVsRef": 2.2,
+        "diffVs50": 0.85,
+        "wilsonCi95": [
+          38.44,
+          63.16
+        ],
+        "pValRef": 0.795,
+        "pVal50": 1,
+        "redPred": 16,
+        "redHits": 7,
+        "redMisses": 9,
+        "redAcc": 43.75,
+        "blackPred": 43,
+        "blackHits": 23,
+        "blackMisses": 20,
+        "blackAcc": 53.49,
+        "redShareIssued": 27.12,
+        "blackShareIssued": 72.88,
+        "noSignalPct": 65.29
+      },
+      "baseline50": {
+        "competitor": "baseline50",
+        "totalOpportunities": 170,
+        "issued": 153,
+        "hits": 67,
+        "misses": 86,
+        "noSignal": 17,
+        "coverage": 90,
+        "accuracy": 43.79,
+        "overallHitRate": 39.41,
+        "diffVsRef": -4.86,
+        "diffVs50": -6.21,
+        "wilsonCi95": [
+          36.18,
+          51.71
+        ],
+        "pValRef": 0.2575,
+        "pVal50": 0.1454,
+        "redPred": 62,
+        "redHits": 26,
+        "redMisses": 36,
+        "redAcc": 41.94,
+        "blackPred": 91,
+        "blackHits": 41,
+        "blackMisses": 50,
+        "blackAcc": 45.05,
+        "redShareIssued": 40.52,
+        "blackShareIssued": 59.48,
+        "noSignalPct": 10
+      },
+      "phase2": {
+        "competitor": "phase2",
+        "totalOpportunities": 170,
+        "issued": 38,
+        "hits": 16,
+        "misses": 22,
+        "noSignal": 132,
+        "coverage": 22.35,
+        "accuracy": 42.11,
+        "overallHitRate": 9.41,
+        "diffVsRef": -6.54,
+        "diffVs50": -7.89,
+        "wilsonCi95": [
+          27.85,
+          57.81
+        ],
+        "pValRef": 0.5168,
+        "pVal50": 0.4177,
+        "redPred": 7,
+        "redHits": 3,
+        "redMisses": 4,
+        "redAcc": 42.86,
+        "blackPred": 31,
+        "blackHits": 13,
+        "blackMisses": 18,
+        "blackAcc": 41.94,
+        "redShareIssued": 18.42,
+        "blackShareIssued": 81.58,
+        "noSignalPct": 77.65
+      }
+    },
+    "windowC_cumulative_1_latest": {
+      "phase1": {
+        "competitor": "phase1",
+        "totalOpportunities": 176,
+        "issued": 64,
+        "hits": 33,
+        "misses": 31,
+        "noSignal": 112,
+        "coverage": 36.36,
+        "accuracy": 51.56,
+        "overallHitRate": 18.75,
+        "diffVsRef": 2.91,
+        "diffVs50": 1.56,
+        "wilsonCi95": [
+          39.58,
+          63.37
+        ],
+        "pValRef": 0.708,
+        "pVal50": 0.9007,
+        "redPred": 16,
+        "redHits": 7,
+        "redMisses": 9,
+        "redAcc": 43.75,
+        "blackPred": 48,
+        "blackHits": 26,
+        "blackMisses": 22,
+        "blackAcc": 54.17,
+        "redShareIssued": 25,
+        "blackShareIssued": 75,
+        "noSignalPct": 63.64
+      },
+      "baseline50": {
+        "competitor": "baseline50",
+        "totalOpportunities": 176,
+        "issued": 159,
+        "hits": 70,
+        "misses": 89,
+        "noSignal": 17,
+        "coverage": 90.34,
+        "accuracy": 44.03,
+        "overallHitRate": 39.77,
+        "diffVsRef": -4.62,
+        "diffVs50": -5.97,
+        "wilsonCi95": [
+          36.54,
+          51.79
+        ],
+        "pValRef": 0.2668,
+        "pVal50": 0.1532,
+        "redPred": 63,
+        "redHits": 26,
+        "redMisses": 37,
+        "redAcc": 41.27,
+        "blackPred": 96,
+        "blackHits": 44,
+        "blackMisses": 52,
+        "blackAcc": 45.83,
+        "redShareIssued": 39.62,
+        "blackShareIssued": 60.38,
+        "noSignalPct": 9.66
+      },
+      "phase2": {
+        "competitor": "phase2",
+        "totalOpportunities": 176,
+        "issued": 43,
+        "hits": 19,
+        "misses": 24,
+        "noSignal": 133,
+        "coverage": 24.43,
+        "accuracy": 44.19,
+        "overallHitRate": 10.8,
+        "diffVsRef": -4.46,
+        "diffVs50": -5.81,
+        "wilsonCi95": [
+          30.43,
+          58.89
+        ],
+        "pValRef": 0.6479,
+        "pVal50": 0.5424,
+        "redPred": 7,
+        "redHits": 3,
+        "redMisses": 4,
+        "redAcc": 42.86,
+        "blackPred": 36,
+        "blackHits": 16,
+        "blackMisses": 20,
+        "blackAcc": 44.44,
+        "redShareIssued": 16.28,
+        "blackShareIssued": 83.72,
+        "noSignalPct": 75.57
+      }
+    }
+  },
+  "inertiaMetrics": {
+    "windowA": {
+      "phase1": {
+        "switches": 14,
+        "repeats": 22,
+        "switchRate": 38.89,
+        "repeatRate": 61.11,
+        "maxRedStreak": 2,
+        "maxBlackStreak": 14
+      },
+      "baseline50": {
+        "switches": 4,
+        "repeats": 86,
+        "switchRate": 4.44,
+        "repeatRate": 95.56,
+        "maxRedStreak": 18,
+        "maxBlackStreak": 58
+      },
+      "phase2": {
+        "switches": 0,
+        "repeats": 25,
+        "switchRate": 0,
+        "repeatRate": 100,
+        "maxRedStreak": 0,
+        "maxBlackStreak": 26
+      }
+    },
+    "windowB_63": {
+      "phase1": {
+        "switches": 8,
+        "repeats": 13,
+        "switchRate": 38.1,
+        "repeatRate": 61.9,
+        "maxRedStreak": 4,
+        "maxBlackStreak": 7
+      },
+      "baseline50": {
+        "switches": 1,
+        "repeats": 60,
+        "switchRate": 1.64,
+        "repeatRate": 98.36,
+        "maxRedStreak": 43,
+        "maxBlackStreak": 19
+      },
+      "phase2": {
+        "switches": 1,
+        "repeats": 10,
+        "switchRate": 9.09,
+        "repeatRate": 90.91,
+        "maxRedStreak": 7,
+        "maxBlackStreak": 5
+      }
+    },
+    "windowB_latest": {
+      "phase1": {
+        "switches": 8,
+        "repeats": 18,
+        "switchRate": 30.77,
+        "repeatRate": 69.23,
+        "maxRedStreak": 4,
+        "maxBlackStreak": 12
+      },
+      "baseline50": {
+        "switches": 2,
+        "repeats": 65,
+        "switchRate": 2.99,
+        "repeatRate": 97.01,
+        "maxRedStreak": 44,
+        "maxBlackStreak": 19
+      },
+      "phase2": {
+        "switches": 2,
+        "repeats": 14,
+        "switchRate": 12.5,
+        "repeatRate": 87.5,
+        "maxRedStreak": 7,
+        "maxBlackStreak": 5
+      }
+    },
+    "windowC_latest": {
+      "phase1": {
+        "switches": 22,
+        "repeats": 41,
+        "switchRate": 34.92,
+        "repeatRate": 65.08,
+        "maxRedStreak": 4,
+        "maxBlackStreak": 14
+      },
+      "baseline50": {
+        "switches": 6,
+        "repeats": 152,
+        "switchRate": 3.8,
+        "repeatRate": 96.2,
+        "maxRedStreak": 44,
+        "maxBlackStreak": 58
+      },
+      "phase2": {
+        "switches": 2,
+        "repeats": 40,
+        "switchRate": 4.76,
+        "repeatRate": 95.24,
+        "maxRedStreak": 7,
+        "maxBlackStreak": 31
+      }
+    }
+  },
+  "signalCalibration": {
+    "windowA": {
+      "STRONG": {
+        "opportunities": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      },
+      "MEDIUM": {
+        "opportunities": 10,
+        "issued": 10,
+        "hits": 4,
+        "misses": 6,
+        "accuracy": 40,
+        "coverage": 9.35
+      },
+      "WEAK": {
+        "opportunities": 16,
+        "issued": 16,
+        "hits": 6,
+        "misses": 10,
+        "accuracy": 37.5,
+        "coverage": 14.95
+      },
+      "NO_SIGNAL": {
+        "opportunities": 81,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 75.7
+      }
+    },
+    "windowB_63": {
+      "STRONG": {
+        "opportunities": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      },
+      "MEDIUM": {
+        "opportunities": 3,
+        "issued": 3,
+        "hits": 1,
+        "misses": 2,
+        "accuracy": 33.33,
+        "coverage": 4.76
+      },
+      "WEAK": {
+        "opportunities": 9,
+        "issued": 9,
+        "hits": 5,
+        "misses": 4,
+        "accuracy": 55.56,
+        "coverage": 14.29
+      },
+      "NO_SIGNAL": {
+        "opportunities": 51,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 80.95
+      }
+    },
+    "windowB_latest": {
+      "STRONG": {
+        "opportunities": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      },
+      "MEDIUM": {
+        "opportunities": 5,
+        "issued": 5,
+        "hits": 1,
+        "misses": 4,
+        "accuracy": 20,
+        "coverage": 7.25
+      },
+      "WEAK": {
+        "opportunities": 12,
+        "issued": 12,
+        "hits": 8,
+        "misses": 4,
+        "accuracy": 66.67,
+        "coverage": 17.39
+      },
+      "NO_SIGNAL": {
+        "opportunities": 52,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 75.36
+      }
+    },
+    "windowC_latest": {
+      "STRONG": {
+        "opportunities": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      },
+      "MEDIUM": {
+        "opportunities": 15,
+        "issued": 15,
+        "hits": 5,
+        "misses": 10,
+        "accuracy": 33.33,
+        "coverage": 8.52
+      },
+      "WEAK": {
+        "opportunities": 28,
+        "issued": 28,
+        "hits": 14,
+        "misses": 14,
+        "accuracy": 50,
+        "coverage": 15.91
+      },
+      "NO_SIGNAL": {
+        "opportunities": 133,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 75.57
+      }
+    }
+  },
+  "scoreMarginCalibration": {
+    "windowA": [
+      {
+        "bucket": "0.0 - 3.9",
+        "count": 48,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 48,
+        "accuracy": null
+      },
+      {
+        "bucket": "4.0 - 7.9",
+        "count": 31,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 31,
+        "accuracy": null
+      },
+      {
+        "bucket": "8.0 - 11.9",
+        "count": 15,
+        "issued": 13,
+        "hits": 6,
+        "misses": 7,
+        "noSignal": 2,
+        "accuracy": 46.15
+      },
+      {
+        "bucket": "12.0 - 17.9",
+        "count": 13,
+        "issued": 13,
+        "hits": 4,
+        "misses": 9,
+        "noSignal": 0,
+        "accuracy": 30.77
+      },
+      {
+        "bucket": "18.0+",
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 0,
+        "accuracy": null
+      }
+    ],
+    "windowB_63": [
+      {
+        "bucket": "0.0 - 3.9",
+        "count": 35,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 35,
+        "accuracy": null
+      },
+      {
+        "bucket": "4.0 - 7.9",
+        "count": 16,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 16,
+        "accuracy": null
+      },
+      {
+        "bucket": "8.0 - 11.9",
+        "count": 8,
+        "issued": 8,
+        "hits": 5,
+        "misses": 3,
+        "noSignal": 0,
+        "accuracy": 62.5
+      },
+      {
+        "bucket": "12.0 - 17.9",
+        "count": 4,
+        "issued": 4,
+        "hits": 1,
+        "misses": 3,
+        "noSignal": 0,
+        "accuracy": 25
+      },
+      {
+        "bucket": "18.0+",
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 0,
+        "accuracy": null
+      }
+    ],
+    "windowB_latest": [
+      {
+        "bucket": "0.0 - 3.9",
+        "count": 36,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 36,
+        "accuracy": null
+      },
+      {
+        "bucket": "4.0 - 7.9",
+        "count": 16,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 16,
+        "accuracy": null
+      },
+      {
+        "bucket": "8.0 - 11.9",
+        "count": 11,
+        "issued": 11,
+        "hits": 8,
+        "misses": 3,
+        "noSignal": 0,
+        "accuracy": 72.73
+      },
+      {
+        "bucket": "12.0 - 17.9",
+        "count": 6,
+        "issued": 6,
+        "hits": 1,
+        "misses": 5,
+        "noSignal": 0,
+        "accuracy": 16.67
+      },
+      {
+        "bucket": "18.0+",
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 0,
+        "accuracy": null
+      }
+    ],
+    "windowC_latest": [
+      {
+        "bucket": "0.0 - 3.9",
+        "count": 84,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 84,
+        "accuracy": null
+      },
+      {
+        "bucket": "4.0 - 7.9",
+        "count": 47,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 47,
+        "accuracy": null
+      },
+      {
+        "bucket": "8.0 - 11.9",
+        "count": 26,
+        "issued": 24,
+        "hits": 14,
+        "misses": 10,
+        "noSignal": 2,
+        "accuracy": 58.33
+      },
+      {
+        "bucket": "12.0 - 17.9",
+        "count": 19,
+        "issued": 19,
+        "hits": 5,
+        "misses": 14,
+        "noSignal": 0,
+        "accuracy": 26.32
+      },
+      {
+        "bucket": "18.0+",
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 0,
+        "accuracy": null
+      }
+    ]
+  },
+  "familyAgreement": {
+    "windowA": {
+      "0": {
+        "count": 20,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "1": {
+        "count": 11,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "2": {
+        "count": 46,
+        "issued": 8,
+        "hits": 1,
+        "misses": 7
+      },
+      "3": {
+        "count": 20,
+        "issued": 13,
+        "hits": 7,
+        "misses": 6
+      },
+      "4": {
+        "count": 10,
+        "issued": 5,
+        "hits": 2,
+        "misses": 3
+      },
+      "5": {
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      }
+    },
+    "windowB_63": {
+      "0": {
+        "count": 10,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "1": {
+        "count": 8,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "2": {
+        "count": 35,
+        "issued": 5,
+        "hits": 3,
+        "misses": 2
+      },
+      "3": {
+        "count": 8,
+        "issued": 5,
+        "hits": 3,
+        "misses": 2
+      },
+      "4": {
+        "count": 2,
+        "issued": 2,
+        "hits": 0,
+        "misses": 2
+      },
+      "5": {
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      }
+    },
+    "windowB_latest": {
+      "0": {
+        "count": 11,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "1": {
+        "count": 8,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "2": {
+        "count": 35,
+        "issued": 5,
+        "hits": 3,
+        "misses": 2
+      },
+      "3": {
+        "count": 11,
+        "issued": 8,
+        "hits": 5,
+        "misses": 3
+      },
+      "4": {
+        "count": 4,
+        "issued": 4,
+        "hits": 1,
+        "misses": 3
+      },
+      "5": {
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      }
+    },
+    "windowC_latest": {
+      "0": {
+        "count": 31,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "1": {
+        "count": 19,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "2": {
+        "count": 81,
+        "issued": 13,
+        "hits": 4,
+        "misses": 9
+      },
+      "3": {
+        "count": 31,
+        "issued": 21,
+        "hits": 12,
+        "misses": 9
+      },
+      "4": {
+        "count": 14,
+        "issued": 9,
+        "hits": 3,
+        "misses": 6
+      },
+      "5": {
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0
+      }
+    }
+  },
+  "windowDivergence": {
+    "windowA": {
+      "windows": {
+        "w5": {
+          "redLeans": 41,
+          "blackLeans": 66,
+          "neutral": 0,
+          "hits": 56,
+          "misses": 51
+        },
+        "w10": {
+          "redLeans": 34,
+          "blackLeans": 49,
+          "neutral": 24,
+          "hits": 43,
+          "misses": 40
+        },
+        "w20": {
+          "redLeans": 39,
+          "blackLeans": 59,
+          "neutral": 9,
+          "hits": 49,
+          "misses": 49
+        },
+        "w30": {
+          "redLeans": 28,
+          "blackLeans": 77,
+          "neutral": 2,
+          "hits": 54,
+          "misses": 51
+        },
+        "w50": {
+          "redLeans": 19,
+          "blackLeans": 72,
+          "neutral": 16,
+          "hits": 38,
+          "misses": 53
+        },
+        "w100": {
+          "redLeans": 0,
+          "blackLeans": 106,
+          "neutral": 1,
+          "hits": 56,
+          "misses": 50
+        },
+        "full": {
+          "redLeans": 0,
+          "blackLeans": 107,
+          "neutral": 0,
+          "hits": 57,
+          "misses": 50
+        }
+      },
+      "div10_50": {
+        "count": 30,
+        "shortWon": 20,
+        "longWon": 10,
+        "zeroCount": 0
+      },
+      "div20_100": {
+        "count": 38,
+        "shortWon": 17,
+        "longWon": 21,
+        "zeroCount": 0
+      }
+    },
+    "windowB_63": {
+      "windows": {
+        "w5": {
+          "redLeans": 35,
+          "blackLeans": 26,
+          "neutral": 2,
+          "hits": 31,
+          "misses": 30
+        },
+        "w10": {
+          "redLeans": 32,
+          "blackLeans": 23,
+          "neutral": 8,
+          "hits": 27,
+          "misses": 28
+        },
+        "w20": {
+          "redLeans": 31,
+          "blackLeans": 20,
+          "neutral": 12,
+          "hits": 22,
+          "misses": 29
+        },
+        "w30": {
+          "redLeans": 44,
+          "blackLeans": 8,
+          "neutral": 11,
+          "hits": 24,
+          "misses": 28
+        },
+        "w50": {
+          "redLeans": 43,
+          "blackLeans": 19,
+          "neutral": 1,
+          "hits": 29,
+          "misses": 33
+        },
+        "w100": {
+          "redLeans": 40,
+          "blackLeans": 16,
+          "neutral": 7,
+          "hits": 28,
+          "misses": 28
+        },
+        "full": {
+          "redLeans": 0,
+          "blackLeans": 63,
+          "neutral": 0,
+          "hits": 29,
+          "misses": 34
+        }
+      },
+      "div10_50": {
+        "count": 23,
+        "shortWon": 12,
+        "longWon": 10,
+        "zeroCount": 1
+      },
+      "div20_100": {
+        "count": 1,
+        "shortWon": 0,
+        "longWon": 1,
+        "zeroCount": 0
+      }
+    },
+    "windowB_latest": {
+      "windows": {
+        "w5": {
+          "redLeans": 35,
+          "blackLeans": 32,
+          "neutral": 2,
+          "hits": 35,
+          "misses": 32
+        },
+        "w10": {
+          "redLeans": 32,
+          "blackLeans": 29,
+          "neutral": 8,
+          "hits": 31,
+          "misses": 30
+        },
+        "w20": {
+          "redLeans": 31,
+          "blackLeans": 26,
+          "neutral": 12,
+          "hits": 26,
+          "misses": 31
+        },
+        "w30": {
+          "redLeans": 44,
+          "blackLeans": 14,
+          "neutral": 11,
+          "hits": 28,
+          "misses": 30
+        },
+        "w50": {
+          "redLeans": 44,
+          "blackLeans": 24,
+          "neutral": 1,
+          "hits": 32,
+          "misses": 36
+        },
+        "w100": {
+          "redLeans": 40,
+          "blackLeans": 22,
+          "neutral": 7,
+          "hits": 32,
+          "misses": 30
+        },
+        "full": {
+          "redLeans": 0,
+          "blackLeans": 69,
+          "neutral": 0,
+          "hits": 33,
+          "misses": 36
+        }
+      },
+      "div10_50": {
+        "count": 24,
+        "shortWon": 13,
+        "longWon": 10,
+        "zeroCount": 1
+      },
+      "div20_100": {
+        "count": 1,
+        "shortWon": 0,
+        "longWon": 1,
+        "zeroCount": 0
+      }
+    },
+    "windowC_latest": {
+      "windows": {
+        "w5": {
+          "redLeans": 76,
+          "blackLeans": 98,
+          "neutral": 2,
+          "hits": 91,
+          "misses": 83
+        },
+        "w10": {
+          "redLeans": 66,
+          "blackLeans": 78,
+          "neutral": 32,
+          "hits": 74,
+          "misses": 70
+        },
+        "w20": {
+          "redLeans": 70,
+          "blackLeans": 85,
+          "neutral": 21,
+          "hits": 75,
+          "misses": 80
+        },
+        "w30": {
+          "redLeans": 72,
+          "blackLeans": 91,
+          "neutral": 13,
+          "hits": 82,
+          "misses": 81
+        },
+        "w50": {
+          "redLeans": 63,
+          "blackLeans": 96,
+          "neutral": 17,
+          "hits": 70,
+          "misses": 89
+        },
+        "w100": {
+          "redLeans": 40,
+          "blackLeans": 128,
+          "neutral": 8,
+          "hits": 88,
+          "misses": 80
+        },
+        "full": {
+          "redLeans": 0,
+          "blackLeans": 176,
+          "neutral": 0,
+          "hits": 90,
+          "misses": 86
+        }
+      },
+      "div10_50": {
+        "count": 54,
+        "shortWon": 33,
+        "longWon": 20,
+        "zeroCount": 1
+      },
+      "div20_100": {
+        "count": 39,
+        "shortWon": 17,
+        "longWon": 22,
+        "zeroCount": 0
+      }
+    }
+  },
+  "dynamics": {
+    "windowB_63": {
+      "motifs": {
+        "BLACK-BLACK": 16,
+        "BLACK-RED": 13,
+        "RED-RED": 20,
+        "RED-BLACK": 12
+      },
+      "trans": {
+        "R->R": 20,
+        "R->B": 13,
+        "B->R": 13,
+        "B->B": 15,
+        "R->0": 0,
+        "B->0": 1,
+        "0->R": 0,
+        "0->B": 1,
+        "0->0": 0
+      },
+      "streaks": {
+        "1": {
+          "occurrences": 27,
+          "continued": 13,
+          "reversed": 14,
+          "p2Issued": 1,
+          "p2Hits": 0,
+          "p2Miss": 1
+        },
+        "2": {
+          "occurrences": 13,
+          "continued": 8,
+          "reversed": 5,
+          "p2Issued": 2,
+          "p2Hits": 2,
+          "p2Miss": 0
+        },
+        "3": {
+          "occurrences": 8,
+          "continued": 3,
+          "reversed": 5,
+          "p2Issued": 3,
+          "p2Hits": 0,
+          "p2Miss": 3
+        },
+        "4": {
+          "occurrences": 4,
+          "continued": 4,
+          "reversed": 0,
+          "p2Issued": 1,
+          "p2Hits": 1,
+          "p2Miss": 0
+        },
+        "5+": {
+          "occurrences": 11,
+          "continued": 7,
+          "reversed": 4,
+          "p2Issued": 5,
+          "p2Hits": 3,
+          "p2Miss": 2
+        }
+      },
+      "regimes": {
+        "STREAKING": {
+          "opportunities": 9,
+          "p1Issued": 3,
+          "p1Hits": 1,
+          "p1Miss": 2,
+          "b50Issued": 9,
+          "b50Hits": 3,
+          "b50Miss": 6,
+          "p2Issued": 2,
+          "p2Hits": 1,
+          "p2Miss": 1,
+          "p2NoSig": 7
+        },
+        "TRANSITIONING": {
+          "opportunities": 17,
+          "p1Issued": 8,
+          "p1Hits": 2,
+          "p1Miss": 6,
+          "b50Issued": 17,
+          "b50Hits": 8,
+          "b50Miss": 9,
+          "p2Issued": 5,
+          "p2Hits": 3,
+          "p2Miss": 2,
+          "p2NoSig": 12
+        },
+        "HIGH_ENTROPY": {
+          "opportunities": 10,
+          "p1Issued": 4,
+          "p1Hits": 1,
+          "p1Miss": 3,
+          "b50Issued": 10,
+          "b50Hits": 5,
+          "b50Miss": 5,
+          "p2Issued": 0,
+          "p2Hits": 0,
+          "p2Miss": 0,
+          "p2NoSig": 10
+        },
+        "REPEAT_HEAVY": {
+          "opportunities": 1,
+          "p1Issued": 0,
+          "p1Hits": 0,
+          "p1Miss": 0,
+          "b50Issued": 1,
+          "b50Hits": 0,
+          "b50Miss": 1,
+          "p2Issued": 0,
+          "p2Hits": 0,
+          "p2Miss": 0,
+          "p2NoSig": 1
+        },
+        "ALTERNATING": {
+          "opportunities": 3,
+          "p1Issued": 3,
+          "p1Hits": 1,
+          "p1Miss": 2,
+          "b50Issued": 2,
+          "b50Hits": 0,
+          "b50Miss": 2,
+          "p2Issued": 0,
+          "p2Hits": 0,
+          "p2Miss": 0,
+          "p2NoSig": 3
+        },
+        "BALANCED": {
+          "opportunities": 15,
+          "p1Issued": 2,
+          "p1Hits": 2,
+          "p1Miss": 0,
+          "b50Issued": 15,
+          "b50Hits": 10,
+          "b50Miss": 5,
+          "p2Issued": 3,
+          "p2Hits": 1,
+          "p2Miss": 2,
+          "p2NoSig": 12
+        },
+        "RED_DOMINANT": {
+          "opportunities": 8,
+          "p1Issued": 2,
+          "p1Hits": 2,
+          "p1Miss": 0,
+          "b50Issued": 8,
+          "b50Hits": 3,
+          "b50Miss": 5,
+          "p2Issued": 2,
+          "p2Hits": 1,
+          "p2Miss": 1,
+          "p2NoSig": 6
+        }
+      }
+    },
+    "windowB_latest": {
+      "motifs": {
+        "BLACK-BLACK": 20,
+        "BLACK-RED": 14,
+        "RED-RED": 20,
+        "RED-BLACK": 13
+      },
+      "trans": {
+        "R->R": 21,
+        "R->B": 13,
+        "B->R": 14,
+        "B->B": 19,
+        "R->0": 0,
+        "B->0": 1,
+        "0->R": 0,
+        "0->B": 1,
+        "0->0": 0
+      },
+      "streaks": {
+        "1": {
+          "occurrences": 29,
+          "continued": 15,
+          "reversed": 14,
+          "p2Issued": 2,
+          "p2Hits": 0,
+          "p2Miss": 2
+        },
+        "2": {
+          "occurrences": 14,
+          "continued": 9,
+          "reversed": 5,
+          "p2Issued": 3,
+          "p2Hits": 3,
+          "p2Miss": 0
+        },
+        "3": {
+          "occurrences": 9,
+          "continued": 4,
+          "reversed": 5,
+          "p2Issued": 4,
+          "p2Hits": 1,
+          "p2Miss": 3
+        },
+        "4": {
+          "occurrences": 5,
+          "continued": 5,
+          "reversed": 0,
+          "p2Issued": 2,
+          "p2Hits": 2,
+          "p2Miss": 0
+        },
+        "5+": {
+          "occurrences": 12,
+          "continued": 7,
+          "reversed": 5,
+          "p2Issued": 6,
+          "p2Hits": 3,
+          "p2Miss": 3
+        }
+      },
+      "regimes": {
+        "STREAKING": {
+          "opportunities": 11,
+          "p1Issued": 5,
+          "p1Hits": 2,
+          "p1Miss": 3,
+          "b50Issued": 11,
+          "b50Hits": 4,
+          "b50Miss": 7,
+          "p2Issued": 4,
+          "p2Hits": 2,
+          "p2Miss": 2,
+          "p2NoSig": 7
+        },
+        "TRANSITIONING": {
+          "opportunities": 17,
+          "p1Issued": 8,
+          "p1Hits": 2,
+          "p1Miss": 6,
+          "b50Issued": 17,
+          "b50Hits": 8,
+          "b50Miss": 9,
+          "p2Issued": 5,
+          "p2Hits": 3,
+          "p2Miss": 2,
+          "p2NoSig": 12
+        },
+        "HIGH_ENTROPY": {
+          "opportunities": 10,
+          "p1Issued": 4,
+          "p1Hits": 1,
+          "p1Miss": 3,
+          "b50Issued": 10,
+          "b50Hits": 5,
+          "b50Miss": 5,
+          "p2Issued": 0,
+          "p2Hits": 0,
+          "p2Miss": 0,
+          "p2NoSig": 10
+        },
+        "REPEAT_HEAVY": {
+          "opportunities": 1,
+          "p1Issued": 0,
+          "p1Hits": 0,
+          "p1Miss": 0,
+          "b50Issued": 1,
+          "b50Hits": 0,
+          "b50Miss": 1,
+          "p2Issued": 0,
+          "p2Hits": 0,
+          "p2Miss": 0,
+          "p2NoSig": 1
+        },
+        "ALTERNATING": {
+          "opportunities": 4,
+          "p1Issued": 3,
+          "p1Hits": 1,
+          "p1Miss": 2,
+          "b50Issued": 3,
+          "b50Hits": 0,
+          "b50Miss": 3,
+          "p2Issued": 0,
+          "p2Hits": 0,
+          "p2Miss": 0,
+          "p2NoSig": 4
+        },
+        "BALANCED": {
+          "opportunities": 15,
+          "p1Issued": 2,
+          "p1Hits": 2,
+          "p1Miss": 0,
+          "b50Issued": 15,
+          "b50Hits": 10,
+          "b50Miss": 5,
+          "p2Issued": 3,
+          "p2Hits": 1,
+          "p2Miss": 2,
+          "p2NoSig": 12
+        },
+        "RED_DOMINANT": {
+          "opportunities": 8,
+          "p1Issued": 2,
+          "p1Hits": 2,
+          "p1Miss": 0,
+          "b50Issued": 8,
+          "b50Hits": 3,
+          "b50Miss": 5,
+          "p2Issued": 2,
+          "p2Hits": 1,
+          "p2Miss": 1,
+          "p2NoSig": 6
+        },
+        "BLACK_DOMINANT": {
+          "opportunities": 3,
+          "p1Issued": 3,
+          "p1Hits": 2,
+          "p1Miss": 1,
+          "b50Issued": 3,
+          "b50Hits": 2,
+          "b50Miss": 1,
+          "p2Issued": 3,
+          "p2Hits": 2,
+          "p2Miss": 1,
+          "p2NoSig": 0
+        }
+      }
+    }
+  },
+  "colorDistribution": {
+    "windowA": {
+      "red": 50,
+      "black": 57,
+      "zero": 0,
+      "total": 107
+    },
+    "windowB_63": {
+      "red": 33,
+      "black": 29,
+      "zero": 1,
+      "total": 63
+    },
+    "windowB_latest": {
+      "red": 35,
+      "black": 33,
+      "zero": 1,
+      "total": 69
+    },
+    "windowC_170": {
+      "red": 83,
+      "black": 86,
+      "zero": 1,
+      "total": 170
+    },
+    "windowC_latest": {
+      "red": 85,
+      "black": 90,
+      "zero": 1,
+      "total": 176
+    }
+  },
+  "hitMissStreaks": {
+    "windowB_latest": {
+      "phase1": {
+        "maxHit": 5,
+        "maxMiss": 8,
+        "currentStreak": "2 MISS"
+      },
+      "baseline50": {
+        "maxHit": 5,
+        "maxMiss": 7,
+        "currentStreak": "2 MISS"
+      },
+      "phase2": {
+        "maxHit": 3,
+        "maxMiss": 3,
+        "currentStreak": "2 MISS"
+      }
+    },
+    "windowC_latest": {
+      "phase1": {
+        "maxHit": 5,
+        "maxMiss": 8,
+        "currentStreak": "2 MISS"
+      },
+      "baseline50": {
+        "maxHit": 7,
+        "maxMiss": 9,
+        "currentStreak": "2 MISS"
+      },
+      "phase2": {
+        "maxHit": 4,
+        "maxMiss": 6,
+        "currentStreak": "2 MISS"
+      }
+    }
+  },
+  "headToHead": {
+    "windowB_63": {
+      "p2_vs_p1": {
+        "bothIssued": 6,
+        "bothHit": 3,
+        "onlyAHit": 0,
+        "onlyBHit": 0,
+        "bothMiss": 3,
+        "samePred": 6,
+        "oppPred": 0,
+        "samePredPct": 100
+      },
+      "p2_vs_b50": {
+        "bothIssued": 12,
+        "bothHit": 6,
+        "onlyAHit": 0,
+        "onlyBHit": 0,
+        "bothMiss": 6,
+        "samePred": 12,
+        "oppPred": 0,
+        "samePredPct": 100
+      },
+      "p1_vs_b50": {
+        "bothIssued": 21,
+        "bothHit": 4,
+        "onlyAHit": 5,
+        "onlyBHit": 5,
+        "bothMiss": 7,
+        "samePred": 11,
+        "oppPred": 10,
+        "samePredPct": 52.38
+      }
+    },
+    "windowB_latest": {
+      "p2_vs_p1": {
+        "bothIssued": 11,
+        "bothHit": 6,
+        "onlyAHit": 0,
+        "onlyBHit": 0,
+        "bothMiss": 5,
+        "samePred": 11,
+        "oppPred": 0,
+        "samePredPct": 100
+      },
+      "p2_vs_b50": {
+        "bothIssued": 17,
+        "bothHit": 9,
+        "onlyAHit": 0,
+        "onlyBHit": 0,
+        "bothMiss": 8,
+        "samePred": 17,
+        "oppPred": 0,
+        "samePredPct": 100
+      },
+      "p1_vs_b50": {
+        "bothIssued": 26,
+        "bothHit": 7,
+        "onlyAHit": 5,
+        "onlyBHit": 5,
+        "bothMiss": 9,
+        "samePred": 16,
+        "oppPred": 10,
+        "samePredPct": 61.54
+      }
+    }
+  },
+  "flatBetSimulation": {
+    "windowB_63": {
+      "phase1": {
+        "bets": 22,
+        "wins": 9,
+        "losses": 13,
+        "endingBankroll": 3600,
+        "netPL": -400,
+        "peakBankroll": 4100,
+        "troughBankroll": 3300,
+        "maxDrawdown": 800,
+        "maxLosingStreak": 8
+      },
+      "baseline50": {
+        "bets": 62,
+        "wins": 29,
+        "losses": 33,
+        "endingBankroll": 3600,
+        "netPL": -400,
+        "peakBankroll": 4400,
+        "troughBankroll": 3500,
+        "maxDrawdown": 900,
+        "maxLosingStreak": 7
+      },
+      "phase2": {
+        "bets": 12,
+        "wins": 6,
+        "losses": 6,
+        "endingBankroll": 4000,
+        "netPL": 0,
+        "peakBankroll": 4300,
+        "troughBankroll": 4000,
+        "maxDrawdown": 300,
+        "maxLosingStreak": 3
+      }
+    },
+    "windowB_latest": {
+      "phase1": {
+        "bets": 27,
+        "wins": 12,
+        "losses": 15,
+        "endingBankroll": 3700,
+        "netPL": -300,
+        "peakBankroll": 4100,
+        "troughBankroll": 3300,
+        "maxDrawdown": 800,
+        "maxLosingStreak": 8
+      },
+      "baseline50": {
+        "bets": 68,
+        "wins": 32,
+        "losses": 36,
+        "endingBankroll": 3600,
+        "netPL": -400,
+        "peakBankroll": 4400,
+        "troughBankroll": 3500,
+        "maxDrawdown": 900,
+        "maxLosingStreak": 7
+      },
+      "phase2": {
+        "bets": 17,
+        "wins": 9,
+        "losses": 8,
+        "endingBankroll": 4100,
+        "netPL": 100,
+        "peakBankroll": 4300,
+        "troughBankroll": 4000,
+        "maxDrawdown": 300,
+        "maxLosingStreak": 3
+      }
+    },
+    "windowC_latest": {
+      "phase1": {
+        "bets": 64,
+        "wins": 33,
+        "losses": 31,
+        "endingBankroll": 4200,
+        "netPL": 200,
+        "peakBankroll": 4700,
+        "troughBankroll": 3800,
+        "maxDrawdown": 900,
+        "maxLosingStreak": 8
+      },
+      "baseline50": {
+        "bets": 159,
+        "wins": 70,
+        "losses": 89,
+        "endingBankroll": 2100,
+        "netPL": -1900,
+        "peakBankroll": 4700,
+        "troughBankroll": 2000,
+        "maxDrawdown": 2700,
+        "maxLosingStreak": 9
+      },
+      "phase2": {
+        "bets": 43,
+        "wins": 19,
+        "losses": 24,
+        "endingBankroll": 3500,
+        "netPL": -500,
+        "peakBankroll": 4200,
+        "troughBankroll": 3400,
+        "maxDrawdown": 800,
+        "maxLosingStreak": 6
+      }
+    }
+  },
+  "chronologicalBlocks": [
+    {
+      "block": "Spins 1-25",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 7,
+        "hits": 6,
+        "misses": 1,
+        "accuracy": 85.71,
+        "coverage": 28
+      },
+      "baseline50": {
+        "issued": 22,
+        "hits": 13,
+        "misses": 9,
+        "accuracy": 59.09,
+        "coverage": 88
+      },
+      "phase2": {
+        "issued": 7,
+        "hits": 3,
+        "misses": 4,
+        "accuracy": 42.86,
+        "coverage": 28
+      }
+    },
+    {
+      "block": "Spins 26-50",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 7,
+        "hits": 2,
+        "misses": 5,
+        "accuracy": 28.57,
+        "coverage": 28
+      },
+      "baseline50": {
+        "issued": 25,
+        "hits": 11,
+        "misses": 14,
+        "accuracy": 44,
+        "coverage": 100
+      },
+      "phase2": {
+        "issued": 10,
+        "hits": 5,
+        "misses": 5,
+        "accuracy": 50,
+        "coverage": 40
+      }
+    },
+    {
+      "block": "Spins 51-75",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 13,
+        "hits": 7,
+        "misses": 6,
+        "accuracy": 53.85,
+        "coverage": 52
+      },
+      "baseline50": {
+        "issued": 20,
+        "hits": 7,
+        "misses": 13,
+        "accuracy": 35,
+        "coverage": 80
+      },
+      "phase2": {
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      }
+    },
+    {
+      "block": "Spins 76-100",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 8,
+        "hits": 5,
+        "misses": 3,
+        "accuracy": 62.5,
+        "coverage": 32
+      },
+      "baseline50": {
+        "issued": 19,
+        "hits": 4,
+        "misses": 15,
+        "accuracy": 21.05,
+        "coverage": 76
+      },
+      "phase2": {
+        "issued": 9,
+        "hits": 2,
+        "misses": 7,
+        "accuracy": 22.22,
+        "coverage": 36
+      }
+    },
+    {
+      "block": "Spins 101-125",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 9,
+        "hits": 2,
+        "misses": 7,
+        "accuracy": 22.22,
+        "coverage": 36
+      },
+      "baseline50": {
+        "issued": 23,
+        "hits": 11,
+        "misses": 12,
+        "accuracy": 47.83,
+        "coverage": 92
+      },
+      "phase2": {
+        "issued": 5,
+        "hits": 3,
+        "misses": 2,
+        "accuracy": 60,
+        "coverage": 20
+      }
+    },
+    {
+      "block": "Spins 126-150",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 7,
+        "hits": 4,
+        "misses": 3,
+        "accuracy": 57.14,
+        "coverage": 28
+      },
+      "baseline50": {
+        "issued": 24,
+        "hits": 15,
+        "misses": 9,
+        "accuracy": 62.5,
+        "coverage": 96
+      },
+      "phase2": {
+        "issued": 6,
+        "hits": 3,
+        "misses": 3,
+        "accuracy": 50,
+        "coverage": 24
+      }
+    },
+    {
+      "block": "Spins 151-170",
+      "totalSpins": 20,
+      "phase1": {
+        "issued": 8,
+        "hits": 4,
+        "misses": 4,
+        "accuracy": 50,
+        "coverage": 40
+      },
+      "baseline50": {
+        "issued": 20,
+        "hits": 6,
+        "misses": 14,
+        "accuracy": 30,
+        "coverage": 100
+      },
+      "phase2": {
+        "issued": 1,
+        "hits": 0,
+        "misses": 1,
+        "accuracy": 0,
+        "coverage": 5
+      }
+    },
+    {
+      "block": "Spins 151-176 (Full)",
+      "totalSpins": 26,
+      "phase1": {
+        "issued": 13,
+        "hits": 7,
+        "misses": 6,
+        "accuracy": 53.85,
+        "coverage": 50
+      },
+      "baseline50": {
+        "issued": 26,
+        "hits": 9,
+        "misses": 17,
+        "accuracy": 34.62,
+        "coverage": 100
+      },
+      "phase2": {
+        "issued": 6,
+        "hits": 3,
+        "misses": 3,
+        "accuracy": 50,
+        "coverage": 23.08
+      }
+    }
+  ]
+}

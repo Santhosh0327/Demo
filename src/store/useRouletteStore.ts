@@ -40,6 +40,81 @@ import {
   settleCanonicalPredictionCycle,
   convertCycleToEvaluationRecord,
 } from '../utils/canonicalEngine';
+import {
+  BlindValidationRun,
+  createNewBlindValidationRun,
+  freezePreSpinValidationSnapshot,
+  settleBlindValidationSpin,
+  loadBlindValidationRun,
+  saveBlindValidationRun,
+  exportValidationRunAsJson,
+  exportValidationRunAsCsv,
+} from '../engine/v2/blindValidation';
+import {
+  Phase2BlindValidationRun,
+  createNewPhase2ValidationRun,
+  freezePhase2PreSpinSnapshot,
+  settlePhase2ValidationSpin,
+  loadPhase2ValidationRun,
+  savePhase2ValidationRun,
+  exportPhase2ValidationAsJson,
+  exportPhase2ValidationAsCsv,
+  exportTwoDozenValidationAsCsv,
+} from '../engine/v2phase2/phase2BlindValidation';
+import {
+  TwoDozenPhase3ValidationRun,
+  createNewTwoDozenPhase3ValidationRun,
+  freezeTwoDozenPhase3PreSpinSnapshot,
+  settleTwoDozenPhase3Spin,
+  loadTwoDozenPhase3ValidationRun,
+  saveTwoDozenPhase3ValidationRun,
+  exportTwoDozenPhase3ValidationAsJson,
+  exportTwoDozenPhase3ValidationAsCsv,
+  exportTwoDozenPhase3SummaryMarkdown,
+} from '../engine/twoDozenPhase3';
+import {
+  ColorValidationRun,
+  createNewColorValidationRun,
+  freezeColorPreSpinSnapshot,
+  settleColorSpin,
+  loadColorValidationRun,
+  saveColorValidationRun,
+  exportColorValidationAsJson,
+  exportColorValidationAsCsv,
+  exportColorSummaryMarkdown,
+  undoColorValidationSettlement,
+} from '../engine/colorPrediction';
+import {
+  ColorP2IntegrityReport,
+  ColorP2ValidationRun,
+  archiveColorP2RunAsDiagnostic,
+  createNewColorPhase2ValidationRun,
+  freezeColorPhase2PreSpinCycle,
+  settleColorPhase2Spin,
+  undoColorPhase2Settlement,
+  loadColorPhase2ValidationRun,
+  saveColorPhase2ValidationRun,
+  loadColorPhase2DiagnosticRun,
+  saveColorPhase2DiagnosticRun,
+  verifyColorPhase2Integrity,
+  exportColorPhase2ValidationAsJson,
+  exportColorPhase2ValidationAsCsv,
+  exportColorPhase2SummaryMarkdown,
+} from '../engine/colorPhase2';
+import {
+  ColorP3IntegrityReport,
+  ColorP3ValidationRun,
+  createNewColorPhase3ValidationRun,
+  freezeColorPhase3PreSpinCycle,
+  settleColorPhase3Spin,
+  undoColorPhase3Settlement,
+  loadColorPhase3ValidationRun,
+  saveColorPhase3ValidationRun,
+  verifyColorPhase3Integrity,
+  exportColorPhase3ValidationAsJson,
+  exportColorPhase3ValidationAsCsv,
+  exportColorPhase3SummaryMarkdown,
+} from '../engine/colorPhase3';
 
 interface RouletteStore {
   sessions: RouletteSession[];
@@ -71,6 +146,45 @@ interface RouletteStore {
   currentCanonicalCycle: CanonicalPredictionCycle | null;
   activeValidationRun: ValidationRun | null;
   researchReplayCycles: CanonicalPredictionCycle[];
+
+  // Blind Validation System V1 vs V2
+  blindValidationRun: BlindValidationRun | null;
+  startBlindValidationRun: () => void;
+  stopBlindValidationRun: () => void;
+  exportBlindValidationRun: (format: 'json' | 'csv') => void;
+
+  // Phase 2 + Two-Dozen Blind Validation System
+  phase2ValidationRun: Phase2BlindValidationRun | null;
+  startPhase2ValidationRun: () => void;
+  stopPhase2ValidationRun: () => void;
+  exportPhase2Validation: (format: 'json' | 'csv' | 'twodozen_csv') => void;
+
+  // Two-Dozen Phase 3 Blind Validation System
+  twoDozenPhase3Run: TwoDozenPhase3ValidationRun | null;
+  startTwoDozenPhase3Run: () => void;
+  stopTwoDozenPhase3Run: () => void;
+  exportTwoDozenPhase3Validation: (format: 'json' | 'csv' | 'summary_md') => void;
+
+  // Color Prediction Phase 1 Blind Validation System
+  colorValidationRun: ColorValidationRun | null;
+  startColorValidationRun: () => void;
+  stopColorValidationRun: () => void;
+  exportColorValidation: (format: 'json' | 'csv' | 'summary_md') => void;
+
+  // Color Phase-2 Blind Validation System
+  colorP2ValidationRun: ColorP2ValidationRun | null;
+  diagnosticColorP2Run: ColorP2ValidationRun | null;
+  startColorP2ValidationRun: () => void;
+  stopColorP2ValidationRun: () => void;
+  exportColorP2Validation: (format: 'json' | 'csv' | 'summary_md') => void;
+  verifyColorP2Integrity: () => ColorP2IntegrityReport | null;
+
+  // Color Phase-3 Research Engine & Blind Validation System
+  colorP3ValidationRun: ColorP3ValidationRun | null;
+  startColorP3ValidationRun: () => void;
+  stopColorP3ValidationRun: () => void;
+  exportColorP3Validation: (format: 'json' | 'csv' | 'summary_md') => void;
+  verifyColorP3Integrity: () => ColorP3IntegrityReport | null;
 
   // Spin Processing Lock & Sequential Transaction Queue
   isProcessingSpin: boolean;
@@ -134,6 +248,13 @@ const DEFAULT_STATS: ConsolidatedPerformanceStats = {
   latestEvaluatedVersion: null,
   latestEvaluatedSetSize: 0,
   latestEvaluatedFilter: null,
+  missSetPerformance: {
+    totalHits: 0,
+    totalAvoided: 0,
+    totalEvaluatedSpins: 0,
+    hitRatePercentage: 0,
+    latestIsMissHit: false,
+  },
   pnlSummary: computePnlSummaryStats([], DEFAULT_PNL_CONFIG),
   preSpinSnapshot: null,
   predictionCycle: null,
@@ -158,6 +279,13 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
   currentCanonicalCycle: null,
   activeValidationRun: null,
   researchReplayCycles: [],
+  blindValidationRun: null,
+  phase2ValidationRun: null,
+  twoDozenPhase3Run: null,
+  colorValidationRun: null,
+  colorP2ValidationRun: null,
+  diagnosticColorP2Run: null,
+  colorP3ValidationRun: null,
 
   // Spin Processing Lock & Queue State Defaults
   isProcessingSpin: false,
@@ -204,7 +332,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
           createdAt: Date.now(),
           updatedAt: Date.now(),
         };
-        await db.sessions.add(defaultSession);
+        await db.sessions.put(defaultSession);
         sessions = [defaultSession];
       }
 
@@ -250,7 +378,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
           prevC = c;
         }
         if (generatedCycles.length > 0) {
-          await db.predictionCycles.bulkAdd(generatedCycles);
+          await db.predictionCycles.bulkPut(generatedCycles);
           canonicalCycles = generatedCycles;
         }
       }
@@ -287,6 +415,117 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         .filter((c) => c.evaluation === 'HIT' || c.evaluation === 'MISS' || c.evaluation === 'UNVERIFIABLE' || c.evaluation === 'INTEGRITY_ERROR')
         .map((c, idx) => convertCycleToEvaluationRecord(c, spins[idx]));
 
+      let activeColorP2Run = loadColorPhase2ValidationRun();
+      let diagnosticColorP2Run = loadColorPhase2DiagnosticRun();
+      try {
+        const dbRuns = await db.colorP2ValidationRuns.toArray();
+        const activeDbRun = dbRuns.find((r) => r.status === 'ACTIVE');
+        const diagnosticDbRun = dbRuns.find((r) => r.status === 'PRE_FIX_DIAGNOSTIC');
+        if (diagnosticDbRun && !diagnosticColorP2Run) {
+          diagnosticColorP2Run = diagnosticDbRun;
+        }
+        if (activeDbRun) {
+          activeColorP2Run = activeDbRun;
+        }
+      } catch (e) {
+        console.warn('[ColorPhase2] Dexie error loading runs:', e);
+      }
+
+      if (activeColorP2Run && (activeColorP2Run.status === 'PRE_FIX_DIAGNOSTIC' || activeColorP2Run.id === 'val_color_p2_1792244716501_po16ek')) {
+        activeColorP2Run.status = 'PRE_FIX_DIAGNOSTIC';
+        saveColorPhase2DiagnosticRun(activeColorP2Run);
+        try {
+          await db.colorP2ValidationRuns.put(activeColorP2Run);
+        } catch (e) {}
+        if (!diagnosticColorP2Run) diagnosticColorP2Run = activeColorP2Run;
+        activeColorP2Run = null;
+      }
+
+      if (activeColorP2Run) {
+        try {
+          const cycles = await db.colorP2PredictionCycles.where('validationRunId').equals(activeColorP2Run.id).sortBy('spinNumber');
+          const evals = await db.colorP2Evaluations.where('validationRunId').equals(activeColorP2Run.id).sortBy('spinNumber');
+          if (cycles.length > 0) activeColorP2Run.predictionCycles = cycles;
+          if (evals.length > 0) activeColorP2Run.evaluations = evals;
+          activeColorP2Run.totalOpportunities = activeColorP2Run.evaluations.length;
+
+          const nextSpinNumber = activeColorP2Run.evaluations.length + 1;
+          const pending = cycles.find((c) => c.spinNumber === nextSpinNumber);
+          if (pending) {
+            activeColorP2Run.pendingCycle = pending;
+          } else if (activeColorP2Run.status === 'ACTIVE') {
+            const initialCycle = freezeColorPhase2PreSpinCycle(activeColorP2Run, spins);
+            try {
+              await db.colorP2PredictionCycles.put(initialCycle);
+            } catch (e) {}
+            activeColorP2Run.pendingCycle = initialCycle;
+          }
+        } catch (e) {
+          console.warn('[ColorPhase2] Error hydrating cycles/evals:', e);
+        }
+
+        if (activeColorP2Run.evaluations.length >= 200 && activeColorP2Run.status === 'ACTIVE') {
+          activeColorP2Run.status = 'COMPLETED';
+          activeColorP2Run.endedAt = activeColorP2Run.endedAt || Date.now();
+          saveColorPhase2ValidationRun(activeColorP2Run);
+          try {
+            await db.colorP2ValidationRuns.put(activeColorP2Run);
+          } catch (e) {}
+        }
+      }
+
+      let activeColorP3Run = loadColorPhase3ValidationRun();
+      try {
+        const dbP3Runs = await db.colorP3ValidationRuns.toArray();
+        const activeDbP3Run = dbP3Runs.find((r) => r.status === 'ACTIVE');
+        if (activeDbP3Run) {
+          activeColorP3Run = activeDbP3Run;
+        }
+      } catch (e) {
+        console.warn('[ColorPhase3] Dexie error loading runs:', e);
+      }
+
+      if (!activeColorP3Run) {
+        activeColorP3Run = createNewColorPhase3ValidationRun(spins);
+        const initialCycle = freezeColorPhase3PreSpinCycle(activeColorP3Run, spins);
+        saveColorPhase3ValidationRun(activeColorP3Run);
+        try {
+          await db.colorP3ValidationRuns.put(activeColorP3Run);
+          await db.colorP3PredictionCycles.put(initialCycle);
+        } catch (e) {
+          console.warn('[ColorPhase3] Error saving initial run/cycle:', e);
+        }
+      } else {
+        try {
+          const cycles = await db.colorP3PredictionCycles.where('validationRunId').equals(activeColorP3Run.id).sortBy('spinNumber');
+          const evals = await db.colorP3Evaluations.where('validationRunId').equals(activeColorP3Run.id).sortBy('spinNumber');
+          
+          // Deduplicate cycles by spinNumber (keeping latest) to ensure zero duplicate records
+          const cycleMap = new Map<number, typeof cycles[0]>();
+          for (const c of cycles) {
+            cycleMap.set(c.spinNumber, c);
+          }
+          const dedupedCycles = Array.from(cycleMap.values()).sort((a, b) => a.spinNumber - b.spinNumber);
+          if (dedupedCycles.length > 0) activeColorP3Run.predictionCycles = dedupedCycles;
+          if (evals.length > 0) activeColorP3Run.evaluations = evals;
+          activeColorP3Run.totalOpportunities = activeColorP3Run.evaluations.length;
+
+          const nextSpinNumber = activeColorP3Run.evaluations.length + 1;
+          const pending = dedupedCycles.find((c) => c.spinNumber === nextSpinNumber);
+          if (pending) {
+            activeColorP3Run.pendingCycle = pending;
+          } else if (activeColorP3Run.status === 'ACTIVE') {
+            const initialCycle = freezeColorPhase3PreSpinCycle(activeColorP3Run, spins);
+            try {
+              await db.colorP3PredictionCycles.put(initialCycle);
+            } catch (e) {}
+            activeColorP3Run.pendingCycle = initialCycle;
+          }
+        } catch (e) {
+          console.warn('[ColorPhase3] Error hydrating cycles/evals:', e);
+        }
+      }
+
       set({
         sessions,
         activeSessionId: activeSession.id,
@@ -307,6 +546,13 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         theoryEvaluations: recomputedTheory.theoryEvaluations,
         theoryStats: recomputedTheory.theoryStats,
         candidateUpdateStatus: isAutoActive ? 'NEXT_SPIN_READY' : 'WAITING_FOR_RESULT',
+        blindValidationRun: loadBlindValidationRun(),
+        phase2ValidationRun: loadPhase2ValidationRun(),
+        twoDozenPhase3Run: loadTwoDozenPhase3ValidationRun(),
+        colorValidationRun: loadColorValidationRun(),
+        colorP2ValidationRun: activeColorP2Run,
+        diagnosticColorP2Run,
+        colorP3ValidationRun: activeColorP3Run,
         isLoading: false,
       });
 
@@ -581,7 +827,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
     }
 
     const now = Date.now();
-    if (source === 'manual' && now - lastSpinTimestamp < 150) {
+    if (source === 'manual' && now - lastSpinTimestamp < 50) {
       return;
     }
 
@@ -616,11 +862,197 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         source,
       };
 
+      // ── V1 vs V2 BLIND VALIDATION PROTOCOL (Section 6 Pre-Spin Lifecycle) ──
+      let activeBlindRun = get().blindValidationRun;
+      if (activeBlindRun && activeBlindRun.status === 'ACTIVE') {
+        // Step 1: history contains results strictly through T-1 (current spins array)
+        // Step 2, 3, 4: Generate and freeze BOTH V1 and V2 pre-spin snapshots
+        const pendingSnapshot = freezePreSpinValidationSnapshot(
+          activeBlindRun,
+          spins,
+          wheelType
+        );
+        // Step 5: Only after both are frozen, accept actual result T (newSpin)
+        // Step 6, 7: Settle exactTop18 membership and store immutable record
+        if (pendingSnapshot) {
+          activeBlindRun = settleBlindValidationSpin(
+            activeBlindRun,
+            pendingSnapshot,
+            newSpin,
+            spins
+          );
+          saveBlindValidationRun(activeBlindRun);
+          set({ blindValidationRun: activeBlindRun });
+        }
+      }
+
+      // ── PHASE 2 + TWO-DOZEN BLIND VALIDATION PROTOCOL ──
+      let activeP2Run = get().phase2ValidationRun;
+      if (activeP2Run && activeP2Run.status === 'ACTIVE') {
+        const pendingP2Snapshot = freezePhase2PreSpinSnapshot(
+          activeP2Run,
+          spins,
+          wheelType
+        );
+        if (pendingP2Snapshot) {
+          activeP2Run = settlePhase2ValidationSpin(
+            activeP2Run,
+            pendingP2Snapshot,
+            newSpin,
+            spins
+          );
+          savePhase2ValidationRun(activeP2Run);
+          set({ phase2ValidationRun: activeP2Run });
+        }
+      }
+
+      // ── TWO-DOZEN PHASE 3 BLIND VALIDATION PROTOCOL ──
+      try {
+        let activeP3Run = get().twoDozenPhase3Run;
+        if (activeP3Run && activeP3Run.status === 'ACTIVE') {
+          freezeTwoDozenPhase3PreSpinSnapshot(
+            activeP3Run,
+            spins,
+            wheelType
+          );
+          settleTwoDozenPhase3Spin(
+            activeP3Run,
+            numberStr,
+            spins.length + 1
+          );
+          saveTwoDozenPhase3ValidationRun(activeP3Run);
+          set({ twoDozenPhase3Run: activeP3Run });
+        }
+      } catch (err) {
+        console.warn('[processConfirmedSpin] TwoDozenPhase3 settlement non-fatal warning:', err);
+      }
+
+      // ── COLOR PREDICTION PHASE 1 BLIND VALIDATION PROTOCOL ──
+      try {
+        let activeColorRun = get().colorValidationRun;
+        if (activeColorRun && activeColorRun.status === 'ACTIVE') {
+          freezeColorPreSpinSnapshot(
+            activeColorRun,
+            spins
+          );
+          settleColorSpin(
+            activeColorRun,
+            numberStr,
+            spins.length + 1
+          );
+          saveColorValidationRun(activeColorRun);
+          set({ colorValidationRun: activeColorRun });
+        }
+      } catch (err) {
+        console.warn('[processConfirmedSpin] ColorPredictionPhase1 settlement non-fatal warning:', err);
+      }
+
+      // ── COLOR PHASE-2 BLIND VALIDATION PROTOCOL ──
+      let activeColorP2Run = get().colorP2ValidationRun;
+      if (activeColorP2Run && activeColorP2Run.status === 'ACTIVE') {
+        const validationSpinNumber = activeColorP2Run.evaluations.length + 1;
+        let cycle = activeColorP2Run.pendingCycle;
+        if (!cycle || cycle.spinNumber !== validationSpinNumber) {
+          cycle = freezeColorPhase2PreSpinCycle(
+            activeColorP2Run,
+            spins
+          );
+          try {
+            await db.colorP2PredictionCycles.put(cycle);
+          } catch (e) {
+            console.warn('[ColorPhase2] Dexie cycle put error:', e);
+          }
+        }
+
+        const evalRecord = settleColorPhase2Spin(
+          activeColorP2Run,
+          numberStr,
+          validationSpinNumber
+        );
+
+        // Pre-generate and freeze upcoming cycle #(N+1) using pre-spin history ending at newSpin
+        const updatedSpinsForP2 = [...spins, newSpin];
+        const nextCycle = freezeColorPhase2PreSpinCycle(activeColorP2Run, updatedSpinsForP2);
+
+        // Atomic transaction: persist evaluation, next pre-spin cycle, and updated run
+        if (typeof db.transaction === 'function') {
+          await db.transaction('rw', [db.colorP2ValidationRuns, db.colorP2PredictionCycles, db.colorP2Evaluations], async () => {
+            await db.colorP2Evaluations.put(evalRecord);
+            await db.colorP2PredictionCycles.put(nextCycle);
+            await db.colorP2ValidationRuns.put(activeColorP2Run!);
+          });
+        } else {
+          await db.colorP2Evaluations.put(evalRecord);
+          await db.colorP2PredictionCycles.put(nextCycle);
+          await db.colorP2ValidationRuns.put(activeColorP2Run!);
+        }
+
+        saveColorPhase2ValidationRun(activeColorP2Run);
+        set({ colorP2ValidationRun: activeColorP2Run });
+      }
+
+      // ── COLOR PHASE-3 BLIND VALIDATION PROTOCOL ──
+      let activeColorP3Run = get().colorP3ValidationRun;
+      if (activeColorP3Run && activeColorP3Run.status === 'ACTIVE') {
+        const validationSpinNumber = activeColorP3Run.evaluations.length + 1;
+        // Synchronize starting history length if run was initialized prior to warmup spins
+        if (validationSpinNumber === 1 && activeColorP3Run.startingHistoryLength === 0 && spins.length > 0) {
+          activeColorP3Run.startingHistoryLength = spins.length;
+        }
+        let cycle = activeColorP3Run.pendingCycle;
+        if (!cycle || cycle.spinNumber !== validationSpinNumber) {
+          try {
+            await db.colorP3PredictionCycles
+              .where('validationRunId')
+              .equals(activeColorP3Run.id)
+              .filter((c) => c.spinNumber === validationSpinNumber)
+              .delete();
+          } catch (e) {}
+          cycle = freezeColorPhase3PreSpinCycle(
+            activeColorP3Run,
+            spins
+          );
+          try {
+            await db.colorP3PredictionCycles.put(cycle);
+          } catch (e) {
+            console.warn('[ColorPhase3] Dexie cycle put error:', e);
+          }
+        }
+
+        const evalRecord = settleColorPhase3Spin(
+          activeColorP3Run,
+          numberStr,
+          validationSpinNumber
+        );
+
+        // Pre-generate and freeze upcoming cycle #(N+1) using pre-spin history ending at newSpin
+        const updatedSpinsForP3 = [...spins, newSpin];
+        const nextCycle = freezeColorPhase3PreSpinCycle(activeColorP3Run, updatedSpinsForP3);
+
+        // Atomic transaction: persist evaluation, next pre-spin cycle, and updated run
+        if (typeof db.transaction === 'function') {
+          await db.transaction('rw', [db.colorP3ValidationRuns, db.colorP3PredictionCycles, db.colorP3Evaluations], async () => {
+            await db.colorP3Evaluations.put(evalRecord);
+            await db.colorP3PredictionCycles.put(nextCycle);
+            await db.colorP3ValidationRuns.put(activeColorP3Run!);
+          });
+        } else {
+          await db.colorP3Evaluations.put(evalRecord);
+          await db.colorP3PredictionCycles.put(nextCycle);
+          await db.colorP3ValidationRuns.put(activeColorP3Run!);
+        }
+
+        saveColorPhase3ValidationRun(activeColorP3Run);
+        set({ colorP3ValidationRun: activeColorP3Run });
+      }
+
       if (!isAutoModeActive) {
         await db.spins.add(newSpin);
         const updatedSpins = [...spins, newSpin];
         set({
           spins: updatedSpins,
+          colorP2ValidationRun: activeColorP2Run,
+          colorP3ValidationRun: activeColorP3Run,
           settledSpinKeys: updatedSettledKeys,
           isProcessingSpin: false,
           processingMessage: null,
@@ -643,18 +1075,20 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         get().performanceStats.longestMissStreak ?? 0
       );
 
-      await db.consolidatedEvaluations.add(evalRecord);
+      const pendingDbWrites: Promise<any>[] = [
+        db.consolidatedEvaluations.add(evalRecord),
+        db.spins.add(newSpin),
+      ];
       const updatedEvaluations = [...get().evaluations, evalRecord];
 
       let updatedPredictions = [...get().predictions];
       if (get().currentPrediction) {
         const resolved = resolvePrediction(get().currentPrediction!, numberStr, spinId);
-        await db.predictions.add(resolved);
+        pendingDbWrites.push(db.predictions.add(resolved));
         updatedPredictions.push(resolved);
         newSpin.snapshotId = resolved.id;
       }
 
-      await db.spins.add(newSpin);
       const updatedSpins = [...spins, newSpin];
 
       // Settle canonical prediction cycle
@@ -673,7 +1107,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       }
 
       const settledCycle = settleCanonicalPredictionCycle(pendingCycle, newSpin, spins.length + 1, spins);
-      await db.predictionCycles.put(settledCycle);
+      pendingDbWrites.push(db.predictionCycles.put(settledCycle));
 
       const updatedCycles = [
         ...canonicalCycles.filter((c) => c.cycleId !== settledCycle.cycleId),
@@ -704,7 +1138,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
           currentMissStreak: currMissStreak,
           longestMissStreak: longMissStreak,
         };
-        await db.validationRuns.put(activeValidationRun);
+        pendingDbWrites.push(db.validationRuns.put(activeValidationRun));
       }
 
       // Compute upcoming canonical cycle for next spin
@@ -715,7 +1149,7 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         get().algorithmWeights,
         settledCycle
       );
-      await db.predictionCycles.put(upcomingCycle);
+      pendingDbWrites.push(db.predictionCycles.put(upcomingCycle));
       updatedCycles.push(upcomingCycle);
 
       // Map canonical cycles to ConsolidatedEvaluationRecord format so all UI components read from the same canonical source of truth
@@ -725,7 +1159,8 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
 
       set({ candidateUpdateStatus: 'CALCULATING' });
 
-      const session = await db.sessions.get(activeSessionId);
+      const cachedSession = get().sessions.find((s) => s.id === activeSessionId);
+      const session = cachedSession || (await db.sessions.get(activeSessionId));
       const cutoff = session?.activationCutoffIndex ?? 0;
       const recomputedTheory = recomputeTheorySessionHistory(
         activeSessionId,
@@ -733,7 +1168,11 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         wheelType,
         true,
         cutoff,
-        get().pnlConfig
+        get().pnlConfig,
+        {
+          theorySnapshots: get().theorySnapshots,
+          theoryEvaluations: get().theoryEvaluations,
+        }
       );
 
       const nextSnapshot = computeCandidateSnapshot(
@@ -745,7 +1184,8 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         get().pnlConfig
       );
 
-      await db.consolidatedSnapshots.add(nextSnapshot);
+      pendingDbWrites.push(db.consolidatedSnapshots.add(nextSnapshot));
+      await Promise.all(pendingDbWrites);
 
       const nextPrediction = generateCandidatePrediction(
         updatedSpins,
@@ -809,6 +1249,8 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
         theoryEvaluations: recomputedTheory.theoryEvaluations,
         theoryStats: recomputedTheory.theoryStats,
         candidateUpdateStatus: 'NEXT_SPIN_READY',
+        colorP2ValidationRun: activeColorP2Run,
+        colorP3ValidationRun: activeColorP3Run,
         settledSpinKeys: updatedSettledKeys,
         isProcessingSpin: false,
         processingMessage: null,
@@ -816,7 +1258,8 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
     } catch (err) {
       console.error('[processConfirmedSpin] Error processing spin transaction:', err);
       set({ candidateUpdateStatus: 'UPDATE_FAILED', isProcessingSpin: false, processingMessage: null });
-      get().showToast('Error processing spin transaction', 'error');
+      const errMsg = err instanceof Error ? err.message : String(err);
+      get().showToast(`Error processing spin: ${errMsg}`, 'error');
     }
   },
 
@@ -861,6 +1304,12 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
 
     const nextPrediction = generateCandidatePrediction(updatedSpins, wheelType, algorithmWeights, windowSize);
 
+    const undoneSpinIndex = spins.length;
+    const prefixToClear = `${activeSessionId}_spin${undoneSpinIndex}_`;
+    const updatedSettledKeys = new Set(
+      Array.from(get().settledSpinKeys).filter((k) => !k.startsWith(prefixToClear))
+    );
+
     set({
       spins: updatedSpins,
       currentPrediction: nextPrediction,
@@ -871,8 +1320,47 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       theorySnapshots: recomputedTheory.theorySnapshots,
       theoryEvaluations: recomputedTheory.theoryEvaluations,
       theoryStats: recomputedTheory.theoryStats,
+      settledSpinKeys: updatedSettledKeys,
       candidateUpdateStatus: isAutoModeActive ? 'NEXT_SPIN_READY' : 'WAITING_FOR_RESULT',
     });
+
+    // Rollback Color validation run settlement for undone spin
+    const activeColorRun = get().colorValidationRun;
+    if (activeColorRun && activeColorRun.status === 'ACTIVE') {
+      undoColorValidationSettlement(activeColorRun, spins.length);
+      saveColorValidationRun(activeColorRun);
+      set({ colorValidationRun: activeColorRun });
+    }
+
+    // Rollback Color Phase-2 validation run settlement for undone spin
+    const activeColorP2Run = get().colorP2ValidationRun;
+    if (activeColorP2Run && activeColorP2Run.status === 'ACTIVE' && activeColorP2Run.evaluations.length > 0) {
+      const targetSpinNumber = activeColorP2Run.evaluations[activeColorP2Run.evaluations.length - 1].spinNumber;
+      undoColorPhase2Settlement(activeColorP2Run, targetSpinNumber);
+      try {
+        await db.colorP2Evaluations.where('[validationRunId+spinNumber]').equals([activeColorP2Run.id, targetSpinNumber]).delete();
+        await db.colorP2ValidationRuns.put(activeColorP2Run);
+      } catch (e) {
+        console.warn('[ColorPhase2] Dexie undo error:', e);
+      }
+      saveColorPhase2ValidationRun(activeColorP2Run);
+      set({ colorP2ValidationRun: activeColorP2Run });
+    }
+
+    // Rollback Color Phase-3 validation run settlement for undone spin
+    const activeColorP3Run = get().colorP3ValidationRun;
+    if (activeColorP3Run && activeColorP3Run.status === 'ACTIVE' && activeColorP3Run.evaluations.length > 0) {
+      const targetSpinNumber = activeColorP3Run.evaluations[activeColorP3Run.evaluations.length - 1].spinNumber;
+      undoColorPhase3Settlement(activeColorP3Run);
+      try {
+        await db.colorP3Evaluations.where('[validationRunId+spinNumber]').equals([activeColorP3Run.id, targetSpinNumber]).delete();
+        await db.colorP3ValidationRuns.put(activeColorP3Run);
+      } catch (e) {
+        console.warn('[ColorPhase3] Dexie undo error:', e);
+      }
+      saveColorPhase3ValidationRun(activeColorP3Run);
+      set({ colorP3ValidationRun: activeColorP3Run });
+    }
 
     get().showToast(`Undid spin ${lastSpin.number}`, 'info');
   },
@@ -934,6 +1422,44 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       candidateUpdateStatus: isAutoModeActive ? 'NEXT_SPIN_READY' : 'WAITING_FOR_RESULT',
     });
 
+    // If correcting the last spin during active Color Phase-2 validation:
+    // Settle the restored original pre-spin snapshot against the replacement actual
+    const activeColorP2Run = get().colorP2ValidationRun;
+    if (activeColorP2Run && activeColorP2Run.status === 'ACTIVE' && index === spins.length - 1 && activeColorP2Run.evaluations.length > 0) {
+      const targetSpinNumber = activeColorP2Run.evaluations[activeColorP2Run.evaluations.length - 1].spinNumber;
+      const restoredCycle = undoColorPhase2Settlement(activeColorP2Run, targetSpinNumber);
+      if (restoredCycle) {
+        const evalRecord = settleColorPhase2Spin(activeColorP2Run, newNumber, targetSpinNumber);
+        try {
+          await db.colorP2Evaluations.put(evalRecord);
+          await db.colorP2ValidationRuns.put(activeColorP2Run);
+        } catch (e) {
+          console.warn('[ColorPhase2] Dexie updateSpin error:', e);
+        }
+        saveColorPhase2ValidationRun(activeColorP2Run);
+        set({ colorP2ValidationRun: activeColorP2Run });
+      }
+    }
+
+    // If correcting the last spin during active Color Phase-3 validation:
+    // Settle the restored original pre-spin cycle against the replacement actual
+    const activeColorP3Run = get().colorP3ValidationRun;
+    if (activeColorP3Run && activeColorP3Run.status === 'ACTIVE' && index === spins.length - 1 && activeColorP3Run.evaluations.length > 0) {
+      const targetSpinNumber = activeColorP3Run.evaluations[activeColorP3Run.evaluations.length - 1].spinNumber;
+      const restoredCycle = undoColorPhase3Settlement(activeColorP3Run);
+      if (restoredCycle) {
+        const evalRecord = settleColorPhase3Spin(activeColorP3Run, newNumber, targetSpinNumber);
+        try {
+          await db.colorP3Evaluations.put(evalRecord);
+          await db.colorP3ValidationRuns.put(activeColorP3Run);
+        } catch (e) {
+          console.warn('[ColorPhase3] Dexie updateSpin error:', e);
+        }
+        saveColorPhase3ValidationRun(activeColorP3Run);
+        set({ colorP3ValidationRun: activeColorP3Run });
+      }
+    }
+
     get().showToast(`Spin corrected to ${newNumber}`, 'success');
   },
 
@@ -943,6 +1469,21 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
 
     await db.spins.delete(spinId);
     const updatedSpins = spins.filter((s) => s.id !== spinId);
+
+    // Rollback Color Phase-3 validation settlement if deleting the last spin
+    const activeColorP3Run = get().colorP3ValidationRun;
+    if (activeColorP3Run && activeColorP3Run.status === 'ACTIVE' && activeColorP3Run.evaluations.length > 0) {
+      const targetSpinNumber = activeColorP3Run.evaluations[activeColorP3Run.evaluations.length - 1].spinNumber;
+      undoColorPhase3Settlement(activeColorP3Run);
+      try {
+        await db.colorP3Evaluations.where('[validationRunId+spinNumber]').equals([activeColorP3Run.id, targetSpinNumber]).delete();
+        await db.colorP3ValidationRuns.put(activeColorP3Run);
+      } catch (e) {
+        console.warn('[ColorPhase3] Dexie deleteSpin error:', e);
+      }
+      saveColorPhase3ValidationRun(activeColorP3Run);
+      set({ colorP3ValidationRun: activeColorP3Run });
+    }
 
     const session = await db.sessions.get(activeSessionId);
     const cutoff = session?.activationCutoffIndex ?? 0;
@@ -1097,6 +1638,28 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
       const clearedTheory = recomputeTheorySessionHistory(activeSessionId, [], wheelType, false, 0, targetPnlConfig);
       const upcomingCycle = computeCanonicalPredictionCycle(activeSessionId, [], wheelType, algorithmWeights, null);
 
+      // Synchronize active Phase-3 pre-spin cycle with cleared spins
+      const activeColorP3Run = get().colorP3ValidationRun;
+      if (activeColorP3Run && activeColorP3Run.status === 'ACTIVE') {
+        const targetSpin = activeColorP3Run.evaluations.length + 1;
+        try {
+          // Remove old un-settled pending cycle for this spinNumber to prevent duplicates in Dexie
+          await db.colorP3PredictionCycles
+            .where('validationRunId')
+            .equals(activeColorP3Run.id)
+            .filter((c) => c.spinNumber === targetSpin)
+            .delete();
+        } catch (e) {}
+        const refreshedCycle = freezeColorPhase3PreSpinCycle(activeColorP3Run, []);
+        try {
+          await db.colorP3PredictionCycles.put(refreshedCycle);
+          await db.colorP3ValidationRuns.put(activeColorP3Run);
+        } catch (e) {
+          console.warn('[ColorPhase3] Dexie clearSessionSpins cycle refresh error:', e);
+        }
+        saveColorPhase3ValidationRun(activeColorP3Run);
+      }
+
       set({
         sessions: updatedSessions,
         spins: [],
@@ -1134,6 +1697,17 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
   },
 
   updateWeights: (newWeights: Partial<AlgorithmWeights>) => {
+    const { blindValidationRun } = get();
+    if (blindValidationRun && blindValidationRun.status === 'ACTIVE' && blindValidationRun.isConfigLocked) {
+      const invalidatedRun: BlindValidationRun = {
+        ...blindValidationRun,
+        status: 'INVALIDATED_BY_CONFIG_CHANGE',
+      };
+      saveBlindValidationRun(invalidatedRun);
+      set({ blindValidationRun: invalidatedRun });
+      get().showToast('Active Validation Run INVALIDATED BY CONFIG CHANGE', 'error');
+    }
+
     const updatedWeights = { ...get().algorithmWeights, ...newWeights };
     set({ algorithmWeights: updatedWeights });
 
@@ -1289,6 +1863,402 @@ export const useRouletteStore = create<RouletteStore>((set, get) => ({
     set({ researchReplayCycles: replayCycles });
     get().showToast(`Generated Research Replay for ${spins.length} spins (Labeled RESEARCH / BACKTEST)`, 'info');
     return replayCycles;
+  },
+
+  startBlindValidationRun: () => {
+    const { activeSessionId, spins } = get();
+    const sessionId = activeSessionId || 'default_session';
+    const newRun = createNewBlindValidationRun(sessionId, spins.length);
+    saveBlindValidationRun(newRun);
+    set({ blindValidationRun: newRun });
+    get().showToast('Started New V1 vs V2 Blind Validation Run (0 Spins Logged)', 'success');
+  },
+
+  stopBlindValidationRun: () => {
+    const { blindValidationRun } = get();
+    if (!blindValidationRun) return;
+    const stoppedRun: BlindValidationRun = {
+      ...blindValidationRun,
+      status: 'STOPPED',
+      stoppedAt: Date.now(),
+    };
+    saveBlindValidationRun(stoppedRun);
+    set({ blindValidationRun: stoppedRun });
+    get().showToast('Stopped Blind Validation Run', 'info');
+  },
+
+  exportBlindValidationRun: (format: 'json' | 'csv') => {
+    const { blindValidationRun } = get();
+    if (!blindValidationRun) {
+      get().showToast('No active or completed validation run to export', 'error');
+      return;
+    }
+    const content = format === 'json'
+      ? exportValidationRunAsJson(blindValidationRun)
+      : exportValidationRunAsCsv(blindValidationRun);
+    const mimeType = format === 'json' ? 'application/json' : 'text/csv';
+    const fileName = `blind-validation-v1-v2.${format}`;
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    get().showToast(`Exported ${fileName}`, 'success');
+  },
+
+  startPhase2ValidationRun: () => {
+    const { activeSessionId, spins } = get();
+    const sessionId = activeSessionId || 'default_session';
+    const newRun = createNewPhase2ValidationRun(sessionId, spins.length);
+    savePhase2ValidationRun(newRun);
+    set({ phase2ValidationRun: newRun });
+    get().showToast('Started Phase 2 + Two-Dozen Blind Validation Run (0 Spins Logged)', 'success');
+  },
+
+  stopPhase2ValidationRun: () => {
+    const { phase2ValidationRun } = get();
+    if (!phase2ValidationRun) return;
+    const stoppedRun: Phase2BlindValidationRun = {
+      ...phase2ValidationRun,
+      status: 'STOPPED',
+      stoppedAt: Date.now(),
+    };
+    savePhase2ValidationRun(stoppedRun);
+    set({ phase2ValidationRun: stoppedRun });
+    get().showToast('Stopped Phase 2 Validation Run', 'info');
+  },
+
+  exportPhase2Validation: (format: 'json' | 'csv' | 'twodozen_csv') => {
+    const { phase2ValidationRun } = get();
+    if (!phase2ValidationRun) {
+      get().showToast('No active or completed Phase 2 validation run to export', 'error');
+      return;
+    }
+    let content = '';
+    let fileName = '';
+    let mimeType = '';
+    if (format === 'json') {
+      content = exportPhase2ValidationAsJson(phase2ValidationRun);
+      fileName = 'phase2-blind-validation.json';
+      mimeType = 'application/json';
+    } else if (format === 'csv') {
+      content = exportPhase2ValidationAsCsv(phase2ValidationRun);
+      fileName = 'phase2-blind-validation.csv';
+      mimeType = 'text/csv';
+    } else {
+      content = exportTwoDozenValidationAsCsv(phase2ValidationRun);
+      fileName = 'two-dozen-validation.csv';
+      mimeType = 'text/csv';
+    }
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    get().showToast(`Exported ${fileName}`, 'success');
+  },
+
+  startTwoDozenPhase3Run: () => {
+    const { activeSessionId, spins } = get();
+    const sessionId = activeSessionId || 'default_session';
+    const newRun = createNewTwoDozenPhase3ValidationRun(sessionId, spins.length);
+    saveTwoDozenPhase3ValidationRun(newRun);
+    set({ twoDozenPhase3Run: newRun });
+    get().showToast('Started Two-Dozen Phase 3 Blind Validation Run (0 Spins Logged)', 'success');
+  },
+
+  stopTwoDozenPhase3Run: () => {
+    const { twoDozenPhase3Run } = get();
+    if (!twoDozenPhase3Run) return;
+    const stoppedRun: TwoDozenPhase3ValidationRun = {
+      ...twoDozenPhase3Run,
+      status: 'STOPPED',
+      isConfigLocked: false,
+    };
+    saveTwoDozenPhase3ValidationRun(stoppedRun);
+    set({ twoDozenPhase3Run: stoppedRun });
+    get().showToast('Stopped Two-Dozen Phase 3 Validation Run', 'info');
+  },
+
+  exportTwoDozenPhase3Validation: (format: 'json' | 'csv' | 'summary_md') => {
+    const { twoDozenPhase3Run } = get();
+    if (!twoDozenPhase3Run) {
+      get().showToast('No active or completed Two-Dozen Phase 3 validation run to export', 'error');
+      return;
+    }
+    let content = '';
+    let fileName = '';
+    let mimeType = '';
+    if (format === 'json') {
+      content = exportTwoDozenPhase3ValidationAsJson(twoDozenPhase3Run);
+      fileName = 'two-dozen-phase3-validation.json';
+      mimeType = 'application/json';
+    } else if (format === 'csv') {
+      content = exportTwoDozenPhase3ValidationAsCsv(twoDozenPhase3Run);
+      fileName = 'two-dozen-phase3-validation.csv';
+      mimeType = 'text/csv';
+    } else {
+      content = exportTwoDozenPhase3SummaryMarkdown(twoDozenPhase3Run);
+      fileName = 'two-dozen-phase3-summary.md';
+      mimeType = 'text/markdown';
+    }
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    get().showToast(`Exported ${fileName}`, 'success');
+  },
+
+  startColorValidationRun: () => {
+    const { activeSessionId, spins } = get();
+    const sessionId = activeSessionId || 'default_session';
+    const newRun = createNewColorValidationRun(sessionId, spins.length);
+    saveColorValidationRun(newRun);
+    set({ colorValidationRun: newRun });
+    get().showToast('Started Color Prediction Phase-1 Validation Run (0 Spins Logged)', 'success');
+  },
+
+  stopColorValidationRun: () => {
+    const { colorValidationRun } = get();
+    if (!colorValidationRun) return;
+    const stoppedRun: ColorValidationRun = {
+      ...colorValidationRun,
+      status: 'STOPPED',
+      isConfigLocked: false,
+    };
+    saveColorValidationRun(stoppedRun);
+    set({ colorValidationRun: stoppedRun });
+    get().showToast('Stopped Color Prediction Phase-1 Validation Run', 'info');
+  },
+
+  exportColorValidation: (format: 'json' | 'csv' | 'summary_md') => {
+    const { colorValidationRun } = get();
+    if (!colorValidationRun) {
+      get().showToast('No active or completed Color validation run to export', 'error');
+      return;
+    }
+    let content = '';
+    let fileName = '';
+    let mimeType = '';
+    if (format === 'json') {
+      content = exportColorValidationAsJson(colorValidationRun);
+      fileName = 'color-phase1-validation.json';
+      mimeType = 'application/json';
+    } else if (format === 'csv') {
+      content = exportColorValidationAsCsv(colorValidationRun);
+      fileName = 'color-phase1-validation.csv';
+      mimeType = 'text/csv';
+    } else {
+      content = exportColorSummaryMarkdown(colorValidationRun);
+      fileName = 'color-phase1-summary.md';
+      mimeType = 'text/markdown';
+    }
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    get().showToast(`Exported ${fileName}`, 'success');
+  },
+
+  startColorP2ValidationRun: () => {
+    const { activeSessionId, spins, colorP2ValidationRun } = get();
+    const sessionId = activeSessionId || 'default_session';
+
+    // 1. Archive previous run if one was active or present
+    let archived: ColorP2ValidationRun | null = null;
+    if (colorP2ValidationRun && colorP2ValidationRun.status !== 'PRE_FIX_DIAGNOSTIC') {
+      archived = archiveColorP2RunAsDiagnostic(colorP2ValidationRun);
+      saveColorPhase2DiagnosticRun(archived);
+      try {
+        db.colorP2ValidationRuns.put(archived).catch((e) => console.warn('[ColorPhase2] Dexie archive error:', e));
+      } catch (e) {}
+    }
+
+    // 2. Create brand-new clean run starting at 0
+    const newRun = createNewColorPhase2ValidationRun(sessionId, spins.length, spins);
+
+    // 3. Immediately freeze Cycle #1 BEFORE any actual outcome arrives
+    const initialCycle = freezeColorPhase2PreSpinCycle(newRun, spins);
+
+    // 4. Persist run and Cycle #1 to Dexie and LocalStorage
+    saveColorPhase2ValidationRun(newRun);
+    try {
+      db.colorP2ValidationRuns.put(newRun).catch((e) => console.warn('[ColorPhase2] Dexie put run error:', e));
+      db.colorP2PredictionCycles.put(initialCycle).catch((e) => console.warn('[ColorPhase2] Dexie put cycle error:', e));
+    } catch (e) {}
+
+    // Synchronous state update so callers immediately have access to the active run
+    set({
+      colorP2ValidationRun: newRun,
+      ...(archived ? { diagnosticColorP2Run: archived } : {}),
+    });
+    get().showToast('Clean Color Phase-2 Validation Run Started (Target: Spin #1)', 'success');
+  },
+
+  stopColorP2ValidationRun: () => {
+    const { colorP2ValidationRun } = get();
+    if (!colorP2ValidationRun) return;
+    const stoppedRun: ColorP2ValidationRun = {
+      ...colorP2ValidationRun,
+      status: 'STOPPED',
+      endedAt: Date.now(),
+    };
+    saveColorPhase2ValidationRun(stoppedRun);
+    try {
+      db.colorP2ValidationRuns.put(stoppedRun).catch((e) => console.warn('[ColorPhase2] Dexie stop run error:', e));
+    } catch (e) {}
+    set({ colorP2ValidationRun: stoppedRun });
+    get().showToast('Stopped Color Phase-2 Blind Validation Run', 'info');
+  },
+
+  verifyColorP2Integrity: () => {
+    const { colorP2ValidationRun, spins } = get();
+    if (!colorP2ValidationRun) return null;
+    return verifyColorPhase2Integrity(
+      colorP2ValidationRun,
+      colorP2ValidationRun.predictionCycles,
+      colorP2ValidationRun.evaluations,
+      spins
+    );
+  },
+
+  exportColorP2Validation: (format: 'json' | 'csv' | 'summary_md') => {
+    const { colorP2ValidationRun } = get();
+    if (!colorP2ValidationRun) {
+      get().showToast('No active or completed Color Phase-2 validation run to export', 'error');
+      return;
+    }
+    let content = '';
+    let fileName = '';
+    let mimeType = '';
+    if (format === 'json') {
+      content = exportColorPhase2ValidationAsJson(colorP2ValidationRun);
+      fileName = 'color-phase2-blind-validation.json';
+      mimeType = 'application/json';
+    } else if (format === 'csv') {
+      content = exportColorPhase2ValidationAsCsv(colorP2ValidationRun);
+      fileName = 'color-phase2-blind-validation.csv';
+      mimeType = 'text/csv';
+    } else {
+      content = exportColorPhase2SummaryMarkdown(colorP2ValidationRun);
+      fileName = 'color-phase2-summary.md';
+      mimeType = 'text/markdown';
+    }
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    get().showToast(`Exported ${fileName}`, 'success');
+  },
+
+  startColorP3ValidationRun: () => {
+    const { spins } = get();
+    // Create brand-new clean run starting at 0
+    const newRun = createNewColorPhase3ValidationRun(spins);
+
+    // Immediately freeze Cycle #1 BEFORE any actual outcome arrives
+    const initialCycle = freezeColorPhase3PreSpinCycle(newRun, spins);
+
+    // Persist run and Cycle #1 to Dexie and LocalStorage
+    saveColorPhase3ValidationRun(newRun);
+    try {
+      db.colorP3ValidationRuns.put(newRun).catch((e) => console.warn('[ColorPhase3] Dexie put run error:', e));
+      db.colorP3PredictionCycles.put(initialCycle).catch((e) => console.warn('[ColorPhase3] Dexie put cycle error:', e));
+    } catch (e) {}
+
+    // Synchronous state update
+    set({
+      colorP3ValidationRun: newRun,
+    });
+    get().showToast('Clean Color Phase-3 Validation Run Started (Target: Spin #1)', 'success');
+  },
+
+  stopColorP3ValidationRun: () => {
+    const { colorP3ValidationRun } = get();
+    if (!colorP3ValidationRun) return;
+    const stoppedRun: ColorP3ValidationRun = {
+      ...colorP3ValidationRun,
+      status: 'STOPPED',
+      endedAt: Date.now(),
+    };
+    saveColorPhase3ValidationRun(stoppedRun);
+    try {
+      db.colorP3ValidationRuns.put(stoppedRun).catch((e) => console.warn('[ColorPhase3] Dexie stop run error:', e));
+    } catch (e) {}
+    set({ colorP3ValidationRun: stoppedRun });
+    get().showToast('Stopped Color Phase-3 Blind Validation Run', 'info');
+  },
+
+  verifyColorP3Integrity: () => {
+    const { colorP3ValidationRun, spins } = get();
+    if (!colorP3ValidationRun) return null;
+    return verifyColorPhase3Integrity(
+      colorP3ValidationRun,
+      spins
+    );
+  },
+
+  exportColorP3Validation: (format: 'json' | 'csv' | 'summary_md') => {
+    const { colorP3ValidationRun } = get();
+    if (!colorP3ValidationRun) {
+      get().showToast('No active or completed Color Phase-3 validation run to export', 'error');
+      return;
+    }
+    let content = '';
+    let fileName = '';
+    let mimeType = '';
+    if (format === 'json') {
+      content = exportColorPhase3ValidationAsJson(colorP3ValidationRun);
+      fileName = 'color-phase3-blind-validation.json';
+      mimeType = 'application/json';
+    } else if (format === 'csv') {
+      content = exportColorPhase3ValidationAsCsv(colorP3ValidationRun);
+      fileName = 'color-phase3-blind-validation.csv';
+      mimeType = 'text/csv';
+    } else {
+      content = exportColorPhase3SummaryMarkdown(colorP3ValidationRun);
+      fileName = 'color-phase3-summary.md';
+      mimeType = 'text/markdown';
+    }
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    get().showToast(`Exported ${fileName}`, 'success');
   },
 
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),

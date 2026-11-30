@@ -1,0 +1,1376 @@
+{
+  "metadata": {
+    "runId": "val_color_p2_1792261221945_wt4vhb",
+    "startedAt": 1792261221945,
+    "status": "ACTIVE",
+    "engineVersion": "2.0.0-candidate",
+    "configHash": "color_p2_candidate_frozen_2026_10_17",
+    "isConfigLocked": true,
+    "startingHistoryLength": 254,
+    "startingHistoryHash": "h_254_n6pubr",
+    "totalSpinsRecorded": 361,
+    "freshValidationOpportunities": 107,
+    "cyclesCount": 108,
+    "evaluationsCount": 107,
+    "pendingCycleTargetSpin": 108
+  },
+  "integrity": {
+    "trustedCount": 0,
+    "unverifiableCount": 0,
+    "corruptedCount": 107,
+    "futureLeakage": false,
+    "verdict": "100% TRUSTED"
+  },
+  "competitorPerformance": {
+    "phase1": {
+      "competitor": "phase1",
+      "totalOpportunities": 107,
+      "issued": 37,
+      "hits": 21,
+      "misses": 16,
+      "noSignal": 70,
+      "coverage": 34.58,
+      "accuracy": 56.76,
+      "overallHitPerOpp": 19.63,
+      "diffVsRef": 8.11,
+      "diffVs50": 6.76,
+      "wilsonCi95": [
+        40.91,
+        71.33
+      ],
+      "pValRef": 0.3301,
+      "pVal50": 0.5114
+    },
+    "baseline50": {
+      "competitor": "baseline50",
+      "totalOpportunities": 107,
+      "issued": 91,
+      "hits": 38,
+      "misses": 53,
+      "noSignal": 16,
+      "coverage": 85.05,
+      "accuracy": 41.76,
+      "overallHitPerOpp": 35.51,
+      "diffVsRef": -6.89,
+      "diffVs50": -8.24,
+      "wilsonCi95": [
+        32.16,
+        52.02
+      ],
+      "pValRef": 0.2086,
+      "pVal50": 0.1418
+    },
+    "phase2": {
+      "competitor": "phase2",
+      "totalOpportunities": 107,
+      "issued": 26,
+      "hits": 10,
+      "misses": 16,
+      "noSignal": 81,
+      "coverage": 24.3,
+      "accuracy": 38.46,
+      "overallHitPerOpp": 9.35,
+      "diffVsRef": -10.19,
+      "diffVs50": -11.54,
+      "wilsonCi95": [
+        22.43,
+        57.47
+      ],
+      "pValRef": 0.3316,
+      "pVal50": 0.3269
+    }
+  },
+  "headToHead": {
+    "p2_vs_p1": {
+      "comparison": "phase2 vs phase1",
+      "bothIssued": 11,
+      "bothHit": 5,
+      "only_phase2_Hit": 0,
+      "only_phase1_Hit": 0,
+      "bothMiss": 6,
+      "samePredCount": 11,
+      "samePredPct": 100,
+      "oppPredCount": 0,
+      "oppPredPct": 0
+    },
+    "p2_vs_b50": {
+      "comparison": "phase2 vs baseline50",
+      "bothIssued": 25,
+      "bothHit": 8,
+      "only_phase2_Hit": 2,
+      "only_baseline50_Hit": 2,
+      "bothMiss": 13,
+      "samePredCount": 21,
+      "samePredPct": 84,
+      "oppPredCount": 4,
+      "oppPredPct": 16
+    },
+    "p1_vs_b50": {
+      "comparison": "phase1 vs baseline50",
+      "bothIssued": 30,
+      "bothHit": 10,
+      "only_phase1_Hit": 8,
+      "only_baseline50_Hit": 1,
+      "bothMiss": 11,
+      "samePredCount": 21,
+      "samePredPct": 70,
+      "oppPredCount": 9,
+      "oppPredPct": 30
+    }
+  },
+  "signalCalibration": {
+    "STRONG": {
+      "opportunities": 0,
+      "issued": 0,
+      "hits": 0,
+      "misses": 0,
+      "accuracy": 0,
+      "coverage": 0
+    },
+    "MEDIUM": {
+      "opportunities": 10,
+      "issued": 10,
+      "hits": 4,
+      "misses": 6,
+      "accuracy": 40,
+      "coverage": 9.35
+    },
+    "WEAK": {
+      "opportunities": 16,
+      "issued": 16,
+      "hits": 6,
+      "misses": 10,
+      "accuracy": 37.5,
+      "coverage": 14.95
+    },
+    "NO_SIGNAL": {
+      "opportunities": 81,
+      "issued": 0,
+      "hits": 0,
+      "misses": 0,
+      "accuracy": 0,
+      "coverage": 75.7
+    }
+  },
+  "marginCalibration": {
+    "buckets": [
+      {
+        "bucket": "0.0 - 3.9",
+        "count": 48,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 48,
+        "accuracy": null
+      },
+      {
+        "bucket": "4.0 - 7.9",
+        "count": 31,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 31,
+        "accuracy": null
+      },
+      {
+        "bucket": "8.0 - 11.9",
+        "count": 15,
+        "issued": 13,
+        "hits": 6,
+        "misses": 7,
+        "noSignal": 2,
+        "accuracy": 46.15
+      },
+      {
+        "bucket": "12.0 - 17.9",
+        "count": 13,
+        "issued": 13,
+        "hits": 4,
+        "misses": 9,
+        "noSignal": 0,
+        "accuracy": 30.77
+      },
+      {
+        "bucket": "18.0+",
+        "count": 0,
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "noSignal": 0,
+        "accuracy": null
+      }
+    ],
+    "correlation": -0.0724
+  },
+  "familyDiagnostics": {
+    "motif": {
+      "red": 40,
+      "black": 57,
+      "neutral": 10,
+      "hits": 48,
+      "misses": 49,
+      "zeroLoss": 0,
+      "sumContrib": 6.2429999999999986
+    },
+    "multiWindow": {
+      "red": 25,
+      "black": 73,
+      "neutral": 9,
+      "hits": 48,
+      "misses": 50,
+      "zeroLoss": 0,
+      "sumContrib": 0
+    },
+    "transition": {
+      "red": 5,
+      "black": 96,
+      "neutral": 6,
+      "hits": 51,
+      "misses": 50,
+      "zeroLoss": 0,
+      "sumContrib": 5.190999999999999
+    },
+    "streak": {
+      "red": 57,
+      "black": 50,
+      "neutral": 0,
+      "hits": 52,
+      "misses": 55,
+      "zeroLoss": 0,
+      "sumContrib": 0
+    },
+    "regime": {
+      "red": 2,
+      "black": 17,
+      "neutral": 88,
+      "hits": 6,
+      "misses": 13,
+      "zeroLoss": 0,
+      "sumContrib": 0
+    }
+  },
+  "familyAgreement": {
+    "0": {
+      "count": 20,
+      "issued": 0,
+      "hits": 0,
+      "misses": 0
+    },
+    "1": {
+      "count": 11,
+      "issued": 0,
+      "hits": 0,
+      "misses": 0
+    },
+    "2": {
+      "count": 46,
+      "issued": 8,
+      "hits": 1,
+      "misses": 7
+    },
+    "3": {
+      "count": 20,
+      "issued": 13,
+      "hits": 7,
+      "misses": 6
+    },
+    "4": {
+      "count": 10,
+      "issued": 5,
+      "hits": 2,
+      "misses": 3
+    },
+    "5": {
+      "count": 0,
+      "issued": 0,
+      "hits": 0,
+      "misses": 0
+    }
+  },
+  "motifDiagnostics": {
+    "2": {
+      "count": 107,
+      "hits": 10,
+      "misses": 16,
+      "sumSupport": 7252
+    }
+  },
+  "multiWindowDiagnostics": {
+    "windows": {
+      "w5": {
+        "redLeans": 41,
+        "blackLeans": 66,
+        "neutral": 0,
+        "hits": 56,
+        "misses": 51
+      },
+      "w10": {
+        "redLeans": 34,
+        "blackLeans": 49,
+        "neutral": 24,
+        "hits": 43,
+        "misses": 40
+      },
+      "w20": {
+        "redLeans": 39,
+        "blackLeans": 59,
+        "neutral": 9,
+        "hits": 49,
+        "misses": 49
+      },
+      "w30": {
+        "redLeans": 28,
+        "blackLeans": 77,
+        "neutral": 2,
+        "hits": 54,
+        "misses": 51
+      },
+      "w50": {
+        "redLeans": 19,
+        "blackLeans": 72,
+        "neutral": 16,
+        "hits": 38,
+        "misses": 53
+      },
+      "w100": {
+        "redLeans": 0,
+        "blackLeans": 106,
+        "neutral": 1,
+        "hits": 56,
+        "misses": 50
+      },
+      "full": {
+        "redLeans": 0,
+        "blackLeans": 107,
+        "neutral": 0,
+        "hits": 57,
+        "misses": 50
+      }
+    },
+    "divergence_10_50": {
+      "count": 30,
+      "shortWon": 20,
+      "longWon": 10,
+      "zeroCount": 0
+    },
+    "divergence_20_100": {
+      "count": 38,
+      "shortWon": 17,
+      "longWon": 21,
+      "zeroCount": 0
+    }
+  },
+  "transitions": {
+    "R->R": 24,
+    "R->B": 26,
+    "B->R": 26,
+    "B->B": 31,
+    "R->0": 0,
+    "B->0": 0,
+    "0->R": 0,
+    "0->B": 0,
+    "0->0": 0
+  },
+  "streakDynamics": {
+    "1": {
+      "occurrences": 52,
+      "continued": 24,
+      "reversed": 28,
+      "zero": 0,
+      "p2Cont": 6,
+      "p2Rev": 11,
+      "p2NoSig": 35,
+      "p2Hits": 8,
+      "p2Miss": 9
+    },
+    "2": {
+      "occurrences": 25,
+      "continued": 16,
+      "reversed": 9,
+      "zero": 0,
+      "p2Cont": 1,
+      "p2Rev": 2,
+      "p2NoSig": 22,
+      "p2Hits": 0,
+      "p2Miss": 3
+    },
+    "3": {
+      "occurrences": 16,
+      "continued": 8,
+      "reversed": 8,
+      "zero": 0,
+      "p2Cont": 1,
+      "p2Rev": 1,
+      "p2NoSig": 14,
+      "p2Hits": 1,
+      "p2Miss": 1
+    },
+    "4": {
+      "occurrences": 7,
+      "continued": 4,
+      "reversed": 3,
+      "zero": 0,
+      "p2Cont": 1,
+      "p2Rev": 0,
+      "p2NoSig": 6,
+      "p2Hits": 0,
+      "p2Miss": 1
+    },
+    "5+": {
+      "occurrences": 7,
+      "continued": 3,
+      "reversed": 4,
+      "zero": 0,
+      "p2Cont": 3,
+      "p2Rev": 0,
+      "p2NoSig": 4,
+      "p2Hits": 1,
+      "p2Miss": 2
+    }
+  },
+  "alternationDynamics": {
+    "2+": 52,
+    "3+": 28,
+    "4+": 17,
+    "5+": 10
+  },
+  "regimePerformance": {
+    "BALANCED": {
+      "opportunities": 42,
+      "p1Issued": 13,
+      "p1Hits": 7,
+      "p1Miss": 6,
+      "b50Issued": 34,
+      "b50Hits": 17,
+      "b50Miss": 17,
+      "p2Issued": 8,
+      "p2Hits": 4,
+      "p2Miss": 4,
+      "p2NoSig": 34
+    },
+    "ALTERNATING": {
+      "opportunities": 16,
+      "p1Issued": 11,
+      "p1Hits": 8,
+      "p1Miss": 3,
+      "b50Issued": 13,
+      "b50Hits": 5,
+      "b50Miss": 8,
+      "p2Issued": 1,
+      "p2Hits": 1,
+      "p2Miss": 0,
+      "p2NoSig": 15
+    },
+    "SWITCH_HEAVY": {
+      "opportunities": 2,
+      "p1Issued": 1,
+      "p1Hits": 1,
+      "p1Miss": 0,
+      "b50Issued": 2,
+      "b50Hits": 1,
+      "b50Miss": 1,
+      "p2Issued": 0,
+      "p2Hits": 0,
+      "p2Miss": 0,
+      "p2NoSig": 2
+    },
+    "BLACK_DOMINANT": {
+      "opportunities": 17,
+      "p1Issued": 6,
+      "p1Hits": 2,
+      "p1Miss": 4,
+      "b50Issued": 17,
+      "b50Hits": 6,
+      "b50Miss": 11,
+      "p2Issued": 12,
+      "p2Hits": 4,
+      "p2Miss": 8,
+      "p2NoSig": 5
+    },
+    "STREAKING": {
+      "opportunities": 8,
+      "p1Issued": 2,
+      "p1Hits": 1,
+      "p1Miss": 1,
+      "b50Issued": 7,
+      "b50Hits": 2,
+      "b50Miss": 5,
+      "p2Issued": 3,
+      "p2Hits": 1,
+      "p2Miss": 2,
+      "p2NoSig": 5
+    },
+    "TRANSITIONING": {
+      "opportunities": 11,
+      "p1Issued": 1,
+      "p1Hits": 0,
+      "p1Miss": 1,
+      "b50Issued": 10,
+      "b50Hits": 4,
+      "b50Miss": 6,
+      "p2Issued": 2,
+      "p2Hits": 0,
+      "p2Miss": 2,
+      "p2NoSig": 9
+    },
+    "HIGH_ENTROPY": {
+      "opportunities": 9,
+      "p1Issued": 1,
+      "p1Hits": 1,
+      "p1Miss": 0,
+      "b50Issued": 8,
+      "b50Hits": 3,
+      "b50Miss": 5,
+      "p2Issued": 0,
+      "p2Hits": 0,
+      "p2Miss": 0,
+      "p2NoSig": 9
+    },
+    "RED_DOMINANT": {
+      "opportunities": 2,
+      "p1Issued": 2,
+      "p1Hits": 1,
+      "p1Miss": 1,
+      "b50Issued": 0,
+      "b50Hits": 0,
+      "b50Miss": 0,
+      "p2Issued": 0,
+      "p2Hits": 0,
+      "p2Miss": 0,
+      "p2NoSig": 2
+    }
+  },
+  "colorBias": {
+    "actualOutcomes": {
+      "red": 50,
+      "black": 57,
+      "zero": 0
+    },
+    "phase1": {
+      "competitor": "phase1",
+      "redPred": 8,
+      "redHits": 4,
+      "redMiss": 4,
+      "redAcc": 50,
+      "blackPred": 29,
+      "blackHits": 17,
+      "blackMiss": 12,
+      "blackAcc": 58.62,
+      "noSig": 70,
+      "redShareIssued": 21.62,
+      "blackShareIssued": 78.38
+    },
+    "baseline50": {
+      "competitor": "baseline50",
+      "redPred": 19,
+      "redHits": 5,
+      "redMiss": 14,
+      "redAcc": 26.32,
+      "blackPred": 72,
+      "blackHits": 33,
+      "blackMiss": 39,
+      "blackAcc": 45.83,
+      "noSig": 16,
+      "redShareIssued": 20.88,
+      "blackShareIssued": 79.12
+    },
+    "phase2": {
+      "competitor": "phase2",
+      "redPred": 0,
+      "redHits": 0,
+      "redMiss": 0,
+      "redAcc": 0,
+      "blackPred": 26,
+      "blackHits": 10,
+      "blackMiss": 16,
+      "blackAcc": 38.46,
+      "noSig": 81,
+      "redShareIssued": 0,
+      "blackShareIssued": 100
+    }
+  },
+  "predictionInertia": {
+    "phase1": {
+      "competitor": "phase1",
+      "switches": 14,
+      "repeats": 22,
+      "switchRate": 38.89,
+      "repeatRate": 61.11,
+      "maxRedStreak": 2,
+      "maxBlackStreak": 14
+    },
+    "baseline50": {
+      "competitor": "baseline50",
+      "switches": 4,
+      "repeats": 86,
+      "switchRate": 4.44,
+      "repeatRate": 95.56,
+      "maxRedStreak": 18,
+      "maxBlackStreak": 58
+    },
+    "phase2": {
+      "competitor": "phase2",
+      "switches": 0,
+      "repeats": 25,
+      "switchRate": 0,
+      "repeatRate": 100,
+      "maxRedStreak": 0,
+      "maxBlackStreak": 26
+    }
+  },
+  "hitMissStreaks": {
+    "phase1": {
+      "competitor": "phase1",
+      "maxHitStreak": 4,
+      "maxMissStreak": 4,
+      "currentStreak": "1 HIT",
+      "hitStreakDistribution": {
+        "1": 5,
+        "2": 2,
+        "3": 0,
+        "4": 3,
+        "5+": 0
+      },
+      "missStreakDistribution": {
+        "1": 5,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5+": 0
+      }
+    },
+    "baseline50": {
+      "competitor": "baseline50",
+      "maxHitStreak": 5,
+      "maxMissStreak": 9,
+      "currentStreak": "3 HIT",
+      "hitStreakDistribution": {
+        "1": 13,
+        "2": 4,
+        "3": 4,
+        "4": 0,
+        "5+": 1
+      },
+      "missStreakDistribution": {
+        "1": 11,
+        "2": 4,
+        "3": 2,
+        "4": 2,
+        "5+": 3
+      }
+    },
+    "phase2": {
+      "competitor": "phase2",
+      "maxHitStreak": 4,
+      "maxMissStreak": 6,
+      "currentStreak": "6 MISS",
+      "hitStreakDistribution": {
+        "1": 6,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5+": 0
+      },
+      "missStreakDistribution": {
+        "1": 3,
+        "2": 2,
+        "3": 1,
+        "4": 0,
+        "5+": 1
+      }
+    }
+  },
+  "chronologicalStability": [
+    {
+      "block": "Spins 1-25",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 7,
+        "hits": 6,
+        "misses": 1,
+        "accuracy": 85.71,
+        "coverage": 28
+      },
+      "baseline50": {
+        "issued": 22,
+        "hits": 13,
+        "misses": 9,
+        "accuracy": 59.09,
+        "coverage": 88
+      },
+      "phase2": {
+        "issued": 7,
+        "hits": 3,
+        "misses": 4,
+        "accuracy": 42.86,
+        "coverage": 28
+      }
+    },
+    {
+      "block": "Spins 26-50",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 7,
+        "hits": 2,
+        "misses": 5,
+        "accuracy": 28.57,
+        "coverage": 28
+      },
+      "baseline50": {
+        "issued": 25,
+        "hits": 11,
+        "misses": 14,
+        "accuracy": 44,
+        "coverage": 100
+      },
+      "phase2": {
+        "issued": 10,
+        "hits": 5,
+        "misses": 5,
+        "accuracy": 50,
+        "coverage": 40
+      }
+    },
+    {
+      "block": "Spins 51-75",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 13,
+        "hits": 7,
+        "misses": 6,
+        "accuracy": 53.85,
+        "coverage": 52
+      },
+      "baseline50": {
+        "issued": 20,
+        "hits": 7,
+        "misses": 13,
+        "accuracy": 35,
+        "coverage": 80
+      },
+      "phase2": {
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      }
+    },
+    {
+      "block": "Spins 76-100",
+      "totalSpins": 25,
+      "phase1": {
+        "issued": 8,
+        "hits": 5,
+        "misses": 3,
+        "accuracy": 62.5,
+        "coverage": 32
+      },
+      "baseline50": {
+        "issued": 19,
+        "hits": 4,
+        "misses": 15,
+        "accuracy": 21.05,
+        "coverage": 76
+      },
+      "phase2": {
+        "issued": 9,
+        "hits": 2,
+        "misses": 7,
+        "accuracy": 22.22,
+        "coverage": 36
+      }
+    },
+    {
+      "block": "Spins 101-107",
+      "totalSpins": 7,
+      "phase1": {
+        "issued": 2,
+        "hits": 1,
+        "misses": 1,
+        "accuracy": 50,
+        "coverage": 28.57
+      },
+      "baseline50": {
+        "issued": 5,
+        "hits": 3,
+        "misses": 2,
+        "accuracy": 60,
+        "coverage": 71.43
+      },
+      "phase2": {
+        "issued": 0,
+        "hits": 0,
+        "misses": 0,
+        "accuracy": 0,
+        "coverage": 0
+      }
+    }
+  ],
+  "zeroAudit": [],
+  "hitVsMissComparison": {
+    "sampleSize": {
+      "hits": 10,
+      "misses": 16
+    },
+    "avgScoreMargin": {
+      "hits": 11.7,
+      "misses": 12.08
+    },
+    "avgAgreement": {
+      "hits": 3.1,
+      "misses": 2.75
+    },
+    "avgEntropy": {
+      "hits": 0.96,
+      "misses": 0.96
+    },
+    "avgStreakLength": {
+      "hits": 1.6,
+      "misses": 2.06
+    },
+    "avgMotifSupport": {
+      "hits": 64.6,
+      "misses": 69.19
+    },
+    "avgShortVsLongDiv": {
+      "hits": -0.09,
+      "misses": -0.12
+    }
+  },
+  "missForensics": [
+    {
+      "spinNumber": 4,
+      "actualPocket": 27,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 13.4,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "BLACK",
+      "entropy": 0.971,
+      "motifSupport": 58,
+      "motifMatched": "RED-BLACK",
+      "transitionBias": -0.008,
+      "shortVsLongDiv": -0.26,
+      "failureTag": "ORDINARY_VARIANCE"
+    },
+    {
+      "spinNumber": 15,
+      "actualPocket": 27,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 13.2,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.971,
+      "motifSupport": 61,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.103,
+      "shortVsLongDiv": -0.02,
+      "failureTag": "MOTIF_FAILURE"
+    },
+    {
+      "spinNumber": 21,
+      "actualPocket": 16,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 16.8,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "STREAKING",
+      "streakLength": 5,
+      "streakColor": "BLACK",
+      "entropy": 0.943,
+      "motifSupport": 65,
+      "motifMatched": "BLACK-BLACK",
+      "transitionBias": -0.029,
+      "shortVsLongDiv": -0.42,
+      "failureTag": "STREAK_CONTINUATION_FAILURE"
+    },
+    {
+      "spinNumber": 23,
+      "actualPocket": 34,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 14.4,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "BLACK",
+      "entropy": 0.943,
+      "motifSupport": 63,
+      "motifMatched": "RED-BLACK",
+      "transitionBias": -0.022,
+      "shortVsLongDiv": -0.2,
+      "failureTag": "ORDINARY_VARIANCE"
+    },
+    {
+      "spinNumber": 26,
+      "actualPocket": 3,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 10.2,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 2,
+      "streakColor": "BLACK",
+      "entropy": 0.943,
+      "motifSupport": 66,
+      "motifMatched": "BLACK-BLACK",
+      "transitionBias": -0.022,
+      "shortVsLongDiv": 0.02,
+      "failureTag": "ORDINARY_VARIANCE"
+    },
+    {
+      "spinNumber": 34,
+      "actualPocket": 21,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 14.6,
+      "agreement": 4,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 66,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.131,
+      "shortVsLongDiv": 0,
+      "failureTag": "CONSENSUS_WRONG"
+    },
+    {
+      "spinNumber": 35,
+      "actualPocket": 5,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 12.8,
+      "agreement": 4,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 2,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 48,
+      "motifMatched": "RED-RED",
+      "transitionBias": -0.122,
+      "shortVsLongDiv": 0,
+      "failureTag": "CONSENSUS_WRONG"
+    },
+    {
+      "spinNumber": 37,
+      "actualPocket": 16,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 8.8,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "BLACK",
+      "entropy": 0.943,
+      "motifSupport": 67,
+      "motifMatched": "RED-BLACK",
+      "transitionBias": -0.021,
+      "shortVsLongDiv": 0.2,
+      "failureTag": "MOTIF_FAILURE"
+    },
+    {
+      "spinNumber": 38,
+      "actualPocket": 32,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 9.8,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.971,
+      "motifSupport": 67,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.12,
+      "shortVsLongDiv": 0.4,
+      "failureTag": "MOTIF_FAILURE"
+    },
+    {
+      "spinNumber": 79,
+      "actualPocket": 34,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 9.4,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "TRANSITIONING",
+      "streakLength": 6,
+      "streakColor": "BLACK",
+      "entropy": 0.99,
+      "motifSupport": 79,
+      "motifMatched": "BLACK-BLACK",
+      "transitionBias": -0.018,
+      "shortVsLongDiv": -0.52,
+      "failureTag": "STREAK_CONTINUATION_FAILURE"
+    },
+    {
+      "spinNumber": 81,
+      "actualPocket": 18,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 8,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "TRANSITIONING",
+      "streakLength": 1,
+      "streakColor": "BLACK",
+      "entropy": 0.99,
+      "motifSupport": 78,
+      "motifMatched": "RED-BLACK",
+      "transitionBias": -0.012,
+      "shortVsLongDiv": -0.32,
+      "failureTag": "ORDINARY_VARIANCE"
+    },
+    {
+      "spinNumber": 86,
+      "actualPocket": 25,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 12.6,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "STREAKING",
+      "streakLength": 4,
+      "streakColor": "BLACK",
+      "entropy": 0.971,
+      "motifSupport": 82,
+      "motifMatched": "BLACK-BLACK",
+      "transitionBias": -0.024,
+      "shortVsLongDiv": -0.28,
+      "failureTag": "STREAK_CONTINUATION_FAILURE"
+    },
+    {
+      "spinNumber": 87,
+      "actualPocket": 16,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 15.4,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.971,
+      "motifSupport": 79,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.101,
+      "shortVsLongDiv": -0.3,
+      "failureTag": "MOTIF_FAILURE"
+    },
+    {
+      "spinNumber": 92,
+      "actualPocket": 19,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 10.8,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 3,
+      "streakColor": "BLACK",
+      "entropy": 0.904,
+      "motifSupport": 84,
+      "motifMatched": "BLACK-BLACK",
+      "transitionBias": -0.029,
+      "shortVsLongDiv": -0.04,
+      "failureTag": "STREAK_CONTINUATION_FAILURE"
+    },
+    {
+      "spinNumber": 93,
+      "actualPocket": 9,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 13.6,
+      "agreement": 4,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 80,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.092,
+      "shortVsLongDiv": -0.06,
+      "failureTag": "CONSENSUS_WRONG"
+    },
+    {
+      "spinNumber": 94,
+      "actualPocket": 19,
+      "actualColor": "RED",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 9.4,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 2,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 64,
+      "motifMatched": "RED-RED",
+      "transitionBias": -0.085,
+      "shortVsLongDiv": -0.08,
+      "failureTag": "ORDINARY_VARIANCE"
+    }
+  ],
+  "hitForensics": [
+    {
+      "spinNumber": 3,
+      "actualPocket": 8,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 10.2,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.971,
+      "motifSupport": 57,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.081,
+      "shortVsLongDiv": -0.08
+    },
+    {
+      "spinNumber": 22,
+      "actualPocket": 2,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 16,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.971,
+      "motifSupport": 62,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.102,
+      "shortVsLongDiv": -0.22
+    },
+    {
+      "spinNumber": 24,
+      "actualPocket": 4,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 14,
+      "agreement": 4,
+      "conflict": 0,
+      "regime": "ALTERNATING",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 63,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.109,
+      "shortVsLongDiv": 0
+    },
+    {
+      "spinNumber": 27,
+      "actualPocket": 4,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 13.4,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.971,
+      "motifSupport": 64,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.117,
+      "shortVsLongDiv": 0
+    },
+    {
+      "spinNumber": 28,
+      "actualPocket": 17,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 11.2,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "BLACK",
+      "entropy": 0.943,
+      "motifSupport": 65,
+      "motifMatched": "RED-BLACK",
+      "transitionBias": -0.014,
+      "shortVsLongDiv": 0.02
+    },
+    {
+      "spinNumber": 30,
+      "actualPocket": 26,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "MEDIUM",
+      "scoreMargin": 14.4,
+      "agreement": 4,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 65,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.124,
+      "shortVsLongDiv": 0
+    },
+    {
+      "spinNumber": 31,
+      "actualPocket": 10,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 11.2,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 1,
+      "streakColor": "BLACK",
+      "entropy": 0.943,
+      "motifSupport": 66,
+      "motifMatched": "RED-BLACK",
+      "transitionBias": -0.014,
+      "shortVsLongDiv": 0
+    },
+    {
+      "spinNumber": 36,
+      "actualPocket": 26,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 8.8,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BLACK_DOMINANT",
+      "streakLength": 3,
+      "streakColor": "RED",
+      "entropy": 0.943,
+      "motifSupport": 49,
+      "motifMatched": "RED-RED",
+      "transitionBias": -0.113,
+      "shortVsLongDiv": 0.2
+    },
+    {
+      "spinNumber": 78,
+      "actualPocket": 35,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 9,
+      "agreement": 2,
+      "conflict": 0,
+      "regime": "STREAKING",
+      "streakLength": 5,
+      "streakColor": "BLACK",
+      "entropy": 0.99,
+      "motifSupport": 78,
+      "motifMatched": "BLACK-BLACK",
+      "transitionBias": -0.012,
+      "shortVsLongDiv": -0.52
+    },
+    {
+      "spinNumber": 80,
+      "actualPocket": 17,
+      "actualColor": "BLACK",
+      "predictedColor": "BLACK",
+      "signal": "WEAK",
+      "scoreMargin": 8.8,
+      "agreement": 3,
+      "conflict": 0,
+      "regime": "BALANCED",
+      "streakLength": 1,
+      "streakColor": "RED",
+      "entropy": 0.99,
+      "motifSupport": 77,
+      "motifMatched": "BLACK-RED",
+      "transitionBias": -0.088,
+      "shortVsLongDiv": -0.32
+    }
+  ],
+  "flatBetSimulation": {
+    "phase1": {
+      "competitor": "phase1",
+      "startingBankroll": 4000,
+      "fixedStake": 100,
+      "bets": 37,
+      "wins": 21,
+      "losses": 16,
+      "endingBankroll": 4500,
+      "netPL": 500,
+      "peakBankroll": 4700,
+      "troughBankroll": 3900,
+      "maxDrawdownAmount": 600,
+      "maxDrawdownPct": 12.77,
+      "maxLosingStreak": 4
+    },
+    "baseline50": {
+      "competitor": "baseline50",
+      "startingBankroll": 4000,
+      "fixedStake": 100,
+      "bets": 91,
+      "wins": 38,
+      "losses": 53,
+      "endingBankroll": 2500,
+      "netPL": -1500,
+      "peakBankroll": 4700,
+      "troughBankroll": 2200,
+      "maxDrawdownAmount": 2500,
+      "maxDrawdownPct": 53.19,
+      "maxLosingStreak": 9
+    },
+    "phase2": {
+      "competitor": "phase2",
+      "startingBankroll": 4000,
+      "fixedStake": 100,
+      "bets": 26,
+      "wins": 10,
+      "losses": 16,
+      "endingBankroll": 3400,
+      "netPL": -600,
+      "peakBankroll": 4200,
+      "troughBankroll": 3400,
+      "maxDrawdownAmount": 800,
+      "maxDrawdownPct": 19.05,
+      "maxLosingStreak": 6
+    }
+  }
+}

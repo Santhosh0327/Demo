@@ -1,0 +1,618 @@
+{
+  "timestamp": 1792156718215,
+  "session": {
+    "sessionId": "session_default",
+    "sessionName": "Main Session",
+    "totalPersistedSpins": 446,
+    "firstSpinIndex": 1,
+    "latestSpinIndex": 446,
+    "currentHistoryLength": 446,
+    "latest10Spins": [
+      {
+        "id": "spin_1792155860749_idx437",
+        "idx": 437,
+        "number": "28",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155860750_idx438",
+        "idx": 438,
+        "number": "21",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155860751_idx439",
+        "idx": 439,
+        "number": "15",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155860752_idx440",
+        "idx": 440,
+        "number": "6",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155912147_idx441",
+        "idx": 441,
+        "number": "20",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155938028_idx442",
+        "idx": 442,
+        "number": "26",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155961397_idx443",
+        "idx": 443,
+        "number": "1",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792155999441_idx444",
+        "idx": 444,
+        "number": "22",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792156040903_idx445",
+        "idx": 445,
+        "number": "26",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_548"
+      },
+      {
+        "id": "spin_1792156094589_idx446",
+        "idx": 446,
+        "number": "30",
+        "sessionId": "session_default",
+        "file": "000714.ldb:block_549"
+      }
+    ]
+  },
+  "activeValidationRuns": [
+    {
+      "name": "V1 vs V2 Phase-1 Run",
+      "runId": "val_v1v2_1792149091669_r5db3s",
+      "status": "ACTIVE",
+      "engineVersion": "V1: 1.0.0-canonical | V2: 2.0.1-phase1",
+      "configHash": "V1: v1_canonical_frozen_hash_2026 | V2: v2_phase1_frozen_2026_10_15",
+      "startSpinIndex": 250,
+      "startHistoryCount": 249,
+      "isConfigLocked": true,
+      "totalSettledSpins": 99
+    },
+    {
+      "name": "Phase-2 3-Way Top18 & Two-Dozen Run",
+      "runId": "val_p2_2d_1792149305251_v2royc",
+      "status": "ACTIVE",
+      "engineVersion": "V2P2: 2.1.0-research | TwoDozen: 2.1.0-research-twodozen",
+      "configHash": "v2_phase2_frozen_2026_10_15 | twodozen_v2_frozen_2026_10_15",
+      "startSpinIndex": 262,
+      "startHistoryCount": 261,
+      "isConfigLocked": false,
+      "totalSettledSpins": 89
+    },
+    {
+      "name": "Two-Dozen Phase-3 Excluded Dozen Run",
+      "runId": "val_p3_2d_1792154136039_r5ha86",
+      "status": "ACTIVE",
+      "engineVersion": "3.0.0-research",
+      "configHash": "twodozen_p3_frozen_2026_10_16",
+      "startSpinIndex": 390,
+      "startHistoryCount": 390,
+      "isConfigLocked": true,
+      "totalSettledSpins": 13
+    }
+  ],
+  "dataIntegrity": {
+    "futureLeakageDetected": false,
+    "postSpinPredictionUsed": false,
+    "duplicateSettlementDetected": false,
+    "missingPreSpinSnapshotCount": 0,
+    "invalidEvaluationCount": 0,
+    "undoIntegrity": {
+      "status": "FAIL",
+      "v1v2DuplicateIndices": [
+        {
+          "spinIndex": 286,
+          "count": 2
+        },
+        {
+          "spinIndex": 391,
+          "count": 5
+        }
+      ],
+      "v1v2Mismatches": [
+        {
+          "recordNumber": 7,
+          "spinIndex": 256,
+          "recordActual": "35",
+          "idbActual": "24"
+        },
+        {
+          "recordNumber": 8,
+          "spinIndex": 257,
+          "recordActual": "24",
+          "idbActual": "27"
+        },
+        {
+          "recordNumber": 35,
+          "spinIndex": 286,
+          "recordActual": "12",
+          "idbActual": "34"
+        },
+        {
+          "recordNumber": 83,
+          "spinIndex": 391,
+          "recordActual": "18",
+          "idbActual": "10"
+        }
+      ],
+      "p2DuplicateIndices": [
+        {
+          "spinIndex": 286,
+          "count": 2
+        },
+        {
+          "spinIndex": 391,
+          "count": 5
+        }
+      ],
+      "p2Mismatches": [
+        {
+          "recordNumber": 25,
+          "spinIndex": 286,
+          "recordActual": "12",
+          "idbActual": "34"
+        },
+        {
+          "recordNumber": 73,
+          "spinIndex": 391,
+          "recordActual": "18",
+          "idbActual": "10"
+        }
+      ],
+      "p3DuplicateIndices": [],
+      "p3Mismatches": [
+        {
+          "recordNumber": 1,
+          "spinIndex": 391,
+          "recordActual": 18,
+          "idbActual": "10"
+        }
+      ]
+    }
+  },
+  "top18Performance": {
+    "v1": {
+      "total": 89,
+      "hits": 48,
+      "misses": 41,
+      "rate": 53.93258426966292,
+      "lift": 5.283935621014265,
+      "currentStreak": "1 HIT",
+      "currentHitStreak": 1,
+      "currentMissStreak": 0,
+      "longestHitStreak": 6,
+      "longestMissStreak": 4,
+      "hitRanks": {
+        "1-6": 23,
+        "7-12": 12,
+        "13-18": 13
+      },
+      "avgHitRank": 7.916666666666667,
+      "medianHitRank": 7,
+      "missRanks": {
+        "19-21": 7,
+        "22-24": 5,
+        "25-30": 9,
+        "31-37": 20
+      },
+      "avgMissRank": 28.682926829268293,
+      "medianMissRank": 30
+    },
+    "v2Phase1": {
+      "total": 89,
+      "hits": 46,
+      "misses": 43,
+      "rate": 51.68539325842697,
+      "lift": 3.0367446097783173,
+      "currentStreak": "1 HIT",
+      "currentHitStreak": 1,
+      "currentMissStreak": 0,
+      "longestHitStreak": 6,
+      "longestMissStreak": 5,
+      "hitRanks": {
+        "1-6": 24,
+        "7-12": 11,
+        "13-18": 11
+      },
+      "avgHitRank": 7.543478260869565,
+      "medianHitRank": 6,
+      "missRanks": {
+        "19-21": 6,
+        "22-24": 7,
+        "25-30": 17,
+        "31-37": 13
+      },
+      "avgMissRank": 28.302325581395348,
+      "medianMissRank": 27
+    },
+    "v2Phase2": {
+      "total": 89,
+      "hits": 43,
+      "misses": 46,
+      "rate": 48.31460674157304,
+      "lift": -0.33404190707561554,
+      "currentStreak": "1 HIT",
+      "currentHitStreak": 1,
+      "currentMissStreak": 0,
+      "longestHitStreak": 6,
+      "longestMissStreak": 7,
+      "hitRanks": {
+        "1-6": 22,
+        "7-12": 15,
+        "13-18": 6
+      },
+      "avgHitRank": 6.906976744186046,
+      "medianHitRank": 6,
+      "missRanks": {
+        "19-21": 5,
+        "22-24": 8,
+        "25-30": 20,
+        "31-37": 13
+      },
+      "avgMissRank": 28.195652173913043,
+      "medianMissRank": 27
+    },
+    "rawReference": 48.6486486486,
+    "agreementMatrix": {
+      "allThreeHit": 35,
+      "allThreeMiss": 33,
+      "v1OnlyHit": 7,
+      "v2p1OnlyHit": 3,
+      "v2p2OnlyHit": 0,
+      "v1_v2p1_agree": 71,
+      "v1_v2p2_agree": 74,
+      "v2p1_v2p2_agree": 80
+    }
+  },
+  "twoDozenPhase3": {
+    "totalValidationSpins": 13,
+    "predictionsIssued": 13,
+    "noSignalCount": 0,
+    "coverageRate": 100,
+    "hits": 5,
+    "misses": 8,
+    "conditionalHitRate": 38.46153846153847,
+    "rawReference": 64.86486486486487,
+    "breakEvenReference": 66.66666666666666,
+    "liftVsRawReference": -26.403326403326403,
+    "liftVsBreakEven": -28.20512820512819,
+    "sampleSizeClassification": "VERY EARLY",
+    "researchTargetDifferences": {
+      "target80Diff": -41.53846153846153,
+      "target90Diff": -51.53846153846153
+    },
+    "pairBreakdown": {
+      "D1+D2": {
+        "total": 2,
+        "hits": 0,
+        "misses": 2
+      },
+      "D1+D3": {
+        "total": 6,
+        "hits": 2,
+        "misses": 4
+      },
+      "D2+D3": {
+        "total": 5,
+        "hits": 3,
+        "misses": 2
+      }
+    },
+    "exclusionBreakdown": {
+      "EXCLUDE_D1": {
+        "total": 5,
+        "hits": 3,
+        "misses": 2
+      },
+      "EXCLUDE_D2": {
+        "total": 6,
+        "hits": 2,
+        "misses": 4
+      },
+      "EXCLUDE_D3": {
+        "total": 2,
+        "hits": 0,
+        "misses": 2
+      }
+    },
+    "signalQualityBreakdown": {
+      "STRONG": {
+        "total": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "MEDIUM": {
+        "total": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "WEAK": {
+        "total": 13,
+        "hits": 5,
+        "misses": 8
+      },
+      "NO_SIGNAL": {
+        "total": 0,
+        "hits": 0,
+        "misses": 0
+      }
+    },
+    "zeroAnalysis": {
+      "zeroCount": 1,
+      "zeroPercentage": 7.6923076923076925,
+      "issuedPredictionsLostToZero": 1,
+      "zerosInfo": [
+        {
+          "validationSpinNumber": 2,
+          "spinIndex": 398,
+          "preSpinSignalQuality": "WEAK",
+          "confidenceScore": 19,
+          "selectedPair": "D1+D3"
+        }
+      ]
+    },
+    "streaks": {
+      "currentHitStreak": 2,
+      "currentMissStreak": 0,
+      "longestHitStreak": 2,
+      "longestMissStreak": 5,
+      "missStreaksGte2Count": 2,
+      "missStreaksGte2": [
+        [
+          {
+            "validationSpinNumber": 1,
+            "spinIndex": 391,
+            "actualNumber": 18,
+            "actualDozen": "D2",
+            "excludedDozen": "D2",
+            "signalQuality": "WEAK"
+          },
+          {
+            "validationSpinNumber": 2,
+            "spinIndex": 398,
+            "actualNumber": 0,
+            "actualDozen": "ZERO",
+            "excludedDozen": "D2",
+            "signalQuality": "WEAK"
+          }
+        ],
+        [
+          {
+            "validationSpinNumber": 7,
+            "spinIndex": 403,
+            "actualNumber": 15,
+            "actualDozen": "D2",
+            "excludedDozen": "D2",
+            "signalQuality": "WEAK"
+          },
+          {
+            "validationSpinNumber": 8,
+            "spinIndex": 404,
+            "actualNumber": 18,
+            "actualDozen": "D2",
+            "excludedDozen": "D2",
+            "signalQuality": "WEAK"
+          },
+          {
+            "validationSpinNumber": 9,
+            "spinIndex": 405,
+            "actualNumber": 11,
+            "actualDozen": "D1",
+            "excludedDozen": "D1",
+            "signalQuality": "WEAK"
+          },
+          {
+            "validationSpinNumber": 10,
+            "spinIndex": 433,
+            "actualNumber": 29,
+            "actualDozen": "D3",
+            "excludedDozen": "D3",
+            "signalQuality": "WEAK"
+          },
+          {
+            "validationSpinNumber": 11,
+            "spinIndex": 434,
+            "actualNumber": 31,
+            "actualDozen": "D3",
+            "excludedDozen": "D3",
+            "signalQuality": "WEAK"
+          }
+        ]
+      ]
+    },
+    "chronologicalRecords": [
+      {
+        "spinNumber": 1,
+        "spinIndex": 391,
+        "actualNumber": 18,
+        "actualDozen": "D2",
+        "excludedDozen": "D2",
+        "selectedPair": "D1+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 21.7,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 2,
+        "spinIndex": 398,
+        "actualNumber": 0,
+        "actualDozen": "ZERO",
+        "excludedDozen": "D2",
+        "selectedPair": "D1+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 19,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 3,
+        "spinIndex": 399,
+        "actualNumber": 36,
+        "actualDozen": "D3",
+        "excludedDozen": "D2",
+        "selectedPair": "D1+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 20,
+        "result": "HIT"
+      },
+      {
+        "spinNumber": 4,
+        "spinIndex": 400,
+        "actualNumber": 17,
+        "actualDozen": "D2",
+        "excludedDozen": "D1",
+        "selectedPair": "D2+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 24.6,
+        "result": "HIT"
+      },
+      {
+        "spinNumber": 5,
+        "spinIndex": 401,
+        "actualNumber": 10,
+        "actualDozen": "D1",
+        "excludedDozen": "D1",
+        "selectedPair": "D2+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 33.3,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 6,
+        "spinIndex": 402,
+        "actualNumber": 31,
+        "actualDozen": "D3",
+        "excludedDozen": "D2",
+        "selectedPair": "D1+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 32,
+        "result": "HIT"
+      },
+      {
+        "spinNumber": 7,
+        "spinIndex": 403,
+        "actualNumber": 15,
+        "actualDozen": "D2",
+        "excludedDozen": "D2",
+        "selectedPair": "D1+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 35.7,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 8,
+        "spinIndex": 404,
+        "actualNumber": 18,
+        "actualDozen": "D2",
+        "excludedDozen": "D2",
+        "selectedPair": "D1+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 24.1,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 9,
+        "spinIndex": 405,
+        "actualNumber": 11,
+        "actualDozen": "D1",
+        "excludedDozen": "D1",
+        "selectedPair": "D2+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 18.3,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 10,
+        "spinIndex": 433,
+        "actualNumber": 29,
+        "actualDozen": "D3",
+        "excludedDozen": "D3",
+        "selectedPair": "D1+D2",
+        "signalQuality": "WEAK",
+        "confidenceScore": 37,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 11,
+        "spinIndex": 434,
+        "actualNumber": 31,
+        "actualDozen": "D3",
+        "excludedDozen": "D3",
+        "selectedPair": "D1+D2",
+        "signalQuality": "WEAK",
+        "confidenceScore": 12.4,
+        "result": "MISS"
+      },
+      {
+        "spinNumber": 12,
+        "spinIndex": 435,
+        "actualNumber": 27,
+        "actualDozen": "D3",
+        "excludedDozen": "D1",
+        "selectedPair": "D2+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 27.9,
+        "result": "HIT"
+      },
+      {
+        "spinNumber": 13,
+        "spinIndex": 436,
+        "actualNumber": 29,
+        "actualDozen": "D3",
+        "excludedDozen": "D1",
+        "selectedPair": "D2+D3",
+        "signalQuality": "WEAK",
+        "confidenceScore": 30.2,
+        "result": "HIT"
+      }
+    ]
+  },
+  "bankrollSimulations": {
+    "twoDozenPhase3": {
+      "startingBankroll": 4000,
+      "stakePerPrediction": 100,
+      "totalStaked": 1300,
+      "grossReturns": 750,
+      "netPnl": -550,
+      "endingBankroll": 3450,
+      "lowestBankroll": 3350,
+      "highestBankroll": 4000,
+      "maxDrawdown": 650,
+      "becameInsufficient": false
+    },
+    "top18Reference": {
+      "spinsEvaluated": 13,
+      "startingBankroll": 4000,
+      "stakePerPrediction": 360,
+      "netPnl": -1800,
+      "endingBankroll": 2200,
+      "lowestBankroll": 1840,
+      "highestBankroll": 4720,
+      "maxDrawdown": 2160,
+      "becameInsufficient": false
+    }
+  }
+}

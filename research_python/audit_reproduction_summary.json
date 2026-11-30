@@ -1,0 +1,358 @@
+{
+  "statisticalTests": [
+    {
+      "Metric": "Total Sample Size (N)",
+      "Reported (JS)": 1555,
+      "Reproduced (Python)": 1555,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Red Outcomes Count",
+      "Reported (JS)": 780,
+      "Reproduced (Python)": 780,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Black Outcomes Count",
+      "Reported (JS)": 734,
+      "Reproduced (Python)": 734,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Green Outcomes Count",
+      "Reported (JS)": 41,
+      "Reproduced (Python)": 41,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Runs Test Z-score",
+      "Reported (JS)": -0.6331,
+      "Reproduced (Python)": -0.6331,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Runs Test p-value",
+      "Reported (JS)": 0.5267,
+      "Reproduced (Python)": 0.5267,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Pocket Chi-Square Stat",
+      "Reported (JS)": 44.328,
+      "Reproduced (Python)": 44.328,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Autocorrelation Lag 1",
+      "Reported (JS)": 0.0157,
+      "Reproduced (Python)": 0.0157,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Ljung-Box Q Stat (Lag 10)",
+      "Reported (JS)": 15.662,
+      "Reproduced (Python)": 15.662,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Ljung-Box Q Stat (Lag 20)",
+      "Reported (JS)": 26.6688,
+      "Reproduced (Python)": 26.6688,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Voisins Sector Count",
+      "Reported (JS)": 687,
+      "Reproduced (Python)": 687,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Tiers Sector Count",
+      "Reported (JS)": 537,
+      "Reproduced (Python)": 537,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Orphelins Sector Count",
+      "Reported (JS)": 331,
+      "Reproduced (Python)": 331,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    }
+  ],
+  "calibration": [
+    {
+      "Metric": "Total Actionable Predictions",
+      "Reported (JS)": 472,
+      "Reproduced (Python)": 472,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Overall Actionable Accuracy",
+      "Reported (JS)": "48.94%",
+      "Reproduced (Python)": "48.94%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Brier Score (Phase 3)",
+      "Reported (JS)": 0.2598,
+      "Reproduced (Python)": 0.2598,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Brier Score (Coin Reference 0.50)",
+      "Reported (JS)": 0.25,
+      "Reproduced (Python)": 0.25,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Log Loss (Phase 3)",
+      "Reported (JS)": 0.7133,
+      "Reproduced (Python)": 0.7133,
+      "Discrepancy": 0.0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 50% - 54% Count",
+      "Reported (JS)": 0,
+      "Reproduced (Python)": 0,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 50% - 54% Observed Acc",
+      "Reported (JS)": "0.00%",
+      "Reproduced (Python)": "0.00%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 54% - 58% Count",
+      "Reported (JS)": 263,
+      "Reproduced (Python)": 263,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 54% - 58% Observed Acc",
+      "Reported (JS)": "48.29%",
+      "Reproduced (Python)": "48.29%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 58% - 62% Count",
+      "Reported (JS)": 169,
+      "Reproduced (Python)": 169,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 58% - 62% Observed Acc",
+      "Reported (JS)": "52.66%",
+      "Reproduced (Python)": "52.66%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 62% - 66% Count",
+      "Reported (JS)": 39,
+      "Reproduced (Python)": 39,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 62% - 66% Observed Acc",
+      "Reported (JS)": "38.46%",
+      "Reproduced (Python)": "38.46%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 66% - 70% Count",
+      "Reported (JS)": 1,
+      "Reproduced (Python)": 1,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 66% - 70% Observed Acc",
+      "Reported (JS)": "0.00%",
+      "Reproduced (Python)": "0.00%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 70%+ Count",
+      "Reported (JS)": 0,
+      "Reproduced (Python)": 0,
+      "Discrepancy": 0,
+      "Status": "VERIFIED"
+    },
+    {
+      "Metric": "Bin 70%+ Observed Acc",
+      "Reported (JS)": "0.00%",
+      "Reproduced (Python)": "0.00%",
+      "Discrepancy": "0.00 pp",
+      "Status": "VERIFIED"
+    }
+  ],
+  "mlModels": [
+    {
+      "model": "Phase 3 (Calibrated Ensemble V3)",
+      "opps": 301,
+      "issued": 78,
+      "noSignal": 223,
+      "coverage": "25.91%",
+      "hits": 43,
+      "misses": 35,
+      "accuracy": "55.13%",
+      "redAccuracy": "50.00%",
+      "blackAccuracy": "48.28%",
+      "brierScore": 0.2538,
+      "logLoss": 0.7009
+    },
+    {
+      "model": "Phase 4: Regularized Logistic Regression (L2)",
+      "opps": 301,
+      "issued": 197,
+      "noSignal": 104,
+      "coverage": "65.45%",
+      "hits": 99,
+      "misses": 98,
+      "accuracy": "50.25%",
+      "redAccuracy": "50.38%",
+      "blackAccuracy": "50.00%",
+      "brierScore": 0.2514,
+      "logLoss": 0.696
+    },
+    {
+      "model": "Phase 4: Gaussian Naive Bayes",
+      "opps": 301,
+      "issued": 240,
+      "noSignal": 61,
+      "coverage": "79.73%",
+      "hits": 117,
+      "misses": 123,
+      "accuracy": "48.75%",
+      "redAccuracy": "50.29%",
+      "blackAccuracy": "44.78%",
+      "brierScore": 0.2553,
+      "logLoss": 0.7048
+    },
+    {
+      "model": "Phase 4: Gradient Boosted Trees (10 Stumps)",
+      "opps": 301,
+      "issued": 0,
+      "noSignal": 301,
+      "coverage": "0.00%",
+      "hits": 0,
+      "misses": 0,
+      "accuracy": "N/A",
+      "redAccuracy": "N/A",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2496,
+      "logLoss": 0.6923
+    },
+    {
+      "model": "Phase 4: 1st-Order Markov Only",
+      "opps": 301,
+      "issued": 155,
+      "noSignal": 146,
+      "coverage": "51.50%",
+      "hits": 78,
+      "misses": 77,
+      "accuracy": "50.32%",
+      "redAccuracy": "50.32%",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2504,
+      "logLoss": 0.694
+    },
+    {
+      "model": "Phase 4: 2nd-Order Markov Only",
+      "opps": 301,
+      "issued": 77,
+      "noSignal": 224,
+      "coverage": "25.58%",
+      "hits": 37,
+      "misses": 40,
+      "accuracy": "48.05%",
+      "redAccuracy": "48.05%",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2523,
+      "logLoss": 0.6978
+    },
+    {
+      "model": "Baseline: Constant RED",
+      "opps": 301,
+      "issued": 301,
+      "noSignal": 0,
+      "coverage": "100.00%",
+      "hits": 155,
+      "misses": 146,
+      "accuracy": "51.50%",
+      "redAccuracy": "51.50%",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.4687,
+      "logLoss": 2.207
+    },
+    {
+      "model": "Baseline: Constant BLACK",
+      "opps": 301,
+      "issued": 301,
+      "noSignal": 0,
+      "coverage": "100.00%",
+      "hits": 142,
+      "misses": 159,
+      "accuracy": "47.18%",
+      "redAccuracy": "N/A",
+      "blackAccuracy": "47.18%",
+      "brierScore": 0.5115,
+      "logLoss": 2.4082
+    },
+    {
+      "model": "Baseline: Fair Wheel (18/37)",
+      "opps": 301,
+      "issued": 0,
+      "noSignal": 301,
+      "coverage": "0.00%",
+      "hits": 0,
+      "misses": 0,
+      "accuracy": "N/A",
+      "redAccuracy": "N/A",
+      "blackAccuracy": "N/A",
+      "brierScore": 0.2508,
+      "logLoss": 0.6947
+    },
+    {
+      "model": "Baseline: Rolling 50 Majority",
+      "opps": 301,
+      "issued": 228,
+      "noSignal": 73,
+      "coverage": "75.75%",
+      "hits": 96,
+      "misses": 132,
+      "accuracy": "42.11%",
+      "redAccuracy": "47.01%",
+      "blackAccuracy": "35.11%",
+      "brierScore": 0.2589,
+      "logLoss": 0.7112
+    }
+  ]
+}

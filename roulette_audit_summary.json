@@ -1,0 +1,956 @@
+{
+  "auditGeneratedAt": "2026-10-27T11:29:41.307Z",
+  "environment": {
+    "host": "localhost:5174",
+    "storageOrigin": "http_localhost_5174.indexeddb.leveldb",
+    "browser": "Microsoft Edge (Default Profile)",
+    "totalSpinsInSession": 315,
+    "activePhase3RunId": "val_color_p3_1793097648187_o194z4",
+    "activePhase2RunId": "val_color_p2_1793098501511_iikhzn",
+    "archivedPhase2RunId": "val_color_p2_1792261221945_wt4vhb"
+  },
+  "activePhase3RunSummary": {
+    "runId": "val_color_p3_1793097648187_o194z4",
+    "status": "ACTIVE",
+    "engineVersion": "3.0.0-research-frozen",
+    "configHash": "color_p3_frozen_nuc7fq_2026",
+    "startingHistoryLength": 254,
+    "totalSpinsEvaluated": 61,
+    "timing": {
+      "minDeltaMs": 2426,
+      "maxDeltaMs": 739926,
+      "avgDeltaMs": "32785.7",
+      "allPreSpinStrict": true
+    },
+    "performance": {
+      "phase3": {
+        "opps": 61,
+        "issued": 27,
+        "noSignal": 34,
+        "coverage": "44.26%",
+        "coverageDec": 0.4426229508196721,
+        "evaluated": 27,
+        "hits": 14,
+        "misses": 13,
+        "accuracy": "51.85%",
+        "accuracyDec": 0.5185185185185185,
+        "ci95": "[33.99%, 69.26%]",
+        "ciLower": 0.33985615754952725,
+        "ciUpper": 0.6925677302378112,
+        "pValRoulette": "0.4436",
+        "pValCoin": "0.5000",
+        "red": {
+          "count": 10,
+          "hits": 5,
+          "misses": 5,
+          "accuracy": "50.00%"
+        },
+        "black": {
+          "count": 17,
+          "hits": 9,
+          "misses": 8,
+          "accuracy": "52.94%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 5
+        }
+      },
+      "phase1": {
+        "opps": 61,
+        "issued": 28,
+        "noSignal": 33,
+        "coverage": "45.90%",
+        "coverageDec": 0.45901639344262296,
+        "evaluated": 28,
+        "hits": 14,
+        "misses": 14,
+        "accuracy": "50.00%",
+        "accuracyDec": 0.5,
+        "ci95": "[32.63%, 67.37%]",
+        "ciLower": 0.32633127457293887,
+        "ciUpper": 0.6736687254270611,
+        "pValRoulette": "0.5176",
+        "pValCoin": "0.5747",
+        "red": {
+          "count": 22,
+          "hits": 11,
+          "misses": 11,
+          "accuracy": "50.00%"
+        },
+        "black": {
+          "count": 6,
+          "hits": 3,
+          "misses": 3,
+          "accuracy": "50.00%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 5
+        }
+      },
+      "phase2": {
+        "opps": 61,
+        "issued": 20,
+        "noSignal": 41,
+        "coverage": "32.79%",
+        "coverageDec": 0.32786885245901637,
+        "evaluated": 20,
+        "hits": 8,
+        "misses": 12,
+        "accuracy": "40.00%",
+        "accuracyDec": 0.4,
+        "ci95": "[21.88%, 61.34%]",
+        "ciLower": 0.2188065323728209,
+        "ciUpper": 0.6134184992377415,
+        "pValRoulette": "0.8407",
+        "pValCoin": "0.8684",
+        "red": {
+          "count": 14,
+          "hits": 6,
+          "misses": 8,
+          "accuracy": "42.86%"
+        },
+        "black": {
+          "count": 6,
+          "hits": 2,
+          "misses": 4,
+          "accuracy": "33.33%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 6
+        }
+      },
+      "baseline50": {
+        "opps": 61,
+        "issued": 45,
+        "noSignal": 16,
+        "coverage": "73.77%",
+        "coverageDec": 0.7377049180327869,
+        "evaluated": 45,
+        "hits": 15,
+        "misses": 30,
+        "accuracy": "33.33%",
+        "accuracyDec": 0.3333333333333333,
+        "ci95": "[21.36%, 47.93%]",
+        "ciLower": 0.21358874934330307,
+        "ciUpper": 0.4792951169009917,
+        "pValRoulette": "0.9870",
+        "pValCoin": "0.9920",
+        "red": {
+          "count": 22,
+          "hits": 9,
+          "misses": 13,
+          "accuracy": "40.91%"
+        },
+        "black": {
+          "count": 23,
+          "hits": 6,
+          "misses": 17,
+          "accuracy": "26.09%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 9
+        }
+      }
+    },
+    "segments": {
+      "seg25_1_spins1_25": {
+        "opps": 25,
+        "issued": 9,
+        "noSignal": 16,
+        "coverage": "36.00%",
+        "coverageDec": 0.36,
+        "evaluated": 9,
+        "hits": 5,
+        "misses": 4,
+        "accuracy": "55.56%",
+        "accuracyDec": 0.5555555555555556,
+        "ci95": "[26.67%, 81.12%]",
+        "ciLower": 0.266651293495499,
+        "ciUpper": 0.8112214789023309,
+        "pValRoulette": "0.4668",
+        "pValCoin": "0.5000",
+        "red": {
+          "count": 1,
+          "hits": 0,
+          "misses": 1,
+          "accuracy": "0.00%"
+        },
+        "black": {
+          "count": 8,
+          "hits": 5,
+          "misses": 3,
+          "accuracy": "62.50%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 2,
+          "longestLoss": 1
+        }
+      },
+      "seg25_2_spins26_50": {
+        "opps": 25,
+        "issued": 10,
+        "noSignal": 15,
+        "coverage": "40.00%",
+        "coverageDec": 0.4,
+        "evaluated": 10,
+        "hits": 4,
+        "misses": 6,
+        "accuracy": "40.00%",
+        "accuracyDec": 0.4,
+        "ci95": "[16.82%, 68.73%]",
+        "ciLower": 0.1681803297062402,
+        "ciUpper": 0.6873262302663353,
+        "pValRoulette": "0.8051",
+        "pValCoin": "0.8281",
+        "red": {
+          "count": 1,
+          "hits": 0,
+          "misses": 1,
+          "accuracy": "0.00%"
+        },
+        "black": {
+          "count": 9,
+          "hits": 4,
+          "misses": 5,
+          "accuracy": "44.44%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 5
+        }
+      },
+      "seg25_3_spins51_61": {
+        "opps": 11,
+        "issued": 8,
+        "noSignal": 3,
+        "coverage": "72.73%",
+        "coverageDec": 0.7272727272727273,
+        "evaluated": 8,
+        "hits": 5,
+        "misses": 3,
+        "accuracy": "62.50%",
+        "accuracyDec": 0.625,
+        "ci95": "[30.57%, 86.32%]",
+        "ciLower": 0.3057423946026341,
+        "ciUpper": 0.8631557141763988,
+        "pValRoulette": "0.3341",
+        "pValCoin": "0.3633",
+        "red": {
+          "count": 8,
+          "hits": 5,
+          "misses": 3,
+          "accuracy": "62.50%"
+        },
+        "black": {
+          "count": 0,
+          "hits": 0,
+          "misses": 0,
+          "accuracy": "0.00%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 1
+        }
+      },
+      "quarters": {
+        "q1": {
+          "opps": 15,
+          "issued": 3,
+          "noSignal": 12,
+          "coverage": "20.00%",
+          "coverageDec": 0.2,
+          "evaluated": 3,
+          "hits": 1,
+          "misses": 2,
+          "accuracy": "33.33%",
+          "accuracyDec": 0.3333333333333333,
+          "ci95": "[6.15%, 79.23%]",
+          "ciLower": 0.061491944720398706,
+          "ciUpper": 0.7923403991979452,
+          "pValRoulette": "0.8646",
+          "pValCoin": "0.8750",
+          "red": {
+            "count": 1,
+            "hits": 0,
+            "misses": 1,
+            "accuracy": "0.00%"
+          },
+          "black": {
+            "count": 2,
+            "hits": 1,
+            "misses": 1,
+            "accuracy": "50.00%"
+          },
+          "green": {
+            "total": 0,
+            "pctOfOpps": "0.00%",
+            "missesCaused": 0,
+            "abstained": 0
+          },
+          "streaks": {
+            "longestWin": 1,
+            "longestLoss": 1
+          }
+        },
+        "q2": {
+          "opps": 15,
+          "issued": 11,
+          "noSignal": 4,
+          "coverage": "73.33%",
+          "coverageDec": 0.7333333333333333,
+          "evaluated": 11,
+          "hits": 8,
+          "misses": 3,
+          "accuracy": "72.73%",
+          "accuracyDec": 0.7272727272727273,
+          "ci95": "[43.44%, 90.25%]",
+          "ciLower": 0.43435469882387834,
+          "ciUpper": 0.9025394070997484,
+          "pValRoulette": "0.0968",
+          "pValCoin": "0.1133",
+          "red": {
+            "count": 0,
+            "hits": 0,
+            "misses": 0,
+            "accuracy": "0.00%"
+          },
+          "black": {
+            "count": 11,
+            "hits": 8,
+            "misses": 3,
+            "accuracy": "72.73%"
+          },
+          "green": {
+            "total": 0,
+            "pctOfOpps": "0.00%",
+            "missesCaused": 0,
+            "abstained": 0
+          },
+          "streaks": {
+            "longestWin": 3,
+            "longestLoss": 1
+          }
+        },
+        "q3": {
+          "opps": 15,
+          "issued": 3,
+          "noSignal": 12,
+          "coverage": "20.00%",
+          "coverageDec": 0.2,
+          "evaluated": 3,
+          "hits": 0,
+          "misses": 3,
+          "accuracy": "0.00%",
+          "accuracyDec": 0,
+          "ci95": "[0.00%, 56.15%]",
+          "ciLower": 0,
+          "ciUpper": 0.561497031755032,
+          "pValRoulette": "1.0000",
+          "pValCoin": "1.0000",
+          "red": {
+            "count": 1,
+            "hits": 0,
+            "misses": 1,
+            "accuracy": "0.00%"
+          },
+          "black": {
+            "count": 2,
+            "hits": 0,
+            "misses": 2,
+            "accuracy": "0.00%"
+          },
+          "green": {
+            "total": 0,
+            "pctOfOpps": "0.00%",
+            "missesCaused": 0,
+            "abstained": 0
+          },
+          "streaks": {
+            "longestWin": 0,
+            "longestLoss": 3
+          }
+        },
+        "q4": {
+          "opps": 16,
+          "issued": 10,
+          "noSignal": 6,
+          "coverage": "62.50%",
+          "coverageDec": 0.625,
+          "evaluated": 10,
+          "hits": 5,
+          "misses": 5,
+          "accuracy": "50.00%",
+          "accuracyDec": 0.5,
+          "ci95": "[23.66%, 76.34%]",
+          "ciLower": 0.23659309051256927,
+          "ciUpper": 0.7634069094874307,
+          "pValRoulette": "0.5894",
+          "pValCoin": "0.6230",
+          "red": {
+            "count": 8,
+            "hits": 5,
+            "misses": 3,
+            "accuracy": "62.50%"
+          },
+          "black": {
+            "count": 2,
+            "hits": 0,
+            "misses": 2,
+            "accuracy": "0.00%"
+          },
+          "green": {
+            "total": 0,
+            "pctOfOpps": "0.00%",
+            "missesCaused": 0,
+            "abstained": 0
+          },
+          "streaks": {
+            "longestWin": 3,
+            "longestLoss": 2
+          }
+        }
+      }
+    },
+    "concordance": {
+      "p1_p2": {
+        "bothIssued": 15,
+        "agreedCount": 15,
+        "agreementRate": "100.00%",
+        "accuracyWhenAgreed": "40.00%"
+      },
+      "p2_p3": {
+        "bothIssued": 14,
+        "agreedCount": 14,
+        "agreementRate": "100.00%",
+        "accuracyWhenAgreed": "42.86%",
+        "disagreedCount": 0,
+        "p3AccWhenDisagreed": "0%",
+        "p2AccWhenDisagreed": "0%"
+      },
+      "p1_p3": {
+        "bothIssued": 15,
+        "agreedCount": 15,
+        "agreementRate": "100.00%",
+        "accuracyWhenAgreed": "53.33%"
+      },
+      "allThree": {
+        "allThreeIssued": 12,
+        "agreedCount": 12,
+        "agreementRate": "100.00%",
+        "accuracyWhenAgreed": "50.00%"
+      }
+    }
+  },
+  "archivedPhase2RunSummary": {
+    "runId": "val_color_p2_1792261221945_wt4vhb",
+    "status": "COMPLETED_200_SPIN_MILESTONE",
+    "engineVersion": "2.0.0-candidate",
+    "configHash": "color_p2_candidate_frozen_2026_10_17",
+    "totalSpinsEvaluated": 200,
+    "performance": {
+      "phase2": {
+        "opps": 200,
+        "issued": 60,
+        "noSignal": 140,
+        "coverage": "30.00%",
+        "coverageDec": 0.3,
+        "evaluated": 60,
+        "hits": 29,
+        "misses": 31,
+        "accuracy": "48.33%",
+        "accuracyDec": 0.48333333333333334,
+        "ci95": "[36.18%, 60.69%]",
+        "ciLower": 0.36175049539733095,
+        "ciUpper": 0.6069218996740718,
+        "pValRoulette": "0.5701",
+        "pValCoin": "0.6506",
+        "red": {
+          "count": 7,
+          "hits": 3,
+          "misses": 4,
+          "accuracy": "42.86%"
+        },
+        "black": {
+          "count": 53,
+          "hits": 26,
+          "misses": 27,
+          "accuracy": "49.06%"
+        },
+        "green": {
+          "total": 3,
+          "pctOfOpps": "1.50%",
+          "missesCaused": 1,
+          "abstained": 2
+        },
+        "streaks": {
+          "longestWin": 6,
+          "longestLoss": 6
+        }
+      },
+      "phase1": {
+        "opps": 200,
+        "issued": 79,
+        "noSignal": 121,
+        "coverage": "39.50%",
+        "coverageDec": 0.395,
+        "evaluated": 79,
+        "hits": 42,
+        "misses": 37,
+        "accuracy": "53.16%",
+        "accuracyDec": 0.5316455696202531,
+        "ci95": "[42.27%, 63.76%]",
+        "ciLower": 0.42271409399274734,
+        "ciUpper": 0.6376421584342197,
+        "pValRoulette": "0.2449",
+        "pValCoin": "0.3265",
+        "red": {
+          "count": 17,
+          "hits": 7,
+          "misses": 10,
+          "accuracy": "41.18%"
+        },
+        "black": {
+          "count": 62,
+          "hits": 35,
+          "misses": 27,
+          "accuracy": "56.45%"
+        },
+        "green": {
+          "total": 3,
+          "pctOfOpps": "1.50%",
+          "missesCaused": 0,
+          "abstained": 3
+        },
+        "streaks": {
+          "longestWin": 6,
+          "longestLoss": 8
+        }
+      },
+      "baseline50": {
+        "opps": 200,
+        "issued": 183,
+        "noSignal": 17,
+        "coverage": "91.50%",
+        "coverageDec": 0.915,
+        "evaluated": 183,
+        "hits": 84,
+        "misses": 99,
+        "accuracy": "45.90%",
+        "accuracyDec": 0.45901639344262296,
+        "ci95": "[38.84%, 53.13%]",
+        "ciLower": 0.38840151682529855,
+        "ciUpper": 0.5313165152716621,
+        "pValRoulette": "0.7931",
+        "pValCoin": "0.8816",
+        "red": {
+          "count": 63,
+          "hits": 26,
+          "misses": 37,
+          "accuracy": "41.27%"
+        },
+        "black": {
+          "count": 120,
+          "hits": 58,
+          "misses": 62,
+          "accuracy": "48.33%"
+        },
+        "green": {
+          "total": 3,
+          "pctOfOpps": "1.50%",
+          "missesCaused": 3,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 7,
+          "longestLoss": 9
+        }
+      }
+    }
+  },
+  "activePhase2RunSummary": {
+    "runId": "val_color_p2_1793098501511_iikhzn",
+    "status": "ACTIVE",
+    "engineVersion": "2.0.0-candidate",
+    "configHash": "color_p2_candidate_frozen_2026_10_17",
+    "startingHistoryLength": 280,
+    "totalSpinsEvaluated": 35,
+    "performance": {
+      "phase2": {
+        "opps": 35,
+        "issued": 12,
+        "noSignal": 23,
+        "coverage": "34.29%",
+        "coverageDec": 0.34285714285714286,
+        "evaluated": 12,
+        "hits": 7,
+        "misses": 5,
+        "accuracy": "58.33%",
+        "accuracyDec": 0.5833333333333334,
+        "ci95": "[31.95%, 80.67%]",
+        "ciLower": 0.3195113125495559,
+        "ciUpper": 0.8067396863412393,
+        "pValRoulette": "0.3512",
+        "pValCoin": "0.3872",
+        "red": {
+          "count": 8,
+          "hits": 5,
+          "misses": 3,
+          "accuracy": "62.50%"
+        },
+        "black": {
+          "count": 4,
+          "hits": 2,
+          "misses": 2,
+          "accuracy": "50.00%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 2
+        }
+      },
+      "phase1": {
+        "opps": 35,
+        "issued": 19,
+        "noSignal": 16,
+        "coverage": "54.29%",
+        "coverageDec": 0.5428571428571428,
+        "evaluated": 19,
+        "hits": 11,
+        "misses": 8,
+        "accuracy": "57.89%",
+        "accuracyDec": 0.5789473684210527,
+        "ci95": "[36.28%, 76.86%]",
+        "ciLower": 0.3627590353425557,
+        "ciUpper": 0.7685810871754536,
+        "pValRoulette": "0.2822",
+        "pValCoin": "0.3238",
+        "red": {
+          "count": 16,
+          "hits": 9,
+          "misses": 7,
+          "accuracy": "56.25%"
+        },
+        "black": {
+          "count": 3,
+          "hits": 2,
+          "misses": 1,
+          "accuracy": "66.67%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 3,
+          "longestLoss": 4
+        }
+      },
+      "baseline50": {
+        "opps": 35,
+        "issued": 25,
+        "noSignal": 10,
+        "coverage": "71.43%",
+        "coverageDec": 0.7142857142857143,
+        "evaluated": 25,
+        "hits": 7,
+        "misses": 18,
+        "accuracy": "28.00%",
+        "accuracyDec": 0.28,
+        "ci95": "[14.28%, 47.58%]",
+        "ciLower": 0.14283853850956832,
+        "ciUpper": 0.4757660519036103,
+        "pValRoulette": "0.9895",
+        "pValCoin": "0.9927",
+        "red": {
+          "count": 4,
+          "hits": 2,
+          "misses": 2,
+          "accuracy": "50.00%"
+        },
+        "black": {
+          "count": 21,
+          "hits": 5,
+          "misses": 16,
+          "accuracy": "23.81%"
+        },
+        "green": {
+          "total": 0,
+          "pctOfOpps": "0.00%",
+          "missesCaused": 0,
+          "abstained": 0
+        },
+        "streaks": {
+          "longestWin": 2,
+          "longestLoss": 9
+        }
+      }
+    }
+  },
+  "allPhase3RunsInventory": [
+    {
+      "runId": "val_color_p3_1792341431350_qm1ndt",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 458,
+      "totalOpportunities": 0,
+      "evaluationsCount": 0,
+      "firstSettledAt": null,
+      "lastSettledAt": null
+    },
+    {
+      "runId": "val_color_p3_1792432531301_hnpnjm",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 267,
+      "totalOpportunities": 14,
+      "evaluationsCount": 14,
+      "firstSettledAt": "2026-10-19T17:56:40.309Z",
+      "lastSettledAt": "2026-10-19T18:04:06.515Z"
+    },
+    {
+      "runId": "val_color_p3_1792433225907_s3betl",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 256,
+      "totalOpportunities": 137,
+      "evaluationsCount": 137,
+      "firstSettledAt": "2026-10-19T18:07:29.861Z",
+      "lastSettledAt": "2026-10-23T06:46:48.097Z"
+    },
+    {
+      "runId": "val_color_p3_1792738252944_t5unhi",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 265,
+      "totalOpportunities": 225,
+      "evaluationsCount": 225,
+      "firstSettledAt": "2026-10-23T06:51:13.120Z",
+      "lastSettledAt": "2026-10-23T08:56:15.410Z"
+    },
+    {
+      "runId": "val_color_p3_1792755651952_3bzqq6",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 303,
+      "totalOpportunities": 43,
+      "evaluationsCount": 43,
+      "firstSettledAt": "2026-10-23T11:41:12.544Z",
+      "lastSettledAt": "2026-10-23T12:04:40.341Z"
+    },
+    {
+      "runId": "val_color_p3_1792760273070_ke2fd8",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 255,
+      "totalOpportunities": 63,
+      "evaluationsCount": 63,
+      "firstSettledAt": "2026-10-23T12:58:02.655Z",
+      "lastSettledAt": "2026-10-23T13:35:27.286Z"
+    },
+    {
+      "runId": "val_color_p3_1792765209061_qwewz1",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 285,
+      "totalOpportunities": 35,
+      "evaluationsCount": 35,
+      "firstSettledAt": "2026-10-23T14:20:57.804Z",
+      "lastSettledAt": "2026-10-23T14:46:59.536Z"
+    },
+    {
+      "runId": "val_color_p3_1792821448958_9uyksa",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 254,
+      "totalOpportunities": 102,
+      "evaluationsCount": 102,
+      "firstSettledAt": "2026-10-24T05:57:48.115Z",
+      "lastSettledAt": "2026-10-24T06:55:24.894Z"
+    },
+    {
+      "runId": "val_color_p3_1792838094295_ff5ktu",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 255,
+      "totalOpportunities": 124,
+      "evaluationsCount": 124,
+      "firstSettledAt": "2026-10-24T10:35:46.435Z",
+      "lastSettledAt": "2026-10-24T11:43:46.833Z"
+    },
+    {
+      "runId": "val_color_p3_1792907953579_8pc02r",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 256,
+      "totalOpportunities": 47,
+      "evaluationsCount": 47,
+      "firstSettledAt": "2026-10-25T05:59:46.226Z",
+      "lastSettledAt": "2026-10-25T06:25:28.510Z"
+    },
+    {
+      "runId": "val_color_p3_1792925853938_yt6xbz",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 256,
+      "totalOpportunities": 321,
+      "evaluationsCount": 321,
+      "firstSettledAt": "2026-10-25T10:57:44.429Z",
+      "lastSettledAt": "2026-10-25T14:06:16.670Z"
+    },
+    {
+      "runId": "val_color_p3_1792938182990_t62jfn",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 253,
+      "totalOpportunities": 42,
+      "evaluationsCount": 42,
+      "firstSettledAt": "2026-10-25T14:23:48.494Z",
+      "lastSettledAt": "2026-10-25T14:50:43.585Z"
+    },
+    {
+      "runId": "val_color_p3_1792999036302_dyb7jg",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 255,
+      "totalOpportunities": 39,
+      "evaluationsCount": 39,
+      "firstSettledAt": "2026-10-26T07:17:58.957Z",
+      "lastSettledAt": "2026-10-26T07:51:35.738Z"
+    },
+    {
+      "runId": "val_color_p3_1793090058093_wylmd0",
+      "status": "STOPPED",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 258,
+      "totalOpportunities": 87,
+      "evaluationsCount": 87,
+      "firstSettledAt": "2026-10-27T08:34:37.358Z",
+      "lastSettledAt": "2026-10-27T09:20:52.294Z"
+    },
+    {
+      "runId": "val_color_p3_1793097648187_o194z4",
+      "status": "ACTIVE",
+      "engineVersion": "3.0.0-research-frozen",
+      "configHash": "color_p3_frozen_nuc7fq_2026",
+      "startingHistoryLength": 254,
+      "totalOpportunities": 61,
+      "evaluationsCount": 61,
+      "firstSettledAt": "2026-10-27T10:42:50.886Z",
+      "lastSettledAt": "2026-10-27T11:14:08.128Z"
+    }
+  ],
+  "allPhase2RunsInventory": [
+    {
+      "runId": "val_color_p2_1792261221945_wt4vhb",
+      "status": "PRE_FIX_DIAGNOSTIC",
+      "engineVersion": "2.0.0-candidate",
+      "configHash": "color_p2_candidate_frozen_2026_10_17",
+      "startingHistoryLength": 254,
+      "totalOpportunities": 200,
+      "evaluationsCount": 200,
+      "firstSettledAt": "2026-10-17T18:21:10.443Z",
+      "lastSettledAt": "2026-10-17T20:16:46.791Z"
+    },
+    {
+      "runId": "val_color_p2_1792432537270_mec0mp",
+      "status": "PRE_FIX_DIAGNOSTIC",
+      "engineVersion": "2.0.0-candidate",
+      "configHash": "color_p2_candidate_frozen_2026_10_17",
+      "startingHistoryLength": 267,
+      "totalOpportunities": 14,
+      "evaluationsCount": 14,
+      "firstSettledAt": "2026-10-19T17:56:39.587Z",
+      "lastSettledAt": "2026-10-19T18:04:05.995Z"
+    },
+    {
+      "runId": "val_color_p2_1792433231006_v1gvne",
+      "status": "COMPLETED",
+      "engineVersion": "2.0.0-candidate",
+      "configHash": "color_p2_candidate_frozen_2026_10_17",
+      "startingHistoryLength": 256,
+      "totalOpportunities": 367,
+      "evaluationsCount": 367,
+      "firstSettledAt": "2026-10-19T18:07:29.401Z",
+      "lastSettledAt": "2026-10-23T08:56:14.728Z"
+    },
+    {
+      "runId": "val_color_p2_1793098501511_iikhzn",
+      "status": "ACTIVE",
+      "engineVersion": "2.0.0-candidate",
+      "configHash": "color_p2_candidate_frozen_2026_10_17",
+      "startingHistoryLength": 280,
+      "totalOpportunities": 35,
+      "evaluationsCount": 35,
+      "firstSettledAt": "2026-10-27T10:55:26.016Z",
+      "lastSettledAt": "2026-10-27T11:14:07.486Z"
+    }
+  ]
+}

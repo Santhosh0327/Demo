@@ -32,17 +32,21 @@ export function computeSignalQualityV2(
   const rank19Score = fullRanking.find((r) => r.rank === 19)?.totalScore || 0;
   const rank37Score = fullRanking[fullRanking.length - 1]?.totalScore || 0;
 
-  const rankingSeparation = Math.round((rank1Score - rank18Score) * 100) / 100;
+  const rawSeparation = rank1Score - rank18Score;
+  const rankingSeparation = Math.round(rawSeparation * 10000) / 10000;
   const top18CutoffMargin =
     rank18Score > 0 ? Math.round(((rank18Score - rank19Score) / rank18Score) * 1000) / 1000 : 0;
 
   const totalRange = rank1Score - rank37Score || 1;
-  const entropyVal = Math.max(0, Math.round((1 - (rank1Score - rank18Score) / totalRange) * 100) / 100);
+  const entropyVal = Math.max(0, Math.round((1 - rawSeparation / totalRange) * 100) / 100);
   const regimeStability = Math.round((1 - regime.strength) * 100) / 100;
 
   // Composite Signal Quality Score (0..100)
-  const normSep = Math.min(1.0, rankingSeparation / 10.0);
-  const normCutoff = Math.min(1.0, top18CutoffMargin * 5.0);
+  // Scale normalization: for normalized probability scores in [0..1], expected separation across 37 pockets is up to 0.10 (10% probability mass).
+  // For unnormalized scores (> 1), expected separation is 10.0 points.
+  const scaleFactor = rank1Score > 1 ? 10.0 : 0.10;
+  const normSep = Math.min(1.0, Math.max(0, rawSeparation / scaleFactor));
+  const normCutoff = Math.min(1.0, Math.max(0, top18CutoffMargin * 5.0));
 
   const compositeScore =
     0.25 * familyAgreement +

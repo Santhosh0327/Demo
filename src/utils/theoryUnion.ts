@@ -15,6 +15,8 @@
 import { CandidateMethodId, CandidateSnapshotRecord } from './candidateEngineLab';
 import { isValidRouletteNumber } from './casinoScores';
 import { WheelType } from '../types/roulette';
+import { getAllWheelNumbers, getPocketNumericValue } from './rouletteRules';
+import { normalizePocket } from './candidateDiff';
 
 // ─── Method Families ──────────────────────────────────────────────────────────
 
@@ -363,13 +365,52 @@ export function getTopNByAgreement(
  */
 export function extractFilterNumbers(
   allUnionPockets: UnionPocketEntry[],
-  applicableTheoryCount: number
+  applicableTheoryCount: number,
+  wheelType: WheelType = 'European'
 ) {
+  const top18 = getTopNByAgreement(allUnionPockets, 18).map((p) => p.number);
+  const likelyMiss18 = getLikelyMissPockets(allUnionPockets, top18, wheelType, 18).map((p) => p.number);
   return {
     all: allUnionPockets.map((p) => p.number),
     min2: applyUnionFilter(allUnionPockets, 'min2', applicableTheoryCount).map((p) => p.number),
     min4: applyUnionFilter(allUnionPockets, 'min4', applicableTheoryCount).map((p) => p.number),
     all_applicable: applyUnionFilter(allUnionPockets, 'all_applicable', applicableTheoryCount).map((p) => p.number),
-    top18: getTopNByAgreement(allUnionPockets, 18).map((p) => p.number),
+    top18,
+    likelyMiss18,
   };
+}
+
+/**
+ * Computes the N likely miss / excluded pockets that do not overlap with the top predicted set.
+ * Selects pockets with lowest theory agreement from the wheel.
+ */
+export function getLikelyMissPockets(
+  allUnionPockets: UnionPocketEntry[],
+  predictedTopNumbers: string[],
+  wheelType: WheelType = 'European',
+  count: number = 18
+): { number: string; agreementCount: number; theories: { methodId: CandidateMethodId; rankInMethod: number }[] }[] {
+  const topSet = new Set(predictedTopNumbers.map(normalizePocket));
+  const allWheelNumbers = getAllWheelNumbers(wheelType);
+  const excluded = allWheelNumbers.filter((num) => !topSet.has(normalizePocket(num)));
+
+  const mapped = excluded.map((num) => {
+    const found = allUnionPockets.find((p) => normalizePocket(p.number) === normalizePocket(num));
+    return {
+      number: num,
+      agreementCount: found ? found.agreementCount : 0,
+      theories: found ? found.theories : [],
+    };
+  });
+
+  // Sort by lowest agreement count first (least supported = highest miss likelihood)
+  mapped.sort((a, b) => {
+    if (a.agreementCount !== b.agreementCount) {
+      return a.agreementCount - b.agreementCount;
+    }
+    return getPocketNumericValue(a.number) - getPocketNumericValue(b.number);
+  });
+
+  const chosen = mapped.slice(0, count);
+  return chosen.sort((a, b) => getPocketNumericValue(a.number) - getPocketNumericValue(b.number));
 }

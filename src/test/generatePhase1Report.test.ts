@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { SpinItem } from '../types/roulette';
 import { runResearchReplay } from '../engine/v2/researchReplay';
+import { ENGINE_V2_PHASE1_FROZEN } from '../engine/v2/ResearchEngineV2';
 
 describe('Generate Phase 1 Forensic Report', () => {
   it('runs Development Replay on 100-spin validation set and generates research-v2-phase1-report.md', () => {
@@ -42,9 +43,9 @@ describe('Generate Phase 1 Forensic Report', () => {
 
 **Dataset**: Development Diagnostic Set (Spins 253 to 352 / Test Spins 1 to 100)  
 **Execution Type**: IN-SAMPLE / DEVELOPMENT REPLAY  
-**Engine Version**: \`2.0.0-phase1\`  
-**Config Hash**: \`v2_phase1_hash_2026_10_01\`  
-**Date**: 2026-10-01  
+**Engine Version**: \`${ENGINE_V2_PHASE1_FROZEN.engineVersion}\`  
+**Config Hash**: \`${ENGINE_V2_PHASE1_FROZEN.configHash}\`  
+**Date**: 2026-10-15  
 
 > [!NOTE]
 > **DEVELOPMENT REPLAY DATA PROTECTION**  

@@ -1,0 +1,1017 @@
+<USER_REQUEST>
+TASK: BUILD COLOR PHASE-3 RESEARCH ENGINE + START A BRAND-NEW
+BLIND VALIDATION FROM PHASE-3 SPIN #1
+
+IMPORTANT:
+This is NOT an extension of Phase-2 validation.
+
+Phase-2 is COMPLETE and must remain permanently frozen.
+
+Phase-2 final experiment:
+200 / 200 trusted rounds
+Engine: 2.0.0-candidate
+Config: color_p2_candidate_frozen_2026_10_17
+
+DO NOT MODIFY OR DELETE ANY PHASE-2 DATA.
+
+==================================================
+SCIENTIFIC BOUNDARY
+==================================================
+
+The completed Phase-2 spins #1–#200 may now be used ONLY as:
+
+DEVELOPMENT / RESEARCH DATA FOR PHASE-3.
+
+They may be used to:
+
+study weaknesses
+measure redundancy
+design Phase-3
+fit calibration
+select architecture
+compare candidate features
+
+BUT:
+
+They MUST NEVER count as Phase-3 validation results.
+
+After Phase-3 architecture is finalized and frozen:
+
+PHASE-3 VALIDATION MUST START FROM:
+
+Phase-3 Validation Spin #1
+
+The first actual roulette result entered after Phase-3 freeze becomes:
+
+Phase-3 Validation Spin #1.
+
+Phase-3 validation counters:
+
+opportunities = 0
+evaluations = 0
+HIT = 0
+MISS = 0
+NO_SIGNAL = 0
+
+==================================================
+PART 1 — PRESERVE ALL EXISTING SYSTEMS
+==================================================
+
+DO NOT modify:
+
+Color Phase-1
+Color Phase-2
+Baseline50
+Top18
+TwoDozen
+roulette history
+existing sessions
+existing evaluations
+existing prediction cycles
+existing validation runs
+
+Phase-2 must remain available for historical comparison only.
+
+Create Phase-3 as a completely separate research engine.
+
+Suggested modules:
+
+colorPhase3Engine.ts
+colorPhase3Types.ts
+colorPhase3Validation.ts
+ColorPhase3ValidationPanel.tsx
+
+Create separate IndexedDB tables such as:
+
+colorP3ValidationRuns
+colorP3PredictionCycles
+colorP3Evaluations
+
+Do not reuse Phase-2 validation records.
+
+==================================================
+PART 2 — PHASE-2 FINDINGS PHASE-3 MUST ADDRESS
+==================================================
+
+Use the completed 200-spin Phase-2 experiment as DEVELOPMENT evidence.
+
+Confirmed Phase-2 weaknesses:
+
+1. Phase-2 cumulative:
+   60 issued
+   29 HIT
+   31 MISS
+   48.33%
+
+2. Phase-2 supplied essentially no independent direction.
+
+   Phase2 vs Phase1:
+   35/35 mutual predictions same direction.
+
+   Phase2 vs Baseline50:
+   55/59 same direction.
+
+3. Confidence calibration failed:
+
+   WEAK = 52.78%
+   MEDIUM = 43.48%
+   STRONG = 0%
+
+4. Score-margin calibration failed:
+
+   margin 8–11.9 = 59.38%
+   margin 12–17.9 = 37.04%
+   margin 18+ = 0%
+
+5. More family agreement did not monotonically improve accuracy.
+
+6. Motifs k3–k6 added effectively no useful information.
+
+7. Markov transitions were approximately 50%.
+
+8. Regime and streak families did not establish independent value.
+
+9. Multi-window family dominated Phase-2 direction.
+
+10. Phase-2 withheld approximately 70% of opportunities.
+
+11. Interesting DEVELOPMENT observation:
+
+   w10 vs w50 disagreement:
+   w10 won approximately 60% over the completed development dataset.
+
+This is a hypothesis ONLY.
+
+DO NOT treat 60% as a known future probability.
+
+==================================================
+PART 3 — PHASE-3 DESIGN PRINCIPLE
+==================================================
+
+DO NOT create Phase-3 by simply adding more theories.
+
+Phase-3 must focus on:
+
+A. INDEPENDENT INFORMATION
+B. FEATURE REDUNDANCY CONTROL
+C. EMPIRICAL CALIBRATION
+D. UNCERTAINTY
+E. ADAPTIVE MEMORY-HORIZON RESEARCH
+F. EXPLICIT ABSTENTION
+G. STRICT BLIND VALIDATION
+
+Every prediction must be explainable from PRE-SPIN information only.
+
+==================================================
+PART 4 — RAW PRE-SPIN FEATURE LAYER
+==================================================
+
+Create a feature extraction layer that operates ONLY on history
+available before the target spin.
+
+Candidate descriptive features:
+
+recent color proportions:
+w5
+w10
+w15
+w20
+w30
+w50
+w75
+w100
+full available history
+
+For every window calculate:
+
+RED count
+BLACK count
+ZERO count
+non-zero RED share
+non-zero BLACK share
+imbalance magnitude
+entropy
+
+Also calculate:
+
+current same-color streak length
+alternation streak length
+
+last-color transition state
+
+R→R
+R→B
+B→R
+B→B
+
+rolling transition probabilities
+
+short-vs-long divergence:
+
+w5 vs w20
+w10 vs w30
+w10 vs w50
+w20 vs w50
+w20 vs w100
+
+trend/slope of RED share across windows
+
+dispersion between windows
+
+Do not use future results.
+
+==================================================
+PART 5 — REMOVE DUPLICATE EVIDENCE
+==================================================
+
+This is a major Phase-3 requirement.
+
+Do NOT treat:
+
+w20 RED
+w30 RED
+w50 RED
+w100 RED
+
+as four independent votes.
+
+Calculate development-data correlations between feature families.
+
+Create redundancy groups.
+
+Example conceptual groups:
+
+SHORT MEMORY
+w5 / w10 / w15
+
+MEDIUM MEMORY
+w20 / w30
+
+LONG MEMORY
+w50 / w75 / w100 / full
+
+TRANSITION
+
+STREAK / ALTERNATION
+
+REGIME / ENTROPY
+
+Do not blindly use these exact groups if actual development analysis
+shows a better grouping.
+
+Measure correlation first.
+
+For highly correlated signals:
+
+downweight or collapse them into a single latent/group signal.
+
+Store:
+
+rawFamilyCount
+effectiveIndependentEvidenceCount
+
+Phase-3 confidence must use effective independent evidence,
+NOT raw number of agreeing indicators.
+
+==================================================
+PART 6 — DEVELOPMENT-ONLY ABLATION
+==================================================
+
+Using ONLY old development data:
+
+evaluate candidate feature families using walk-forward methodology.
+
+For each family compare:
+
+full candidate model
+
+versus
+
+candidate model without that family.
+
+Measure:
+
+accuracy
+log loss if probability is available
+Brier score
+coverage
+calibration
+directional uniqueness
+
+If removing a family produces no degradation,
+mark it:
+
+REDUNDANT / NON-CONTRIBUTING.
+
+Do not keep complexity just because the feature exists.
+
+==================================================
+PART 7 — MEMORY HORIZON RESEARCH
+==================================================
+
+Phase-2 suggested possible short-term vs long-term divergence.
+
+Research this using old development data only.
+
+Compare:
+
+w5
+w10
+w15
+w20
+w30
+w50
+w75
+w100
+
+Do not select the best window based only on raw accuracy.
+
+Evaluate:
+
+walk-forward consistency
+support
+calibration
+variance
+performance across chronological blocks
+performance when windows agree
+performance when windows disagree
+
+Especially analyze:
+
+w10 vs w50 disagreement.
+
+Determine whether it is:
+
+stable
+unstable
+sample-specific
+or redundant with another feature.
+
+==================================================
+PART 8 — CALIBRATED PROBABILITY MODEL
+==================================================
+
+Phase-3 must NOT use arbitrary raw score as confidence.
+
+Output estimated probability:
+
+P(RED)
+P(BLACK)
+
+with:
+
+PREDICTED_COLOR
+estimatedProbability
+uncertainty
+support
+
+Use DEVELOPMENT DATA ONLY to fit calibration.
+
+Possible simple methods:
+
+regularized logistic model
+Bayesian shrinkage
+isotonic calibration only if sample size supports it
+
+Prefer the simplest stable model.
+
+Avoid high-dimensional overfitting.
+
+ZERO is not predicted as RED or BLACK.
+
+Do not pretend:
+
+P(RED) + P(BLACK) = 1
+
+means roulette has no zero.
+
+The model's color-direction probability should clearly distinguish
+conditional color modeling from actual roulette payout probability.
+
+==================================================
+PART 9 — UNCERTAINTY
+==================================================
+
+Every Phase-3 candidate prediction should include:
+
+estimatedProbability
+confidenceInterval OR uncertainty score
+developmentSupport
+effectiveIndependentEvidenceCount
+
+If support is too small or uncertainty too high:
+
+NO_SIGNAL.
+
+Do not convert tiny samples into STRONG predictions.
+
+==================================================
+PART 10 — NEW SIGNAL LABELS
+==================================================
+
+Do NOT reuse Phase-2's broken STRONG/MEDIUM/WEAK thresholds blindly.
+
+Derive Phase-3 signal thresholds from DEVELOPMENT calibration.
+
+Prefer labels such as:
+
+NO_SIGNAL
+LOW_EVIDENCE
+MODERATE_EVIDENCE
+HIGH_EVIDENCE
+
+HIGH_EVIDENCE must require:
+
+sufficient development support
+acceptable uncertainty
+probability calibration
+multiple effective independent evidence groups
+
+Do not issue HIGH_EVIDENCE simply because raw score is large.
+
+==================================================
+PART 11 — ABSTENTION MODEL
+==================================================
+
+Phase-3 should explicitly decide:
+
+PREDICT RED
+PREDICT BLACK
+NO_SIGNAL
+
+NO_SIGNAL is valid.
+
+But avoid Phase-2 behavior where high abstention failed to produce
+better conditional accuracy.
+
+Development analysis should examine:
+
+coverage vs accuracy
+coverage vs Brier score
+coverage vs calibration
+
+Choose a frozen decision policy BEFORE validation begins.
+
+Once frozen, do not alter it during validation.
+
+==================================================
+PART 12 — ANTI-INERTIA / BIAS DIAGNOSTICS
+==================================================
+
+Do not force artificial prediction switching.
+
+Instead track:
+
+RED prediction count
+BLACK prediction count
+NO_SIGNAL count
+
+repeat rate
+switch rate
+
+longest RED prediction streak
+longest BLACK prediction streak
+
+prediction entropy
+
+If one color dominates predictions, display it as a diagnostic.
+
+Do NOT automatically rebalance predictions just to make counts equal.
+
+==================================================
+PART 13 — DEVELOPMENT WALK-FORWARD TEST
+==================================================
+
+Before freezing Phase-3:
+
+Use Phase-2's completed #1–#200 as development data.
+
+IMPORTANT:
+
+Do not perform random train/test shuffle.
+
+Preserve chronology.
+
+Use expanding or rolling walk-forward evaluation.
+
+Example concept:
+
+early block → predict next block
+expand history → predict next block
+repeat
+
+Never train/calibrate on a target result before evaluating that result.
+
+Report development-only:
+
+candidate predictions
+HIT/MISS
+coverage
+Brier score
+calibration
+chronological stability
+family ablation
+feature redundancy
+
+Clearly label everything:
+
+DEVELOPMENT — NOT BLIND VALIDATION.
+
+==================================================
+PART 14 — MODEL COMPLEXITY LIMIT
+==================================================
+
+Prefer simple architecture.
+
+Do NOT create:
+
+dozens of arbitrary weights
+hundreds of rules
+deep neural networks
+large ML models
+
+for a 200-spin development sample.
+
+Use strong regularization.
+
+Report:
+
+number of candidate features
+number retained
+number removed for redundancy
+number removed by ablation
+
+If the sample cannot support the model complexity:
+
+simplify the model.
+
+==================================================
+PART 15 — FREEZE PHASE-3
+==================================================
+
+After development research is complete:
+
+select ONE Phase-3 candidate.
+
+Freeze:
+
+engineVersion
+configHash
+feature list
+window definitions
+calibration parameters
+decision thresholds
+abstention policy
+redundancy groups
+
+Example:
+
+engineVersion:
+3.0.0-research-frozen
+
+configHash:
+GENERATE DETERMINISTIC HASH FROM ACTUAL FROZEN CONFIG
+
+Do not use a manually invented hash if the project already has
+canonical hashing infrastructure.
+
+Persist complete frozen config.
+
+After freeze:
+
+NO automatic tuning.
+NO online learning.
+NO parameter changes.
+NO threshold changes.
+
+==================================================
+PART 16 — BRAND-NEW PHASE-3 VALIDATION RUN
+==================================================
+
+Create a NEW Phase-3 validation run.
+
+The old roulette history may be used as PRE-SPIN CONTEXT.
+
+But:
+
+Phase-3 validation metrics MUST start from zero.
+
+New run:
+
+validationSpinNumber = 1
+opportunities = 0
+evaluations = 0
+
+Immediately BEFORE user enters the first new roulette result:
+
+generate and persist immutable:
+
+PHASE-3 PREDICTION CYCLE #1.
+
+It must contain:
+
+runId
+validationSpinNumber = 1
+createdAt
+engineVersion
+configHash
+historyLength
+historyHash
+
+predictedColor
+estimatedProbability
+signalLevel
+uncertainty
+developmentSupport
+effectiveIndependentEvidenceCount
+
+feature snapshot
+window snapshot
+redundancy-group outputs
+ablation-selected family outputs
+
+Also freeze comparison predictions for:
+
+Phase-1
+Baseline50
+Phase-2 frozen engine
+Phase-3
+
+All must use EXACTLY the same pre-spin history.
+
+==================================================
+PART 17 — ATOMIC SETTLEMENT
+==================================================
+
+When actual result is entered:
+
+1. Load frozen Phase-3 Cycle #N.
+
+2. Validate:
+   runId
+   validationSpinNumber
+   historyHash
+   configHash
+   cycle not already settled
+
+3. Evaluate actual against the frozen predictions.
+
+For Phase-3:
+
+if predictedColor = RED/BLACK:
+
+actual same color → HIT
+actual opposite color → MISS
+actual ZERO → MISS
+
+if predictedColor = NO_SIGNAL:
+
+result = NOT_EVALUATED
+
+4. Persist immutable Phase-3 Evaluation #N.
+
+5. Append actual spin to history.
+
+6. Generate Phase-3 Cycle #(N+1).
+
+Never generate N's prediction after N's actual is known.
+
+==================================================
+PART 18 — IMMUTABILITY / DUPLICATE PROTECTION
+==================================================
+
+Unique validation identity:
+
+runId + validationSpinNumber
+
+Reject:
+
+duplicate settlement
+duplicate active cycle
+evaluation without matching frozen cycle
+configHash mismatch
+historyHash mismatch
+
+If integrity fails:
+
+DO NOT silently repair.
+
+Mark:
+
+UNVERIFIABLE
+
+and show the exact reason.
+
+==================================================
+PART 19 — UNDO BEHAVIOR
+==================================================
+
+Undo must never rewrite historical settled Phase-3 evidence.
+
+If user undoes the latest actual before a later validation result:
+
+follow explicit replacement semantics.
+
+Persist audit metadata.
+
+Never silently delete or mutate an old evaluation.
+
+Add tests for:
+
+undo latest
+replace latest
+reload after undo
+duplicate settlement
+stale pending cycle
+history mismatch
+
+==================================================
+PART 20 — UI
+==================================================
+
+Create a separate:
+
+COLOR PHASE-3 VALIDATION
+
+panel.
+
+Clearly show:
+
+PHASE-3 RESEARCH ENGINE
+FROZEN BLIND VALIDATION
+
+Current validation spin:
+#1
+
+Fresh opportunities:
+0
+
+Issued:
+0
+
+HIT:
+0
+
+MISS:
+0
+
+NO_SIGNAL:
+0
+
+Accuracy:
+N/A
+
+Coverage:
+N/A
+
+Also display current frozen pre-spin prediction:
+
+Phase3:
+RED / BLACK / NO_SIGNAL
+
+Estimated probability:
+xx.xx%
+
+Signal:
+LOW / MODERATE / HIGH / NO_SIGNAL
+
+Uncertainty:
+...
+
+Effective independent evidence:
+...
+
+==================================================
+PART 21 — COMPARISON PANEL
+==================================================
+
+For every new Phase-3 validation spin show PRE-SPIN predictions from:
+
+Phase-1
+Baseline50
+Frozen Phase-2
+Phase-3
+
+Then after actual result:
+
+P1 result
+Baseline result
+P2 result
+P3 result
+
+This lets us determine whether Phase-3 provides genuinely independent
+information.
+
+==================================================
+PART 22 — PHASE-3 METRICS
+==================================================
+
+Track:
+
+opportunities
+issued
+HIT
+MISS
+NO_SIGNAL
+coverage
+conditional accuracy
+
+RED issued
+BLACK issued
+
+RED accuracy
+BLACK accuracy
+
+signal-level calibration
+
+probability calibration
+
+Brier score
+
+prediction entropy
+
+repeat/switch rate
+
+longest HIT streak
+longest MISS streak
+
+Do NOT optimize the model from these validation results.
+
+==================================================
+PART 23 — CHECKPOINTS
+==================================================
+
+Create read-only checkpoint views at:
+
+25
+50
+100
+150
+200
+
+At checkpoints:
+
+ANALYZE ONLY.
+
+Do NOT tune Phase-3.
+
+Primary final milestone:
+
+200 NEW PHASE-3 VALIDATION SPINS.
+
+==================================================
+PART 24 — STATISTICAL REPORTING
+==================================================
+
+For issued Phase-3 predictions calculate:
+
+accuracy
+95% Wilson CI
+
+comparison with:
+
+18/37 = 48.6486486%
+
+and descriptive comparison with:
+
+50%
+
+Also track probability metrics where applicable.
+
+Do NOT claim predictive edge from raw percentage alone.
+
+==================================================
+PART 25 — TESTS
+==================================================
+
+Add tests for:
+
+feature extraction uses only pre-spin history
+
+no target leakage
+
+walk-forward development chronology
+
+redundancy grouping
+
+calibration
+
+NO_SIGNAL logic
+
+probability bounds
+
+zero handling
+
+frozen config immutability
+
+cycle-before-outcome invariant
+
+history hash
+
+duplicate prevention
+
+atomic settlement
+
+reload persistence
+
+undo replacement
+
+Phase1/P2/Baseline/P3 same-history alignment
+
+fresh validation counter starts at #1
+
+old 200 development rounds excluded from Phase3 validation metrics
+
+==================================================
+PART 26 — CRITICAL SAFETY CHECK BEFORE USER INPUT
+==================================================
+
+Before telling me Phase-3 is ready:
+
+VERIFY FROM ACTUAL DATABASE:
+
+1. Phase-2 #1–#200 unchanged.
+2. Phase-3 development analysis complete.
+3. Phase-3 candidate frozen.
+4. Phase-3 validation run created.
+5. Phase-3 evaluations = 0.
+6. Phase-3 fresh opportunities = 0.
+7. Phase-3 Cycle #1 exists in persistent storage.
+8. Cycle #1 was created using current history BEFORE next result.
+9. configHash frozen.
+10. engineVersion frozen.
+11. old 200 spins are context/development only.
+12. no Phase-3 validation result exists yet.
+
+==================================================
+PART 27 — FINAL DEVELOPMENT REPORT
+==================================================
+
+Before any Phase-3 validation result is entered, output:
+
+PHASE-3 DEVELOPMENT REPORT
+
+Development dataset:
+Phase-2 completed 200-spin dataset
+
+Candidate features:
+Retained features:
+Removed redundant features:
+Removed non-contributing features:
+
+Walk-forward development performance:
+Coverage:
+Accuracy:
+Brier score:
+
+Probability calibration:
+Redundancy analysis:
+Ablation analysis:
+
+Selected frozen architecture:
+Engine version:
+Config hash:
+
+IMPORTANT:
+Development performance is NOT blind validation performance.
+
+==================================================
+FINAL TERMINAL OUTPUT
+==================================================
+
+Print exactly:
+
+COLOR PHASE-3 BUILD COMPLETE
+
+Phase-2 frozen #1-200 preserved: YES/NO
+
+Phase-3 development complete: YES/NO
+Development data counted as validation: YES/NO
+
+Phase-3 engine version:
+Phase-3 config hash:
+Config locked:
+
+New Phase-3 validation run ID:
+
+Phase-3 validation opportunities: 0
+Phase-3 evaluations: 0
+
+Frozen Cycle #1 persisted: YES/NO
+Cycle #1 history length:
+Cycle #1 history hash:
+
+Phase1 comparison frozen: YES/NO
+Baseline50 comparison frozen: YES/NO
+Phase2 comparison frozen: YES/NO
+Phase3 prediction frozen: YES/NO
+
+Future leakage detected: YES/NO
+
+SAFE TO ENTER PHASE-3 VALIDATION SPIN #1: YES/NO
+
+Do NOT enter any fake test spin into the real validation run.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-18T02:00:45+05:30.
+</ADDITIONAL_METADATA>
